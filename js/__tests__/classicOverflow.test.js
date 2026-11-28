@@ -93,6 +93,36 @@ describe('a value the Classic has no box for', () => {
   })
 })
 
+// The New card had no overflow: a value with no box was left off (#145:
+// the second 1NT range's seat and vulnerability).
+describe('a value the New card has no box for', () => {
+  const ranges = { name: 'Ranges', card_data: { schema_version: '2.0', notrump: {
+    one_nt: { range_min: '15', range_max: '17', seat_vul: 'Vul' },
+    one_nt_alt: { range_min: '12', range_max: '14', seat_vul: 'NV' },
+  } } }
+  const loadNew = async card => PDFDocument.load(await renderAcblPdfBytes(card, 'new'))
+
+  it('takes the 1NT notes\' second line, labelled', async () => {
+    const pdf = await loadNew(ranges)
+    expect(text(pdf, '1NT.t.3')).toBe('Vul')
+    expect(text(pdf, '1NT.t.37')).toBe('Alternate 1NT seat / vulnerability: NV')
+    expect(pdf.getPageCount()).toBe(1)
+  })
+
+  it('goes to the OTHER lines when the 1NT notes fill both', async () => {
+    const card = structuredClone(ranges)
+    card.card_data.notrump.notes = 'Superaccept with four trumps and a doubleton; Smolen after Stayman; 4NT quantitative over every major'
+    const pdf = await loadNew(card)
+    expect(`${text(pdf, 'O.t.8')} ${text(pdf, 'O.t.9')}`).toContain('Alternate 1NT seat / vulnerability: NV')
+  })
+
+  it('reads back into its own field', async () => {
+    const read = await readCardFromPdf(await renderAcblPdfBytes(ranges, 'new'))
+    expect([read.report.edits, read.report.skipped]).toEqual([[], []])
+    expect(read.card_data.notrump.one_nt_alt.seat_vul).toBe('NV')
+  })
+})
+
 // Acrobat hides a scrolling field's text behind a "+" when it measures it
 // as too long (Rick's tests, 2026-11-21): no field scrolls.
 describe('the text fields in Acrobat', () => {

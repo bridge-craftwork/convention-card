@@ -717,7 +717,9 @@ view (a convenience).
   shouldn't be shown choices they didn't ask for; the second should see
   where there is more to say. As in the guided view, which can show Basic
   only, a form view follows the same setting:
-  - **Card only:** each box takes what it prints, and nothing more opens.
+  - **Card only:** each box takes what it prints, and nothing more opens,
+    not even on a long press or double-click: an unexpected menu of
+    options from a slip of the finger would confuse (Rick, 2026-11-28).
   - **Details:** a box with more behind it (levels, alerts, conventions'
     options) carries a small mark, and clicking it opens the field panel:
     that field's guided control, its options, alert and notes.
@@ -730,14 +732,15 @@ view (a convenience).
 
 ### Open
 
-- **The field panel:** whether a long press or double-click opens it on
-  any box in either mode, and on phones, whether every tap opens it.
+- **The field panel, in Details:** whether a long press or double-click
+  opens it on an unmarked box (for its alert and notes), and on phones,
+  whether every tap opens it.
 - **Text that doesn't fit** shrinks as the PDF shrinks it, and is marked
   where it carries on to the notes page.
 - **What the form can't show** (levels, alert details, conventions with no
   box) stays in the guided view; a form view links to it ("9 things on this
   card aren't on the ACBL form"), as the coverage page would (#122).
-- **Phones:** pinch to zoom and pan, with the field panel for editing.
+- **Phones:** pinch to zoom and pan.
 
 ### Order
 
@@ -878,11 +881,12 @@ Bridgodex already offers).
   text, with or without its label: `js/noteRepeats.js`), and the editor
   lists them with an offer to remove them. The general notes are the
   partnership's own words and are never touched.
-  **Overflow (Classic):** a text value the Classic has no box for (the 2NT
-  notes, a 1NT seat/vulnerability, the leads exceptions) is not left off.
+  **Overflow:** a text value the template has no box for (on the Classic
+  the 2NT notes, a 1NT seat/vulnerability, the leads exceptions; on the
+  New the second 1NT range's seat/vulnerability, #145) is not left off.
   It goes on a free line in its own section; else on the two write-in lines
-  at the bottom right (OTHER CONV. CALLS), labelled and sharing a line while
-  they fit; else on the notes page, which is then added even if not asked
+  at the bottom right (Classic: OTHER CONV. CALLS; New: the OTHER
+  section's last two), labelled and sharing a line while they fit; else on the notes page, which is then added even if not asked
   for (third page after the scoresheet). Rick, 2026-11-20. The section
   lines are `OVERFLOW_LINES` in `js/acblClassicFillPdf.js`; the export
   records which value each line holds, so an edit there reads back into
