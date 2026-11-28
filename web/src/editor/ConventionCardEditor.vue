@@ -313,7 +313,8 @@
     <CardSearch v-else-if="searchQuery.trim()" :query="searchQuery" :card="editorCard" :editable="isEditable"
                 :write-field="cc.writeField" @open="openFromSearch" />
 
-    <FormView v-else-if="cardView !== 'guided'" :card="editorCard" :template="cardView" @open="openFromForm" />
+    <FormView v-else-if="cardView !== 'guided'" :card="editorCard" :template="cardView"
+              :editable="isEditable" :write-field="cc.writeField" @open="openFromForm" />
 
     <!-- Main grid -->
     <div v-else class="main-grid">
@@ -339,6 +340,12 @@
       />
     </div>
 
+    <!-- Back to the form view a box was opened from, wherever the page has
+         scrolled: the save bar covers the VIEW switch (Rick, 2026-11-28) -->
+    <button v-if="returnTo && cardView === 'guided'" type="button" class="back-to-card" @click="backToCard">
+      ← Back to the {{ viewLabel(returnTo.view) }} card
+    </button>
+
     <!-- Footer -->
     <footer class="card-footer">
       <span>{{ totalSelected }} conventions selected</span>
@@ -348,7 +355,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, watch, ref } from 'vue'
+import { computed, nextTick, onMounted, provide, watch, ref } from 'vue'
 import { useCardEditor } from './useCardEditor.js'
 import { importCards } from '../../../js/importCard.js'
 import { exportRecord } from '../../../js/cardBundle.js'
@@ -370,11 +377,12 @@ import NoteRepeats from './components/NoteRepeats.vue'
 import TextMapping from './components/TextMapping.vue'
 import PracticeReport from './components/PracticeReport.vue'
 import FormView from './components/FormView.vue'
+import { ACBL_FIT, useAcblFit } from './acblFit.js'
 import { sectionOfPath } from './cardFields.js'
 import ConflictDialog from './ConflictDialog.vue'
 import ShareDialog from './ShareDialog.vue'
 import PdfDialog from './PdfDialog.vue'
-import { renderPdf, downloadPdf, openPreviewTab, showInTab, printBytes, printsInFrame } from './pdfActions.js'
+import { renderPdf, downloadPdf, openPreviewTab, showInTab, printBytes, printsInFrame, savedPdfOptions } from './pdfActions.js'
 import { importReportNotes } from './importReport.js'
 
 // The convention card editor. Where cards live, and who may edit them, is
@@ -481,10 +489,24 @@ const cardView = ref((() => {
   try { const v = localStorage.getItem(VIEW_KEY); return VIEWS.some(x => x.id === v) ? v : 'guided' } catch { return 'guided' }
 })())
 watch(cardView, v => { try { localStorage.setItem(VIEW_KEY, v) } catch { /* private mode */ } })
-// A box in a form view: its field, in the guided view
+// A box in a form view: its field, in the guided view, with a way back to
+// where it was on the card
+const returnTo = ref(null) // { view, scrollY }
+const viewLabel = id => VIEWS.find(v => v.id === id)?.label || 'ACBL'
 function openFromForm(path) {
+  returnTo.value = { view: cardView.value, scrollY: window.scrollY }
   openFromSearch(sectionOfPath(path), path)
 }
+function backToCard() {
+  const back = returnTo.value
+  returnTo.value = null
+  if (!back) return
+  cardView.value = back.view
+  // After the form view has drawn the card, at its height
+  setTimeout(() => window.scrollTo({ top: back.scrollY }), 400)
+}
+watch(cardView, v => { if (v !== 'guided') returnTo.value = null })
+
 const visibleLevels = cc.visibleLevels
 const showCoverage = cc.showCoverage
 const showProf = cc.showProf
@@ -499,6 +521,13 @@ const editorCard = computed(() => {
   if (!c) return null
   return { ...c, card_data: editedCardData.value || c.card_data }
 })
+// The guided view says where a value doesn't print as it is on the ACBL
+// card the PDF dialog last chose (acblFit.js); a form view says it itself
+provide(ACBL_FIT, useAcblFit(
+  () => editorCard.value,
+  () => savedPdfOptions().template,
+  () => cardView.value === 'guided' && !!isEditable.value,
+))
 
 const isSystemCard = computed(() => currentCard.value && currentCard.value.owner_id == null)
 // A card everyone can use (built-in or public), rather than a player's own.
@@ -1229,6 +1258,23 @@ watch(() => currentUser.value?.id, async (uid) => {
   gap: 16px;
 }
 
+.back-to-card {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--green-dark, #2d6a4f);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.back-to-card:hover { background: var(--green-mid, #40916c); }
 .card-footer {
   margin-top: 16px;
   display: flex;

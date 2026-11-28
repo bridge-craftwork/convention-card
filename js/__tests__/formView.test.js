@@ -75,3 +75,38 @@ describe('going to a field from a box', () => {
     expect(rowKeyOfPath('notrump.one_nt.range_max')).toBe('notrump.one_nt.range_min')
   })
 })
+
+// How each value prints, for the editor to say beside its box, and the
+// notes page (Rick, 2026-11-28)
+describe('what the form view says about each value', () => {
+  const GAMBLING = 'Long minor: AKQ-7, or AK-8, no outside A or K'
+  const card = extra => ({ name: 'Fit', card_data: { schema_version: '2.0',
+    notrump: { gambling_3nt: { play: true, description: GAMBLING } }, ...extra } })
+
+  it('sets a long value smaller, on two lines, and whites out the rule it crosses', async () => {
+    const view = await formView(card(), 'classic')
+    expect(view.fit['notrump.gambling_3nt.description']).toEqual({ status: 'smaller', size: 7.25 })
+    // The 3NT box's own underline, under its second line
+    expect(view.erased).toEqual([expect.objectContaining({ w: expect.any(Number) })])
+    expect(view.erased[0].y).toBeGreaterThan(612 - 422)
+    expect(view.erased[0].y).toBeLessThan(612 - 418)
+  })
+
+  it('keeps the rule under a value that fits on it', async () => {
+    const view = await formView(card({ notrump: { gambling_3nt: { play: true, description: 'Solid minor' } } }), 'classic')
+    expect(view.fit['notrump.gambling_3nt.description'].status).toBe('fits')
+    expect(view.erased).toEqual([])
+  })
+
+  it('says a value with no box prints on a spare line', async () => {
+    const view = await formView(CARD, 'new')
+    expect(view.fit['notrump.one_nt_alt.seat_vul'].status).toBe('line')
+  })
+
+  it('gives the notes page, each item with the field it comes from', async () => {
+    const view = await formView(card({ notes: { notrump_notes: 'Smolen after Stayman' } }), 'classic')
+    expect(view.notes.needed).toBe(false)
+    const items = view.notes.blocks.flatMap(b => b.items)
+    expect(items).toContainEqual({ text: 'Smolen after Stayman', path: 'notes.notrump_notes' })
+  })
+})

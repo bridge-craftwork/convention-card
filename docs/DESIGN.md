@@ -725,12 +725,27 @@ view (a convenience).
   - **Details:** a box with more behind it (levels, alerts, conventions'
     options) carries a small mark, and clicking it opens the field panel:
     that field's guided control, its options, alert and notes.
+- **A box opens its own field, in a pop-up** beside it (Rick, 2026-11-28:
+  not the whole guided view): the field's control, and how its value
+  prints. "More in the guided view" opens the rest, and a button brings
+  the reader back to where they were on the card, since the save bar
+  covers the VIEW switch.
+- **A text box takes more than the ACBL box shows.** The guided view's
+  text boxes wrap as they are typed (`autoGrow.js`), and say where a
+  value doesn't print as it is: set smaller, carried to a second line,
+  on a spare line, or on the notes page (`formView`'s `fit`,
+  `acblFit.js`), for the template the PDF dialog last chose.
+- **A printed rule our text crosses is whited out**, across the box: the
+  3NT box's second line ran through its own underline, which read as a
+  strike-through (`eraseStruckRules`). A rule a line sits on stays.
+- **The notes page shows** after the card page, as notesPage.js sets it,
+  each item opening its field; it says whether the card needs it or it
+  prints only when chosen.
 - **Words beside a number survive.** The 1NT range is four boxes, room for
   the numbers with their + and -; a "15-17 Vul, 12-14 NV" card keeps
-  "Vul" and "NV" (`seat_vul`), shown beside the range and printed. Classic
-  prints both on spare lines ("Alternate 1NT seat / vulnerability: NV");
-  New prints the first range's and drops the second's, a print bug in its
-  own right.
+  "Vul" and "NV" (`seat_vul`), shown beside the range and printed. Both
+  cards print the second range's on a spare line ("Alternate 1NT seat /
+  vulnerability: NV"; New since #145).
 
 ### Open
 
@@ -751,8 +766,11 @@ view (a convenience).
    included, where clicking a box opens its field in the guided view,
    shown whatever the level filter: useful alone (no Preview PDF round
    trip), and it proves the page images and box positions.
-2. Editing on Classic: checkboxes and plain text, then the boxes several
-   settings feed, the split lines and the lead circles.
+   *Then (2026-11-28):* a box's own field in a pop-up, the notes page,
+   the guided text boxes that wrap and say how they print.
+2. Typing in the boxes themselves on Classic: checkboxes and plain text,
+   then the boxes several settings feed, the split lines and the lead
+   circles.
 3. ACBL New: mostly data, since its map and import exist.
 4. The two-card form view (Comparing cards, below).
 
