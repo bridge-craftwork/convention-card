@@ -234,6 +234,23 @@
 
     <!-- Filter / overlay bar -->
     <div class="controls">
+      <!-- The card three ways (DESIGN.md, "Three views"): ACBL New to come -->
+      <div class="control-group">
+        <span class="control-label">VIEW</span>
+        <span class="view-switch" role="group" aria-label="View">
+          <button
+            v-for="v in VIEWS"
+            :key="v.id"
+            type="button"
+            class="view-option"
+            :class="{ active: cardView === v.id }"
+            :aria-pressed="cardView === v.id"
+            :title="v.title"
+            @click="cardView = v.id"
+          >{{ v.label }}</button>
+        </span>
+      </div>
+      <div class="control-divider"></div>
       <div class="control-group search-group">
         <input
           v-model="searchQuery"
@@ -296,6 +313,8 @@
     <CardSearch v-else-if="searchQuery.trim()" :query="searchQuery" :card="editorCard" :editable="isEditable"
                 :write-field="cc.writeField" @open="openFromSearch" />
 
+    <FormView v-else-if="cardView !== 'guided'" :card="editorCard" :template="cardView" @open="openFromForm" />
+
     <!-- Main grid -->
     <div v-else class="main-grid">
       <CardTree
@@ -350,6 +369,8 @@ import NoteSuggestions from './components/NoteSuggestions.vue'
 import NoteRepeats from './components/NoteRepeats.vue'
 import TextMapping from './components/TextMapping.vue'
 import PracticeReport from './components/PracticeReport.vue'
+import FormView from './components/FormView.vue'
+import { sectionOfPath } from './cardFields.js'
 import ConflictDialog from './ConflictDialog.vue'
 import ShareDialog from './ShareDialog.vue'
 import PdfDialog from './PdfDialog.vue'
@@ -443,10 +464,26 @@ const activeSection = cc.activeSection
 const searchQuery = ref('')
 const focusPath = ref(null)
 function openFromSearch(section, path) {
+  cardView.value = 'guided'
   activeSection.value = section
   searchQuery.value = ''
   focusPath.value = null
   nextTick(() => { focusPath.value = path })
+}
+// Which view of the card (DESIGN.md, "Three views"): the guided sections,
+// or the card as the ACBL Classic prints it. This browser remembers it.
+const VIEWS = [
+  { id: 'guided', label: 'Guided', title: 'The card a section at a time' },
+  { id: 'classic', label: 'ACBL Classic', title: 'The card as the ACBL Classic card prints it' },
+]
+const VIEW_KEY = 'convention-card.view'
+const cardView = ref((() => {
+  try { const v = localStorage.getItem(VIEW_KEY); return VIEWS.some(x => x.id === v) ? v : 'guided' } catch { return 'guided' }
+})())
+watch(cardView, v => { try { localStorage.setItem(VIEW_KEY, v) } catch { /* private mode */ } })
+// A box in a form view: its field, in the guided view
+function openFromForm(path) {
+  openFromSearch(sectionOfPath(path), path)
 }
 const visibleLevels = cc.visibleLevels
 const showCoverage = cc.showCoverage
@@ -1154,6 +1191,24 @@ watch(() => currentUser.value?.id, async (uid) => {
   background: var(--card-border, #e0ddd7);
 }
 
+.view-switch {
+  display: inline-flex;
+  border: 1px solid var(--card-border, #e0ddd7);
+  border-radius: var(--radius-button, 6px);
+  overflow: hidden;
+}
+.view-option {
+  font: inherit;
+  font-size: 13px;
+  padding: 3px 10px;
+  border: 0;
+  background: #fff;
+  color: var(--text-primary, #1a1a1a);
+  cursor: pointer;
+}
+.view-option + .view-option { border-left: 1px solid var(--card-border, #e0ddd7); }
+.view-option.active { background: var(--green-dark, #2d6a4f); color: #fff; font-weight: 600; }
+.view-option:not(.active):hover { background: var(--green-pale, #d8f3dc); }
 .overlay-toggle {
   display: inline-flex;
   align-items: center;

@@ -160,6 +160,7 @@
         <ConventionRow
           v-for="e in visibleEntries"
           :key="e.id"
+          :data-entry="e.id"
           :entry="e"
           :status="coverageByEntry.get(e.id)"
           :show-coverage="showCoverage"
@@ -257,7 +258,7 @@ import CardingSignalsPanel from './CardingSignalsPanel.vue'
 import OpeningLeadsPanel from './OpeningLeadsPanel.vue'
 import RichSuitField from './RichSuitField.vue'
 import FieldRow from './FieldRow.vue'
-import { unshownFields } from '../cardFields.js'
+import { unshownFields, focusSelectors, entryIdOfPath, rowKeyOfPath } from '../cardFields.js'
 import { bandOf } from '../levels.js'
 
 const props = defineProps({
@@ -281,7 +282,7 @@ defineEmits(['toggle'])
 // holding a value always shows.
 const moreFields = computed(() => unshownFields(props.sectionId).filter(p => {
   const band = bandOf(specField(p)?.level)
-  if (specField(p)?.level == null || props.visibleLevels.has(band)) return true
+  if (specField(p)?.level == null || props.visibleLevels.has(band) || specField(revealed.value)?.path === p) return true
   const v = readField(p)
   return v != null && v !== '' && v !== false
 }))
@@ -297,16 +298,38 @@ function onAgreement(i, text) {
   props.writeField('other_agreements', next.length ? next : null)
 }
 
+// The section panels that show their own fields, by the fields' paths: a
+// field there is brought into view with its panel
+const PANELS = [
+  [/^competitive\.vs_1nt/, '.vs-nt-defense'],
+  [/^direct_cuebids\./, '.dcb-panel'],
+  [/^vs_to_double\./, '.vstd-panel'],
+  [/^vs_preempts\./, '.vsp-panel'],
+  [/^carding\./, '.carding-panel'],
+  [/^leads\./, '.leads-panel'],
+]
+
+// The field brought into view is shown whatever the level filter says, so
+// a box clicked in a form view always lands on its field
+const revealed = ref(null)
+watch(() => props.sectionId, () => { revealed.value = null })
 watch(() => props.focusPath, async path => {
   if (!path) return
+  revealed.value = path
   if (path.startsWith('notes.')) {
     const key = path.slice('notes.'.length)
     if (sectionNotes.value.some(n => n.key === key)) openNotes.value = new Set([...openNotes.value, key])
   }
   await nextTick()
-  const el = document.querySelector(`[data-field="${path}"]`)
+  const panel = PANELS.find(([re]) => re.test(path))?.[1]
+  const el = focusSelectors(path).map(s => document.querySelector(s)).find(Boolean)
     || document.querySelector(`[data-note="${path.slice('notes.'.length)}"]`)
-  el?.scrollIntoView({ block: 'center' })
+    || (panel && document.querySelector(panel))
+  if (!el) {
+    document.querySelector('.detail')?.scrollIntoView({ block: 'start' })
+    return
+  }
+  el.scrollIntoView({ block: el.matches(panel || 'none') ? 'start' : 'center' })
   el?.classList.add('field-flash')
   setTimeout(() => el?.classList.remove('field-flash'), 1800)
 })
@@ -406,6 +429,7 @@ const visibleStructuredFields = computed(() => {
     const band = getLevelForStructuredField(f)
     if (!band) return true
     if (props.visibleLevels.has(band)) return true
+    if (revealed.value && (f.cardPath || f.from) === rowKeyOfPath(revealed.value)) return true
     return fieldHasValue(f)
   })
 })
@@ -508,7 +532,7 @@ const visibleEntries = computed(() => {
   const filtered = allEntries.value.filter(e => {
     const status = props.coverageByEntry.get(e.id)
     if (!status) return false
-    return props.visibleLevels.has(status.level) || status.checked
+    return props.visibleLevels.has(status.level) || status.checked || e.id === entryIdOfPath(revealed.value)
   })
   return filtered.slice().sort((a, b) => {
     const la = LEVEL_ORDER[props.coverageByEntry.get(a.id)?.level] ?? 99

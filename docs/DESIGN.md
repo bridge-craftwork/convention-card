@@ -688,15 +688,17 @@ view (a convenience).
 
 ### How a form view works
 
-- **The page:** each template page as an image, made once at build time
-  (no pdf.js in the editor, about 1 MB).
-- **The boxes:** a build script reads each template's form fields (name,
-  rectangle, text or checkbox) into a small JSON file. The editor places an
-  HTML input over each, scaled with the image.
-- **Card to box** is the export's: `entryValue` gives what each box prints,
-  so the view shows the PDF's own text (the "vs:" headings, second lines),
-  in its Barlow Condensed and green ink. Suits show as symbols, which the
-  PDF's boxes can't yet do.
+- **The page:** each template's card page as an image, without its form
+  fields: `assets/forms/acbl-<template>-1.webp`, made by
+  `scripts/form-view-pages.sh`, about 180 KB each (the editor needs no
+  pdf.js, which is about 1 MB).
+- **Card to box** is the export's own: `formView(card, template)`
+  (`js/formView.js`) fills the card as for a PDF and reads back each box's
+  rectangle, text, size and tick, after the typography pass and the
+  overflow, with the card fields it shows (the fill map, split groups,
+  overflow lines). The editor places an element over each box, scaled with
+  the image, in Barlow Condensed and green ink, suits as symbols. Building
+  it takes about 150 ms, so the view follows each edit a moment after it.
 - **Box to card** is the PDF import's: what `readCardFromPdf` does for a box
   edited in Acrobat becomes `applyBoxEdit(cardData, template, box, value)`,
   which the import and the form views share. Typing in a box is then the
@@ -744,9 +746,11 @@ view (a convenience).
 
 ### Order
 
-1. A read-only Classic view in the editor, live as the guided view edits,
-   where clicking a box goes to its field: useful alone (no Preview PDF
-   round trip), and it proves the page images and box positions.
+1. *Done (2026-11-28).* A read-only Classic view in the editor
+   (`FormView.vue`, VIEW: Guided | ACBL Classic), unsaved changes
+   included, where clicking a box opens its field in the guided view,
+   shown whatever the level filter: useful alone (no Preview PDF round
+   trip), and it proves the page images and box positions.
 2. Editing on Classic: checkboxes and plain text, then the boxes several
    settings feed, the split lines and the lead circles.
 3. ACBL New: mostly data, since its map and import exist.
