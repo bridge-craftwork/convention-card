@@ -2012,6 +2012,14 @@ const OVERFLOW_LINES = {
     ],
     extras: ['1_5', '2_5'],
   },
+  new: {
+    sections: [
+      // 1NT: the notes' second line, free when the notes need one
+      { under: 'notrump.', fields: ['1NT.t.37'] },
+    ],
+    // The OTHER section's two bottom write-in lines
+    extras: ['O.t.8', 'O.t.9'],
+  },
 }
 
 // Text fields that are an importer's copy of a line the card already shows
