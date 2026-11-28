@@ -234,7 +234,7 @@
 
     <!-- Filter / overlay bar -->
     <div class="controls">
-      <!-- The card three ways (DESIGN.md, "Three views"): ACBL New to come -->
+      <!-- The card three ways (DESIGN.md, "Three views") -->
       <div class="control-group">
         <span class="control-label">VIEW</span>
         <span class="view-switch" role="group" aria-label="View">
@@ -479,10 +479,12 @@ function openFromSearch(section, path) {
   nextTick(() => { focusPath.value = path })
 }
 // Which view of the card (DESIGN.md, "Three views"): the guided sections,
-// or the card as the ACBL Classic prints it. This browser remembers it.
+// or the card as an ACBL card (Classic or New) prints it. This browser
+// remembers it.
 const VIEWS = [
   { id: 'guided', label: 'Guided', title: 'The card a section at a time' },
   { id: 'classic', label: 'ACBL Classic', title: 'The card as the ACBL Classic card prints it' },
+  { id: 'new', label: 'ACBL New', title: 'The card as the ACBL New card prints it' },
 ]
 const VIEW_KEY = 'convention-card.view'
 const cardView = ref((() => {

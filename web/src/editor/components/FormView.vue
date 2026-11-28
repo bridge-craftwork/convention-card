@@ -107,6 +107,7 @@ import { field as specField } from '../../../../js/spec.js'
 import { ACBL_FIT } from '../acblFit.js'
 import FieldRow from './FieldRow.vue'
 import classicPage from '../../../../assets/forms/acbl-classic-1.webp?url'
+import newPage from '../../../../assets/forms/acbl-new-1.webp?url'
 import fontUrl from '../../../../assets/fonts/BarlowCondensed-Regular.ttf?url'
 import boldFontUrl from '../../../../assets/fonts/BarlowCondensed-SemiBold.ttf?url'
 
@@ -124,7 +125,7 @@ const props = defineProps({
 const emit = defineEmits(['open'])
 
 const TEMPLATE_LABEL = { classic: 'Classic', new: 'New' }
-const PAGE_IMAGES = { classic: classicPage }
+const PAGE_IMAGES = { classic: classicPage, new: newPage }
 
 // The PDF's own type, so a box looks as it prints
 const FONT_FACES = `

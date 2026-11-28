@@ -771,7 +771,9 @@ view (a convenience).
 2. Typing in the boxes themselves on Classic: checkboxes and plain text,
    then the boxes several settings feed, the split lines and the lead
    circles.
-3. ACBL New: mostly data, since its map and import exist.
+3. ACBL New: mostly data, since its map and import exist. *Viewing done
+   (2026-11-28):* VIEW: Guided | ACBL Classic | ACBL New, with the same
+   pop-ups and notes page.
 4. The two-card form view (Comparing cards, below).
 
 ## Shared cards
