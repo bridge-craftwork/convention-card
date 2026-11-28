@@ -27,6 +27,32 @@ for (const [section, rows] of Object.entries(STRUCTURED_FIELDS)) {
 for (const entry of CONVENTION_CATALOG) {
   for (const p of pathsIn(entry)) if (!ROW_SECTION.has(p)) ROW_SECTION.set(p, entry.section)
 }
+// Where a field shows in its section, for "go to this field" (a search
+// result, a box in a form view): the structured row that holds it (its
+// `data-field`), or the convention row (its `data-entry`).
+const ROW_KEY = new Map()
+for (const rows of Object.values(STRUCTURED_FIELDS)) {
+  for (const row of rows) {
+    const key = row.cardPath || row.from
+    if (key) for (const p of pathsIn(row)) if (!ROW_KEY.has(p)) ROW_KEY.set(p, key)
+  }
+}
+const ENTRY_OF = new Map()
+for (const entry of CONVENTION_CATALOG) for (const p of pathsIn(entry)) if (!ENTRY_OF.has(p)) ENTRY_OF.set(p, entry.id)
+
+/** The convention row (catalog entry id) a field belongs to, if any. */
+export const entryIdOfPath = path => (path ? ENTRY_OF.get(canonical(path) || path) ?? null : null)
+/** The structured row (its `cardPath` or `from`) that shows a field, if any. */
+export const rowKeyOfPath = path => (path ? ROW_KEY.get(canonical(path) || path) ?? null : null)
+
+/** The elements that may show `path` in its section, most specific first, as CSS selectors. */
+export function focusSelectors(path) {
+  const p = canonical(path) || path
+  const out = [`[data-field="${p}"]`]
+  if (ROW_KEY.has(p)) out.push(`[data-field="${ROW_KEY.get(p)}"]`)
+  if (ENTRY_OF.has(p)) out.push(`[data-entry="${ENTRY_OF.get(p)}"]`)
+  return out
+}
 const NOTE_SECTION = new Map(SECTION_META.flatMap(s => (s.notes || []).map(n => [`notes.${n.key}`, s.id])))
 
 const SECTION_IDS = new Set(SECTION_META.map(s => s.id))

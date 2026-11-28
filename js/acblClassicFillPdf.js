@@ -2444,6 +2444,8 @@ export function readEmbeddedPayload(pdf) {
 export const ACBL_FIELD_MAPS = { classic: FIELD_MAP_CLASSIC, new: FIELD_MAP_NEW }
 export const ACBL_SPLIT_GROUPS = SPLIT_GROUPS
 export { isCheckOn, entryValue, sanitizeForWinAnsi }
+/** The boxes a built card prints in semibold (the names, the general approach). */
+export const boldBoxes = pdf => new Set(BOLD_SET_BY_DOC.get(pdf) || [])
 
 function plusSuffixFor(entry, cardData) {
   if (entry.kind !== 'text' || !entry.card) return ''
