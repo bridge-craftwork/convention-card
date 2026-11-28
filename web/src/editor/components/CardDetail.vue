@@ -107,14 +107,21 @@
           </template>
 
           <!-- Free text (e.g., seat/vul tag) -->
+          <!-- A textarea as tall as its text: the card takes more than
+               the ACBL box shows, and says how it prints it -->
           <template v-else-if="f.kind === 'text' || f.kind === 'seat_vul'">
-            <input
-              type="text"
-              class="field-input text-input"
-              :value="readField(f.cardPath) ?? ''"
-              :placeholder="f.placeholder || ''"
-              @input="onFieldInput(f.cardPath, $event.target.value, 'string')"
-            />
+            <span class="text-cell">
+              <textarea
+                v-auto-grow
+                rows="1"
+                class="field-input text-input"
+                :value="readField(f.cardPath) ?? ''"
+                :placeholder="f.placeholder || ''"
+                @keydown.enter.prevent
+                @input="onFieldInput(f.cardPath, $event.target.value, 'string')"
+              ></textarea>
+              <span v-if="fitNote(f.cardPath)" class="fit-note">{{ fitNote(f.cardPath) }}</span>
+            </span>
           </template>
 
           <!-- Inline checkbox group — multiple sibling booleans on one row -->
@@ -247,7 +254,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { SECTION_META, STRUCTURED_FIELDS, getCatalogEntries, getLevelForStructuredField } from '../conventionCatalog.js'
 import { colorizeSuits } from '../suits.js'
-import { field as specField } from '../../../../js/spec.js'
+import { field as specField, spellings } from '../../../../js/spec.js'
 import { readPath } from '../../../../js/paths.js'
 import ConventionRow from './ConventionRow.vue'
 import VsNtDefense from './VsNtDefense.vue'
@@ -258,6 +265,8 @@ import CardingSignalsPanel from './CardingSignalsPanel.vue'
 import OpeningLeadsPanel from './OpeningLeadsPanel.vue'
 import RichSuitField from './RichSuitField.vue'
 import FieldRow from './FieldRow.vue'
+import { vAutoGrow } from '../autoGrow.js'
+import { fitMessage, useFitState } from '../acblFit.js'
 import { unshownFields, focusSelectors, entryIdOfPath, rowKeyOfPath } from '../cardFields.js'
 import { bandOf } from '../levels.js'
 
@@ -413,6 +422,10 @@ function onRadioInline(path, value, checked) {
   // previous one because each <input> is :checked-bound to a comparison.
   props.writeField(path, checked ? value : null)
 }
+
+// How a value prints on the ACBL card, where not as it is (acblFit.js)
+const fitState = useFitState()
+const fitNote = path => (path ? fitMessage(fitState?.value, (spellings(path) || [path])[0]) : '')
 
 const sectionMeta = computed(() => SECTION_META.find(s => s.id === props.sectionId))
 const sectionNotes = computed(() => sectionMeta.value?.notes || [])
@@ -706,7 +719,9 @@ function renderField(field) {
 
 .range-input { width: 60px; }
 .number-input { width: 80px; }
-.text-input { min-width: 200px; max-width: 320px; }
+.text-input { min-width: 200px; width: 100%; max-width: 480px; box-sizing: border-box; resize: none; overflow: hidden; line-height: 1.35; display: block; }
+.text-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.fit-note { font-size: 11.5px; color: var(--text-secondary, #6b7280); line-height: 1.3; max-width: 480px; }
 .range-dash { color: var(--text-tertiary, #9ca3af); }
 
 .field-checkbox {

@@ -105,6 +105,11 @@ const NARROW_BY_DOC = new WeakMap()
 const BOLD_BY_DOC = new WeakMap()
 // The headline boxes the typography set in it
 const BOLD_SET_BY_DOC = new WeakMap()
+// What a built card's notes page takes from the card page: `small`, the
+// paths set too small to read, and `rest`, those that found no line
+const NOTES_BY_DOC = new WeakMap()
+// The printed rules a built card whites out where its text crosses them
+const ERASED_BY_DOC = new WeakMap()
 
 // The card's names and its general approach, set in semibold and a size
 // larger than the other boxes where their line has the height: they are
@@ -1713,6 +1718,64 @@ function applyTypography(pdf, form, narrow, templateName, cardData, overflow = n
 }
 
 /**
+ * White out a printed rule where a line of our text runs through it.
+ *
+ * A value set on two lines (a wrapped box, or a split pair) can put its
+ * second line across a rule printed for it: the 3NT box's "Long minor:
+ * AKQ-7, or / AK-8, no outside A or K" crossed its own underline, which
+ * read as a strike-through (Rick, 2026-11-28). The card is ours to fill:
+ * the rule goes where the text crosses it, across the box's width. A rule
+ * a line sits on (at or below its baseline) stays, and so does one above
+ * the capitals, such as the row above's.
+ */
+function eraseStruckRules(pdf, form, templateName) {
+  const ink = (TEMPLATE_INK[templateName] || []).filter(i => i[5])
+  const erased = []
+  ERASED_BY_DOC.set(pdf, erased)
+  if (!ink.length) return
+  const pages = pdf.getPages()
+  const pageOfDict = new Map()
+  pages.forEach((page, i) => {
+    const annots = page.node.Annots()
+    if (!annots) return
+    for (let a = 0; a < annots.size(); a++) {
+      try { pageOfDict.set(pdf.context.lookup(annots.get(a)), i) } catch { /* skip */ }
+    }
+  })
+  const { ascent, descent } = NARROW_INK
+  for (const field of form.getFields()) {
+    if (!(field instanceof PDFTextField)) continue
+    let text
+    try { text = field.getText() } catch { continue }
+    if (!text || !text.trim()) continue
+    const m = (field.acroField.getDefaultAppearance() || '').match(/([\d.]+)\s+Tf/)
+    const size = m ? Number(m[1]) : 0
+    if (!size) continue
+    const lines = text.split('\n')
+    const multi = field.isMultiline()
+    for (const w of field.acroField.getWidgets()) {
+      const pageIndex = pageOfDict.get(w.dict)
+      if (pageIndex == null) continue
+      const r = w.getRectangle()
+      // Where pdf-lib puts each line's baseline (see useInkMetrics)
+      const baselines = multi
+        ? lines.map((_, i) => r.y + r.height - TYPO.pad - (ascent + descent) * size * TYPO.lineHeightFactor * (i + 1))
+        : [r.y + r.height / 2 - ((ascent - descent) * size) / 2]
+      for (const [page, x, y, iw, ih] of ink) {
+        if (page !== pageIndex) continue
+        const left = Math.max(x, r.x), right = Math.min(x + iw, r.x + r.width)
+        if (right - left < 2) continue
+        const mid = y + ih / 2
+        if (!baselines.some(b => mid > b + 0.05 * size && mid < b + 0.6 * size)) continue
+        const spot = { page, x: left - 0.5, y: y - 0.4, w: right - left + 1, h: ih + 0.8, box: field.getName() }
+        pages[page].drawRectangle({ x: spot.x, y: spot.y, width: spot.w, height: spot.h, color: rgb(1, 1, 1), borderWidth: 0 })
+        erased.push(spot)
+      }
+    }
+  }
+}
+
+/**
  * Give every text widget a zero-width border, before any fitting.
  *
  * pdf-lib insets a field's text by (border width + 1) on every side, and
@@ -1932,8 +1995,10 @@ export async function buildAcblPdf(card, templateName = 'classic', { secondPage 
   if (!typeset && !overflow.placed.size && !overflow.rest.length) placeOverflow(form, overflow, templateName, markFont, null)
   // After the overflow: the diagnostic gives way to anything on its lines
   if (droppedPaths.length) await drawDiagnosticFooter(pdf, form, templateName, droppedPaths)
+  if (typeset) eraseStruckRules(pdf, form, templateName)
   forViewers(form)
   embedCardDataInPdf(pdf, card, writtenFields(form, templateName, MOVED_BY_DOC.get(pdf), overflow.placed))
+  NOTES_BY_DOC.set(pdf, { small, rest: overflow.rest })
   // What found no line on the card goes on a notes page: the second page,
   // or the third when the second is the scoresheet.
   if (secondPage === 'notes' || overflow.rest.length) {
@@ -2446,6 +2511,12 @@ export const ACBL_SPLIT_GROUPS = SPLIT_GROUPS
 export { isCheckOn, entryValue, sanitizeForWinAnsi }
 /** The boxes a built card prints in semibold (the names, the general approach). */
 export const boldBoxes = pdf => new Set(BOLD_SET_BY_DOC.get(pdf) || [])
+/** What a built card's notes page takes from its card page: `{ small, rest }` (card paths). */
+export const notesPageOverflow = pdf => NOTES_BY_DOC.get(pdf) || { small: [], rest: [] }
+/** The printed rules a built card whited out under its text: `[{ page, x, y, w, h }]`. */
+export const erasedRules = pdf => ERASED_BY_DOC.get(pdf) || []
+/** A value set below this size is repeated in full on the notes page. */
+export { SMALL_SIZE }
 
 function plusSuffixFor(entry, cardData) {
   if (entry.kind !== 'text' || !entry.card) return ''

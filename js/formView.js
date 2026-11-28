@@ -8,8 +8,9 @@
 import { PDFCheckBox, PDFTextField, TextAlignment } from 'pdf-lib'
 import {
   buildAcblPdf, readEmbeddedPayload, boldBoxes, leadCirclePositions, sanitizeForWinAnsi,
-  ACBL_FIELD_MAPS, ACBL_SPLIT_GROUPS,
+  notesPageOverflow, erasedRules, SMALL_SIZE, ACBL_FIELD_MAPS, ACBL_SPLIT_GROUPS,
 } from './acblClassicFillPdf.js'
+import { notesPageContent } from './notesPage.js'
 import { cardValues } from './checkCard.js'
 import { ledCards } from './leads.js'
 import { upgradeCard } from './migrate.js'
@@ -58,6 +59,18 @@ function restore(pieces, value, suffix = '') {
   return out
 }
 
+/**
+ * How a text value prints on the card, worst first where it is in several
+ * boxes: as it is ('fits'), carried into the box below ('wraps'), set
+ * smaller than the card's usual type ('smaller'), on a spare line, the
+ * template having no box for it ('line'), too small to read and so
+ * repeated on the notes page ('tiny'), or on the notes page only, with no
+ * room on the card ('notes').
+ */
+export const FIT_STATUS = ['fits', 'wraps', 'smaller', 'line', 'tiny', 'notes']
+// The usual type is 9pt; a value at 8 or more reads as it
+const FIT_SIZE = 8
+
 const qualifier = (cardData, path) =>
   readPath(cardData, `${path}_plus`) ? '+' : readPath(cardData, `${path}_minus`) ? '-' : ''
 
@@ -73,7 +86,14 @@ const qualifier = (cardData, path) =>
  *               checked,              a ticked box
  *               paths }],             the card fields it shows ([] for a
  *                                     box no setting fills yet)
- *     circles: [{ x, y, rx, ry, path }] }   the leads circled
+ *     circles: [{ x, y, rx, ry, path }],   the leads circled
+ *     erased: [{ x, y, w, h }],       printed rules the card whites out
+ *                                     where its text crosses them
+ *     fit: { [path]: { status, size } },   how each text value prints
+ *                                     (FIT_STATUS)
+ *     notes: { title, blocks, needed } }   the notes page (notesPage.js),
+ *                                     `needed` when the card can't print
+ *                                     without it
  */
 export async function formView(card, templateName = 'classic') {
   card = upgradeCard(card)
@@ -149,5 +169,30 @@ export async function formView(card, templateName = 'classic') {
     }
   }
 
-  return { width, height, boxes, circles }
+  // How each value prints
+  const fit = {}
+  const mark = (path, status, size = null) => {
+    const was = fit[path]
+    if (was && FIT_STATUS.indexOf(was.status) > FIT_STATUS.indexOf(status)) return
+    if (was && was.status === status && was.size != null && size != null && was.size <= size) return
+    fit[path] = { status, size }
+  }
+  const hasText = path => { const v = readPath(cardData, path); return (typeof v === 'string' && v.trim()) || typeof v === 'number' }
+  for (const box of boxes) {
+    if (box.kind !== 'text' || !box.text) continue
+    if (overflow[box.name]) { for (const p of box.paths) mark(p, 'line', box.size); continue }
+    for (const p of box.paths) {
+      if (!hasText(p)) continue
+      if (moved[box.name]) mark(p, 'wraps', box.size)
+      else mark(p, box.size < SMALL_SIZE ? 'tiny' : box.size < FIT_SIZE ? 'smaller' : 'fits', box.size)
+    }
+  }
+  const { small, rest } = notesPageOverflow(pdf)
+  for (const p of rest) mark(canonical(p), 'notes')
+  const notes = { ...notesPageContent(card, { small: [...small, ...rest] }), needed: rest.length > 0 }
+
+  const erased = erasedRules(pdf).filter(e => e.page === 0)
+    .map(e => ({ x: e.x, y: height - e.y - e.h, w: e.w, h: e.h }))
+
+  return { width, height, boxes, circles, erased, fit, notes }
 }

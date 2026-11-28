@@ -74,9 +74,10 @@ describe('the page after the card', () => {
     expect(title).toBe('Notes: Rick – Pat')
     expect(blocks.map(b => b.heading)).toEqual(['Notrump openings', 'Other conventions', 'Supplementary notes'])
     // A convention named as its own text needs no label
-    expect(blocks[0].items).toEqual([{ text: 'Smolen' }, { text: 'After 1NT–2♣–2♦, 2♥ is weak with both majors.' }])
-    expect(blocks[1].items).toEqual([{ text: 'Lead the queen from KQ doubleton' }])
-    expect(blocks[2].items).toEqual([
+    expect(blocks[0].items).toEqual([{ text: 'Smolen' }, { text: 'After 1NT–2♣–2♦, 2♥ is weak with both majors.', path: 'notes.notrump_notes' }])
+    expect(blocks[1].items.map(i => i.text)).toEqual(['Lead the queen from KQ doubleton'])
+    // Each item names the field it comes from, for the editor to open
+    expect(blocks[2].items.map(({ path, ...i }) => i)).toEqual([
       { subheading: 'Relays after 1♣' }, { text: '1♦ = 0–7\n' },
       { subheading: 'Defence to Multi' }, { text: 'Double = 13+ balanced' },
     ])
@@ -86,7 +87,7 @@ describe('the page after the card', () => {
     const long = { card_data: { two_level: { two_clubs: { notes: '2♦ waiting; 2♥ = 0-4 HCP, then 2♠ relays' } } } }
     const { blocks } = notesPageContent(long, { small: ['two_level.two_clubs.notes'] })
     const two = blocks.find(b => b.heading === 'Two-level openings')
-    expect(two?.items).toEqual([{ label: '2♣: responses / rebids', text: '2♦ waiting; 2♥ = 0-4 HCP, then 2♠ relays' }])
+    expect(two?.items).toEqual([{ label: '2♣: responses / rebids', text: '2♦ waiting; 2♥ = 0-4 HCP, then 2♠ relays', path: 'two_level.two_clubs.notes' }])
   })
 
   it('marks the card page and keeps the names clear of it', async () => {

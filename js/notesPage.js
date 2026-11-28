@@ -22,7 +22,8 @@ const sectionOf = path => path.split('.')[0]
  * What the notes page says: `{ title, blocks: [{ heading, items }] }`,
  * blocks in the spec's [notes] order and empty ones left out. An item is
  * `{ label?, text }` (a labelled value, or a paragraph of notes) or
- * `{ subheading }` (a supplementary page's `# ` line). `small` is the card
+ * `{ subheading }` (a supplementary page's `# ` line), with the card path it
+ * comes from where it has one (`path`). `small` is the card
  * paths whose values the card page set too small to read.
  */
 export function notesPageContent(card, { small = [] } = {}) {
@@ -36,7 +37,7 @@ export function notesPageContent(card, { small = [] } = {}) {
 
   for (const path of small) {
     const value = text(readPath(data, path))
-    if (value) under(sectionOf(path)).push({ label: FIELDS[path]?.label || path, text: value })
+    if (value) under(sectionOf(path)).push({ label: FIELDS[path]?.label || path, text: value, path })
   }
   for (const a of Array.isArray(data.other_agreements) ? data.other_agreements : []) {
     const t = text(a?.text)
@@ -52,7 +53,7 @@ export function notesPageContent(card, { small = [] } = {}) {
     const items = [...extras.get(p)]
     const value = readPath(data, p)
     const own = text(repeated.has(p) ? withoutRepeats(value, repeated.get(p)) : value)
-    if (own) items.push(...(p === 'notes.supplementary' ? pagesOf(own) : [{ text: own }]))
+    if (own) items.push(...(p === 'notes.supplementary' ? pagesOf(own) : [{ text: own }]).map(i => ({ ...i, path: p })))
     if (items.length) blocks.push({ heading: FIELDS[p].heading || FIELDS[p].label, items })
   }
   const names = text(data.metadata?.partner_names)

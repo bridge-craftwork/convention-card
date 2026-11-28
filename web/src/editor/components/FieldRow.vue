@@ -28,6 +28,7 @@
         :multiline="path.startsWith('notes.')"
         @update:modelValue="write($event || null)"
       />
+      <span v-if="fitNote" class="fit-note">{{ fitNote }}</span>
     </span>
   </div>
 </template>
@@ -38,6 +39,7 @@ import { field } from '../../../../js/spec.js'
 import { readPath } from '../../../../js/paths.js'
 import { colorizeSuits } from '../suits.js'
 import RichSuitField from './RichSuitField.vue'
+import { fitMessage, useFitState } from '../acblFit.js'
 
 // One field of the spec, by its kind: for a field no section's own row or
 // panel shows, and for search results.
@@ -73,6 +75,10 @@ const shown = computed(() => {
 
 const write = v => props.writeField(props.path, v)
 
+// How the value prints on the ACBL card, where not as it is (acblFit.js)
+const fitState = useFitState()
+const fitNote = computed(() => (def.value?.kind === 'text' ? fitMessage(fitState?.value, props.path) : ''))
+
 // "14+": a number, with the plus or minus where the spec has them. Anything
 // else is half typed: the card is left alone, and the box shows it on blur.
 function onNumber(raw) {
@@ -103,6 +109,7 @@ function onNumber(raw) {
 .field-value { font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
 .field-input { font: inherit; padding: 4px 8px; border: 1px solid var(--card-border, #e0ddd7); border-radius: 6px; max-width: 100%; }
 .number-input { width: 5em; }
+.fit-note { display: block; margin-top: 3px; font-size: 11.5px; color: var(--text-secondary, #6b7280); line-height: 1.3; }
 .field-checkbox { display: inline-flex; align-items: center; gap: 6px; }
 @media (max-width: 560px) {
   .field-row.generic { grid-template-columns: 1fr; gap: 4px; }

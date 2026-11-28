@@ -11,17 +11,19 @@
         @blur="onBlur"
         @keydown="onOutlineKey"
       ></textarea>
-      <input
+      <!-- One line of text, wrapped as tall as it needs (autoGrow.js) -->
+      <textarea
         v-else
         ref="inputEl"
-        type="text"
-        class="rich-suit-input"
+        v-auto-grow
+        rows="1"
+        class="rich-suit-input rich-suit-line"
         :value="modelValue || ''"
         :placeholder="placeholder"
         @input="onInput"
         @blur="onBlur"
         @keydown.enter.prevent="finishEdit"
-      />
+      ></textarea>
     </template>
     <span
       v-else
@@ -40,6 +42,7 @@
 import { ref, nextTick } from 'vue'
 import { colorizeSuits, normalizeSuitShorthand } from '../suits.js'
 import { outlineEdit } from '../outlineKeys.js'
+import { vAutoGrow } from '../autoGrow.js'
 
 const props = defineProps({
   modelValue: { type: String, default: '' },
@@ -113,6 +116,13 @@ function finishEdit(event) {
   background: white;
   color: var(--text-primary, #1a1a1a);
   box-sizing: border-box;
+}
+
+.rich-suit-line {
+  display: block;
+  resize: none;
+  overflow: hidden;
+  line-height: 18px;
 }
 
 .rich-suit-input:focus {
