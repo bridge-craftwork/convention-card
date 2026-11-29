@@ -59,6 +59,12 @@
  {
   "id": "two_over_one",
   "section": "major_openings",
+  "choicePath": "major_openings.two_over_one.rebid_style",
+  "choices": [
+    { "value": "lawrence", "label": "2M default rebid" },
+    { "value": "bergen", "label": "2NT default rebid" },
+    { "value": "schuler", "label": "Schuler Shift" }
+  ],
   "name": "Two-over-one game force",
   "desc": "2♣/2♦/2♥ response = GF",
   "cardPath": "major_openings.two_over_one.play",

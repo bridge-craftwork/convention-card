@@ -173,7 +173,9 @@
           :show-coverage="showCoverage"
           :show-prof="showProf"
           :editable="editable"
+          :choice="e.choicePath ? (readField(e.choicePath) ?? specField(e.choicePath)?.default ?? null) : null"
           @toggle="(id, checked) => $emit('toggle', id, checked)"
+          @choose="(path, value) => writeField(path, value)"
         />
       </div>
     </div>
