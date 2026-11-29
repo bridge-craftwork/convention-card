@@ -54,7 +54,13 @@ const read = path => readPath(props.card?.card_data, path)
 const value = computed(() => read(props.path))
 const isList = computed(() => Array.isArray(value.value))
 const offTheList = computed(() => value.value != null && value.value !== '' && !def.value?.options?.includes(value.value))
-const humanise = o => { const s = String(o).replace(/_/g, ' '); return s.charAt(0).toUpperCase() + s.slice(1) }
+// An option as the pack names it (`option_labels`), else its key in words
+const humanise = o => {
+  const own = def.value?.option_labels?.[o]
+  if (own) return own
+  const s = String(o).replace(/_/g, ' ')
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
 
 const canQualify = computed(() => !!field(`${props.path}_plus`))
 const number = computed(() => {
