@@ -1,5 +1,6 @@
 <template>
   <section class="leads-panel">
+    <p class="leads-legend">The card in <b>bold</b> is the ACBL card's standard lead: circle a card only where you lead another.</p>
     <div class="leads-grid">
       <div v-for="col in COLUMNS" :key="col.key" class="leads-block">
         <div class="leads-col-head">{{ col.label }}</div>
@@ -60,6 +61,7 @@
               :key="pat.key"
               :pattern="pat.label"
               :selected="leadChoice(col.key, 'length', pat.key)"
+              :bold="boldLead(leadPath(col.key, 'length', pat.key))"
               :editable="editable"
               @pick="(idx) => pickLead(col.key, 'length', pat.key, idx)"
             />
@@ -74,6 +76,7 @@
               :key="pat.key"
               :pattern="pat.label"
               :selected="leadChoice(col.key, 'honors', pat.key)"
+              :bold="boldLead(leadPath(col.key, 'honors', pat.key))"
               :editable="editable"
               @pick="(idx) => pickLead(col.key, 'honors', pat.key, idx)"
             />
@@ -131,6 +134,7 @@
 import RichSuitField from './RichSuitField.vue'
 import PatternSelector from './PatternSelector.vue'
 import { ledCards, ledValue } from '../../../../js/leads.js'
+import { boldLead } from '../../../../js/leadDefaults.js'
 
 const COLUMNS = [
   { key: 'vs_suits', label: 'vs Suit contracts' },
@@ -235,6 +239,12 @@ function honorPatterns(col) {
 </script>
 
 <style scoped>
+.leads-legend {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--text-secondary, #6b7280);
+}
+
 .leads-panel {
   margin-bottom: 20px;
   padding: 14px 16px;

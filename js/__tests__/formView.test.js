@@ -110,3 +110,27 @@ describe('what the form view says about each value', () => {
     expect(items).toContainEqual({ text: 'Smolen after Stayman', path: 'notes.notrump_notes' })
   })
 })
+
+// The ACBL cards print the standard lead in bold: "circle card led, if not
+// in bold" (js/leadDefaults.js).
+describe('the leads in bold', () => {
+  const card = leads => ({ name: 'Leads', card_data: { schema_version: '2.0', leads } })
+  const xxx = n => ({ vs_suits: { length: { lead_choice_xxx: n } } })
+  const circled = view => view.circles.filter(c => c.path === 'leads.vs_suits.length.lead_choice_xxx').length
+
+  it('circles no lead the card prints in bold, and every other', async () => {
+    // The Classic bolds the low card of xxx; the New bolds no length lead
+    expect(circled(await formView(card(xxx(3)), 'classic'))).toBe(0)
+    expect(circled(await formView(card(xxx(1)), 'classic'))).toBe(1)
+    expect(circled(await formView(card(xxx(3)), 'new'))).toBe(1)
+    // Either of two cards: both circled, the bold one too
+    expect(circled(await formView(card(xxx([1, 3])), 'classic'))).toBe(2)
+  })
+
+  it('offers every card of a holding to click, saying which the card leads', async () => {
+    const view = await formView(card(xxx(3)), 'classic')
+    const cards = view.leadCards.filter(c => c.path === 'leads.vs_suits.length.lead_choice_xxx')
+    expect(cards.map(c => [c.n, c.led])).toEqual([[1, false], [2, false], [3, true]])
+    for (const c of cards) expect(c.w).toBeGreaterThan(0)
+  })
+})

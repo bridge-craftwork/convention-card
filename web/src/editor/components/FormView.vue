@@ -2,7 +2,7 @@
   <section class="form-view">
     <p class="form-intro">
       The card as the ACBL {{ TEMPLATE_LABEL[template] }} card prints it, unsaved changes included.
-      Click a box to change it.
+      Click a box to change it, or a lead to circle it.
       <span v-if="busy" class="form-busy">Updating…</span>
     </p>
     <p v-if="error" class="form-error">{{ error }}</p>
@@ -31,6 +31,19 @@
             >{{ box.lines.join('\n') }}</span>
             <span v-else-if="box.checked" class="tick" aria-label="ticked">✔</span>
           </button>
+        </template>
+        <!-- The leads: a click circles a card, or uncircles it -->
+        <template v-if="editable">
+          <button
+            v-for="c in leadCards"
+            :key="c.path + c.n"
+            type="button"
+            class="lead-card"
+            :style="place(c)"
+            :title="`${labelOf(c.path)}: ${c.led ? 'uncircle' : 'circle'} this card`"
+            :aria-pressed="c.led"
+            @click="toggleLead(c)"
+          ></button>
         </template>
         <svg class="form-circles" :viewBox="`0 0 ${page.width} ${page.height}`" preserveAspectRatio="none" aria-hidden="true">
           <ellipse v-for="(c, i) in circles" :key="i" :cx="c.x" :cy="c.y" :rx="c.rx" :ry="c.ry" />
@@ -105,6 +118,7 @@
 import { nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from 'vue'
 import { field as specField } from '../../../../js/spec.js'
 import { ACBL_FIT } from '../acblFit.js'
+import { ledValue } from '../../../../js/leads.js'
 import FieldRow from './FieldRow.vue'
 import classicPage from '../../../../assets/forms/acbl-classic-1.webp?url'
 import newPage from '../../../../assets/forms/acbl-new-1.webp?url'
@@ -141,6 +155,7 @@ if (typeof document !== 'undefined' && !document.getElementById('form-view-fonts
 const page = ref({ width: 576, height: 612 })
 const boxes = shallowRef([])
 const circles = shallowRef([])
+const leadCards = shallowRef([])
 const erased = shallowRef([])
 const notes = shallowRef(null)
 const busy = ref(false)
@@ -207,6 +222,15 @@ onBeforeUnmount(() => {
   document.removeEventListener('keydown', onKey)
 })
 
+// A lead's card circled or uncircled, as the guided view's leads do: a
+// partnership that leads either card of a holding circles both
+function toggleLead(c) {
+  if (!props.editable) return
+  const current = leadCards.value.filter(o => o.path === c.path && o.led).map(o => o.n)
+  const next = c.led ? current.filter(n => n !== c.n) : [...current, c.n]
+  props.writeField(c.path, ledValue(next))
+}
+
 // ─── Built again a moment after the card stops changing ──────
 let timer = null
 let run = 0
@@ -222,6 +246,7 @@ async function refresh() {
     page.value = { width: view.width, height: view.height }
     boxes.value = view.boxes
     circles.value = view.circles
+    leadCards.value = view.leadCards
     erased.value = view.erased
     notes.value = view.notes
     fitState.value = { fit: view.fit, template: props.template }
@@ -298,6 +323,11 @@ onBeforeUnmount(() => clearTimeout(timer))
   font-size: 1.5cqw;
   line-height: 1;
 }
+.lead-card {
+  position: absolute; padding: 0; border: none; background: transparent;
+  border-radius: 50%; cursor: pointer;
+}
+.lead-card:hover, .lead-card:focus-visible { background: rgba(199, 26, 31, 0.15); outline: none; }
 .form-circles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .form-circles ellipse { fill: none; stroke: #c71a1f; stroke-width: 0.6; }
 
