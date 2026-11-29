@@ -109,7 +109,7 @@ export const STRUCTURED_FIELDS = {
       kind: 'select', options: ['never', 'sometimes', 'always'] },
     { label: 'Systems on vs', cardPath: 'notrump.one_nt.sys_on_vs',
       kind: 'text', placeholder: 'e.g. X, 2♣' },
-    { label: '1NT double', kind: 'inline_checks',
+    { label: 'Double after they overcall our 1NT', kind: 'inline_checks',
       paths: [
         { label: 'Negative', cardPath: 'notrump.dbl.negative' },
         { label: 'Penalty',  cardPath: 'notrump.dbl.penalty' }
@@ -120,12 +120,14 @@ export const STRUCTURED_FIELDS = {
       kind: 'text', placeholder: 'e.g. penalty at 2-level' },
     { label: 'Lebensohl notes', cardPath: 'notrump.lebensohl.description',
       kind: 'text', placeholder: 'e.g. fast denies stopper' },
-    { label: 'Texas transfers', kind: 'inline_checks',
+    // The bids, as the ACBL New card's boxes are, with what each transfers
+    // to: a bare "4♦" read as a transfer to diamonds.
+    { label: 'Texas: bids that transfer', kind: 'inline_checks',
       paths: [
-        { label: '4♣',  cardPath: 'notrump.texas.bid_4c' },
-        { label: '4♦',  cardPath: 'notrump.texas.bid_4d' },
-        { label: '4♥',  cardPath: 'notrump.texas.bid_4h' },
-        { label: '4♠',  cardPath: 'notrump.texas.bid_4s' }
+        { label: '4♣ (South African)', cardPath: 'notrump.texas.bid_4c' },
+        { label: '4♦ → ♥',  cardPath: 'notrump.texas.bid_4d' },
+        { label: '4♥ → ♠',  cardPath: 'notrump.texas.bid_4h' },
+        { label: '4♠ → minor', cardPath: 'notrump.texas.bid_4s' }
       ] },
     // ─── 2NT ───
     { label: '2NT range', kind: 'range',
