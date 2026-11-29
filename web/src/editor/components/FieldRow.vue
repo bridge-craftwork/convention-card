@@ -24,7 +24,7 @@
         :model-value="value ?? ''"
         editable
         block
-        :multiline="path.startsWith('notes.')"
+        :multiline="path.startsWith('notes.') || def?.note === true"
         @update:modelValue="write($event || null)"
       />
       <span v-if="fitNote" class="fit-note">{{ fitNote }}</span>
