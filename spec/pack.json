@@ -1,6 +1,6 @@
 {
  "generated_from": "bridge-common-conventions pack.json (do not edit: node scripts/sync_pack.mjs)",
- "source_commit": "dce1b376b670b8b7fdc9f1d964e6246883eccde3",
+ "source_commit": "10b86149fed76705f20747e1afc418e73c0669f1",
  "schema": "pack/v1",
  "pack": {
   "name": "bridge-common-conventions",
@@ -5451,6 +5451,7 @@
    "style": {
     "kind": "enum",
     "label": "Bidding style",
+    "hidden": true,
     "options": [
      "standard",
      "bba"
