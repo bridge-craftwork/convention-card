@@ -109,7 +109,7 @@ export const STRUCTURED_FIELDS = {
       kind: 'select', options: ['never', 'sometimes', 'always'] },
     { label: 'Systems on vs', cardPath: 'notrump.one_nt.sys_on_vs',
       kind: 'text', placeholder: 'e.g. X, 2♣' },
-    { label: 'Double after they overcall our 1NT', kind: 'inline_checks',
+    { label: '1NT (2+x) X', kind: 'inline_checks',
       paths: [
         { label: 'Negative', cardPath: 'notrump.dbl.negative' },
         { label: 'Penalty',  cardPath: 'notrump.dbl.penalty' }
@@ -124,7 +124,7 @@ export const STRUCTURED_FIELDS = {
     // to: a bare "4♦" read as a transfer to diamonds.
     { label: 'Texas: bids that transfer', kind: 'inline_checks',
       paths: [
-        { label: '4♣ (South African)', cardPath: 'notrump.texas.bid_4c' },
+        { label: '4♣ (2-under)', cardPath: 'notrump.texas.bid_4c' },
         { label: '4♦ → ♥',  cardPath: 'notrump.texas.bid_4d' },
         { label: '4♥ → ♠',  cardPath: 'notrump.texas.bid_4h' },
         { label: '4♠ → minor', cardPath: 'notrump.texas.bid_4s' }
@@ -189,14 +189,6 @@ export const STRUCTURED_FIELDS = {
     { label: '1NT response is forcing',   cardPath: 'major_openings.one_nt_response.forcing',  kind: 'boolean' },
     { label: '1NT response is semi-forcing', cardPath: 'major_openings.one_nt_response.semi_forcing', kind: 'boolean' },
     { label: 'Bypass 1♠ over 1♥',         cardPath: 'major_openings.one_nt_response.bypass_1s', kind: 'boolean' },
-    // Unset reads as the spec's default (bergen).
-    { label: '2/1 rebid style', cardPath: 'major_openings.two_over_one.rebid_style', kind: 'radio_inline',
-      filterByLevel: true,
-      options: [
-        { value: 'bergen',   label: 'Bergen' },
-        { value: 'lawrence', label: 'Lawrence' },
-        { value: 'schuler',  label: 'Schuler Shift' }
-      ] },
     { label: 'Artificial raises: 3NT (4333)', cardPath: 'major_openings.three_nt_raise.play',   kind: 'boolean' },
     { label: 'Artificial raises: other',  cardPath: 'major_openings.art_raises_other',
       kind: 'text', placeholder: 'e.g. Modified Jacoby 2NT' },
@@ -538,7 +530,15 @@ const ROWS = [
 
   // ─── Major openings ───
   {
-    id: 'two_over_one', section: 'major_openings', of: 'bidding_conventions/two_over_one', name: 'Two-over-one game force'
+    id: 'two_over_one', section: 'major_openings', of: 'bidding_conventions/two_over_one', name: 'Two-over-one game force',
+    // Opener's rebid style, shown under the row while 2/1 is played. Unset
+    // reads as the pack's default (bergen).
+    choicePath: 'major_openings.two_over_one.rebid_style',
+    choices: [
+      { value: 'lawrence', label: '2M default rebid' },
+      { value: 'bergen',   label: '2NT default rebid' },
+      { value: 'schuler',  label: 'Schuler Shift' }
+    ]
   },
   {
     id: 'jacoby_2nt', section: 'major_openings', of: 'bidding_conventions/jacoby_2nt',

@@ -33,6 +33,19 @@
         >{{ status.level }}<template v-if="status.levelNumber"> · {{ status.levelNumber }}</template></span>
       </div>
       <div class="row-desc" v-html="colorizeSuits(entry.desc)"></div>
+      <div v-if="entry.choices && status.checked" class="row-choices" role="radiogroup" :aria-label="entry.name">
+        <label v-for="c in entry.choices" :key="c.value" class="row-choice" :title="choiceTitle(c)">
+          <input
+            type="radio"
+            :name="`choice-${entry.id}`"
+            :value="c.value"
+            :checked="choice === c.value"
+            :disabled="!editable"
+            @change="$emit('choose', entry.choicePath, c.value)"
+          />
+          <span v-html="colorizeSuits(c.label)"></span>
+        </label>
+      </div>
     </div>
   </div>
 </template>
@@ -40,16 +53,26 @@
 <script setup>
 import { computed } from 'vue'
 import { colorizeSuits } from '../suits.js'
+import { field as specField } from '../../../../js/spec.js'
 
 const props = defineProps({
   entry: { type: Object, required: true },
   status: { type: Object, required: true },
   showCoverage: { type: Boolean, default: false },
   showProf: { type: Boolean, default: false },
-  editable: { type: Boolean, default: false }
+  editable: { type: Boolean, default: false },
+  // The value of entry.choicePath, for a row that offers entry.choices
+  choice: { type: String, default: null }
 })
 
-defineEmits(['toggle'])
+defineEmits(['toggle', 'choose'])
+
+// The option's own words from the pack's description, where it has them
+const choiceTitle = c => {
+  const desc = specField(props.entry.choicePath)?.desc || ''
+  const m = desc.match(new RegExp(`\\b${c.value} \\(([^)]*)\\): ([^.]*)`))
+  return m ? `${m[1]}: ${m[2]}` : ''
+}
 
 const profClass = computed(() => `bar-prof-${props.status.profStatus}`)
 const profLabel = computed(() => {
@@ -172,6 +195,21 @@ const alertTitle = computed(() => (props.status.alertCalls || [])
   color: var(--text-secondary, #6b7280);
   margin-top: 2px;
 }
+
+.row-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.row-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+.row-choice input { margin: 0; }
 
 .row-desc :deep(.suit-red) { color: #d32f2f; }
 .row-desc :deep(.suit-black) { color: #1a1a1a; }

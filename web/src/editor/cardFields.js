@@ -68,14 +68,16 @@ export function sectionOfPath(path) {
   return SECTION_IDS.has(top) ? top : 'other_conventions'
 }
 
-// A range end's plus or minus goes with the end: "14+" in one box.
-const isQualifier = path => /_(plus|minus)$/.test(path) && !!FIELDS[path.replace(/_(plus|minus)$/, '')]
+// A range end's plus or minus goes with the end: "14+" in one box. A
+// setting the pack marks `hidden` is an engine's (general.style): not offered.
+const notOffered = path =>
+  FIELDS[path]?.hidden === true || (/_(plus|minus)$/.test(path) && !!FIELDS[path.replace(/_(plus|minus)$/, '')])
 
 const SHOWN = new Set([...ROW_SECTION.keys(), ...NOTE_SECTION.keys(), ...WIDGET_FIELDS])
 
 /** The fields of `sectionId` that none of its rows or panels show. */
 export function unshownFields(sectionId) {
-  return Object.keys(FIELDS).filter(p => !SHOWN.has(p) && !isQualifier(p) && sectionOfPath(p) === sectionId)
+  return Object.keys(FIELDS).filter(p => !SHOWN.has(p) && !notOffered(p) && sectionOfPath(p) === sectionId)
 }
 
 const SUIT_LETTERS = { '♣': 'c', '♦': 'd', '♥': 'h', '♠': 's' }
@@ -97,7 +99,7 @@ function namesOf(path, def) {
   return [def.label, ...(ENTRY_NAMES.get(path) || []), ...(ROW_LABELS.get(path) || []), ...names].filter(Boolean)
 }
 
-const INDEX = Object.entries(FIELDS).filter(([p]) => !isQualifier(p)).map(([path, def]) => ({
+const INDEX = Object.entries(FIELDS).filter(([p]) => !notOffered(p)).map(([path, def]) => ({
   path,
   label: def.label || path,
   section: sectionOfPath(path),
