@@ -4,8 +4,7 @@
     <span class="field-value">
       <template v-if="!editable || isList">{{ shown }}</template>
       <label v-else-if="def?.kind === 'bool'" class="field-checkbox">
-        <input type="checkbox" :checked="value === true" @change="write($event.target.checked)" />
-        <span>{{ value === true ? 'Yes' : 'No' }}</span>
+        <input type="checkbox" :checked="value === true" @change="write($event.target.checked)" :aria-label="def?.label || path" />
       </label>
       <select v-else-if="def?.kind === 'enum'" class="field-input" :value="value ?? ''" @change="write($event.target.value || null)">
         <option value="">—</option>

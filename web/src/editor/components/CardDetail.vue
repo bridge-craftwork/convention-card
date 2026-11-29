@@ -102,7 +102,6 @@
                 :checked="!!readField(f.cardPath)"
                 @change="onFieldInput(f.cardPath, $event.target.checked, 'boolean')"
               />
-              <span>{{ readField(f.cardPath) ? 'Yes' : 'No' }}</span>
             </label>
           </template>
 
@@ -187,16 +186,32 @@
     </div>
 
     <!-- Every other field of this section: nothing on a card is hidden -->
+    <!-- Under its convention, a setting shows while the convention is played -->
     <div v-if="moreFields.length" class="more-fields">
       <div class="conventions-label">More fields</div>
-      <FieldRow
-        v-for="p in moreFields"
-        :key="p"
-        :path="p"
-        :card="card"
-        :editable="editable"
-        :write-field="writeField"
-      />
+      <div v-for="g in moreGroups" :key="g.id" class="more-group" :class="{ ungrouped: !g.name }">
+        <div v-if="g.name" class="more-group-head" v-html="colorizeSuits(g.name)"></div>
+        <FieldRow
+          v-if="g.own"
+          :path="g.own"
+          :card="card"
+          :editable="editable"
+          :write-field="writeField"
+        />
+        <div class="more-group-body" :class="{ indented: g.name }">
+          <FieldRow
+            v-for="p in g.shown"
+            :key="p"
+            :path="p"
+            :card="card"
+            :editable="editable"
+            :write-field="writeField"
+          />
+          <div v-if="g.waiting" class="more-waiting">
+            {{ g.waiting }} more {{ g.waiting === 1 ? 'setting' : 'settings' }} when you play {{ g.plainName }}
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- What the card plays that has no field of its own -->
@@ -256,7 +271,9 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { SECTION_META, STRUCTURED_FIELDS, getCatalogEntries, getLevelForStructuredField } from '../conventionCatalog.js'
 import { colorizeSuits } from '../suits.js'
-import { field as specField, spellings } from '../../../../js/spec.js'
+import { field as specField, spellings, CONVENTIONS } from '../../../../js/spec.js'
+import { addressMaps } from '../../../../js/pack.js'
+import PACK from '../../../../spec/pack.json' with { type: 'json' }
 import { readPath } from '../../../../js/paths.js'
 import ConventionRow from './ConventionRow.vue'
 import VsNtDefense from './VsNtDefense.vue'
@@ -271,6 +288,9 @@ import { vAutoGrow } from '../autoGrow.js'
 import { fitMessage, useFitState } from '../acblFit.js'
 import { unshownFields, focusSelectors, entryIdOfPath, rowKeyOfPath } from '../cardFields.js'
 import { bandOf } from '../levels.js'
+
+// A convention's switch, by its ID (notrump.stayman.play for Stayman)
+const SWITCH_OF = addressMaps(PACK).path
 
 const props = defineProps({
   sectionId: { type: String, required: true },
@@ -347,6 +367,37 @@ watch(() => props.focusPath, async path => {
 
 // A row's choice. `defaultWith`: while that convention is played, an unset
 // choice is the spec's default, and the card reads as that
+// More fields by convention (a field's `skill`). A convention's switch
+// heads its group, its own box where it is one of these fields; its other
+// settings show while it is played, or when they hold something. The
+// fields of no convention follow, as they are.
+const filled = v => v != null && v !== '' && v !== false && !(Array.isArray(v) && !v.length)
+const isOn = path => {
+  const v = readField(path)
+  return v === true || (v == null && specField(path)?.default === true)
+}
+const moreGroups = computed(() => {
+  const groups = new Map()
+  const loose = []
+  for (const p of moreFields.value) {
+    const id = [specField(p)?.skill].flat()[0]
+    if (!PACK.conventions[id]) loose.push(p)
+    else groups.set(id, [...(groups.get(id) || []), p])
+  }
+  const out = [...groups].map(([id, paths]) => {
+    const tail = id.split('/').pop()
+    const own = paths.find(p => p.endsWith('.play')) || paths.find(p => p.split('.').pop() === tail) || null
+    const sw = own || SWITCH_OF.get(id) || null
+    const on = !sw || isOn(sw)
+    const rest = paths.filter(p => p !== own)
+    const shown = on ? rest : rest.filter(p => filled(readField(p)) || specField(revealed.value)?.path === p)
+    const name = CONVENTIONS[id]?.name || specField(sw)?.label || tail.replace(/_/g, ' ')
+    return { id, name, plainName: name, own, shown, waiting: rest.length - shown.length }
+  })
+  if (loose.length) out.push({ id: '', name: out.length ? 'Other settings' : '', own: null, shown: loose, waiting: 0 })
+  return out
+})
+
 function chosen(f) {
   const v = readField(f.cardPath)
   return v == null && f.defaultWith && readField(f.defaultWith) === true ? specField(f.cardPath)?.default : v
@@ -625,6 +676,23 @@ function renderField(field) {
 
 .more-fields {
   margin-top: 16px;
+}
+
+.more-group + .more-group { margin-top: 10px; }
+
+.more-group-head {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary, #6b7280);
+  padding: 4px 0 2px;
+}
+
+.more-group-body.indented { padding-left: 14px; border-left: 2px solid var(--card-border, #e0ddd7); }
+
+.more-waiting {
+  font-size: 12px;
+  color: var(--text-secondary, #6b7280);
+  padding: 4px 0;
 }
 
 .agreement-row {
