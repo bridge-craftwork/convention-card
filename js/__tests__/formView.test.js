@@ -49,6 +49,11 @@ describe('the Classic form view', () => {
     expect(box('NAMES').bold).toBe(true)
   })
 
+  it('centers a number or a bid in its blank, and keeps words at the left', () => {
+    expect(box('to_4').align).toBe('center')
+    expect(box('NOTRUMP OPENING BIDS').align).toBe('left')
+  })
+
   it('shows suits as symbols where the PDF has letters', () => {
     expect(box('NOTRUMP OPENING BIDS').text).toBe('Puppet over 1C only')
     expect(box('NOTRUMP OPENING BIDS').lines.join(' ')).toBe('Puppet over 1♣ only')

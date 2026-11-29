@@ -17,7 +17,7 @@
  * user clicks Export (no impact on initial page load).
  */
 
-import { ParseSpeeds, PDFDocument, PDFCheckBox, PDFRadioGroup, PDFTextField, PDFName, PDFDict, PDFArray, PDFRef, PDFHexString, PDFString, PDFBool, StandardFonts, rgb } from 'pdf-lib'
+import { ParseSpeeds, PDFDocument, PDFCheckBox, PDFRadioGroup, PDFTextField, PDFName, PDFDict, PDFArray, PDFRef, PDFHexString, PDFString, PDFBool, StandardFonts, TextAlignment, rgb } from 'pdf-lib'
 import fontkit from '@pdf-lib/fontkit'
 import { readPath } from './paths.js'
 import { ntHeadingText, ntColumnFilled, NT_STRONG_INCLUDES } from './ntDefenses.js'
@@ -1729,6 +1729,27 @@ function applyTypography(pdf, form, narrow, templateName, cardData, overflow = n
  * a line sits on (at or below its baseline) stays, and so does one above
  * the capitals, such as the row above's.
  */
+// A value written in a blank as a person writes it: a number ("15", "15+"),
+// a range ("15-17") or a bid ("4H", "3NT"), the suits being letters by
+// now (sanitizeForWinAnsi).
+const SHORT_VALUE = /^(\d{1,2}[+-]?|\d{1,2}\s*[-\u2013]\s*\d{1,2}[+-]?|[1-7]\s*(NT|N|[CDHS]))$/i
+
+/**
+ * Short values sit in the middle of their blank ("1 level __8__ to __16__",
+ * "thru __4H__"), where the templates' boxes start them at the left. Words
+ * keep to the left, as does a box the template aligns itself.
+ */
+function centerShortValues(form) {
+  for (const field of form.getFields()) {
+    if (!(field instanceof PDFTextField)) continue
+    let text
+    try { text = field.getText() } catch { continue }
+    if (!text || !SHORT_VALUE.test(text.trim())) continue
+    if (field.getAlignment() !== TextAlignment.Left) continue
+    field.setAlignment(TextAlignment.Center)
+  }
+}
+
 function eraseStruckRules(pdf, form, templateName) {
   const ink = (TEMPLATE_INK[templateName] || []).filter(i => i[5])
   const erased = []
@@ -1997,6 +2018,7 @@ export async function buildAcblPdf(card, templateName = 'classic', { secondPage 
   // After the overflow: the diagnostic gives way to anything on its lines
   if (droppedPaths.length) await drawDiagnosticFooter(pdf, form, templateName, droppedPaths)
   if (typeset) eraseStruckRules(pdf, form, templateName)
+  centerShortValues(form)
   forViewers(form)
   embedCardDataInPdf(pdf, card, writtenFields(form, templateName, MOVED_BY_DOC.get(pdf), overflow.placed))
   NOTES_BY_DOC.set(pdf, { small, rest: overflow.rest })
