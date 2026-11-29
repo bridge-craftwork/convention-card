@@ -41,7 +41,7 @@ describe('a card in schema 3 reads as it does in the working form', () => {
     const working = upgradeCardData(structuredClone(card.card_data || card))
     const saved = toSchema3(working)
     it(`${name}: is saved in schema 3`, () => {
-      expect(saved.schema_version).toBe('3.0')
+      expect(saved.schema_version).toBe('3.1')
       expect(saved.conventions).toBeTruthy()
     })
     for (const [reader, read] of Object.entries(READERS)) {

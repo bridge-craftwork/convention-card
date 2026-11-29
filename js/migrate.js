@@ -9,6 +9,8 @@
 //   so a convention the card shows only by its treatments or in a note reads
 //   as played, as it does in schema 3.
 // - A schema 3 card is converted to the working form.
+// - Whatever the version, a setting schema 3 later renamed
+//   (migrations/3.0-to-3.1.toml and after) is moved to its new name.
 //
 // The bridge-card crate's migrate.rs and pack.rs follow the same rules.
 
@@ -25,6 +27,11 @@ import { fromSchema3, normalise } from './schema3.js'
 export const CARD_SCHEMA_VERSION = '2.0'
 
 const MIGRATIONS = [MIGRATION_1_TO_2]
+// Schema 3's minor steps, in order: settings renamed (`[rename]`). A
+// setting's name is its working-form path, so they apply to the working form.
+const SETTING_RENAMES = Object.values(PACK_DOC.migrations)
+  .filter(m => /^3\./.test(m.from || '') && m.rename)
+  .sort((a, b) => String(a.from).localeCompare(String(b.from), undefined, { numeric: true }))
 
 const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v)
 const major = version => {
@@ -122,15 +129,28 @@ const same = (a, b) => JSON.stringify(canonical(a)) === JSON.stringify(canonical
  */
 export function migrateCardData(cardData) {
   if (!isObject(cardData)) return cardData
-  if (major(cardData.schema_version) >= 3) return first(fromSchema3(cardData))
-  if (!needsUpgrade(cardData)) return cardData
+  if (major(cardData.schema_version) >= 3) return first(renameSettings(fromSchema3(cardData), true))
+  if (!needsUpgrade(cardData)) return renameSettings(cardData)
   const card = JSON.parse(JSON.stringify(cardData))
   for (const m of MIGRATIONS) {
     if (major(card.schema_version) >= major(m.to)) continue
     apply(m, card, JSON.parse(JSON.stringify(card)))
     card.schema_version = m.to
   }
-  return first(card)
+  return first(renameSettings(card, true))
+}
+
+/**
+ * `card` (the working form) with the settings schema 3 renamed under their
+ * new names: the same object when it holds none of the old ones, else a
+ * copy, unless `own` says the card is already a copy to change in place.
+ */
+function renameSettings(card, own = false) {
+  const holds = m => Object.keys(m.rename).some(p => leaf(card, p) !== undefined)
+  if (!SETTING_RENAMES.some(holds)) return card
+  const out = own ? card : JSON.parse(JSON.stringify(card))
+  for (const m of SETTING_RENAMES) apply(m, out, JSON.parse(JSON.stringify(out)))
+  return out
 }
 
 // `schema_version` first, as the library writes it.

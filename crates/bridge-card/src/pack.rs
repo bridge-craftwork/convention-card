@@ -24,7 +24,7 @@ use crate::registry::{FieldDef, FieldKind, Registry, Value};
 use crate::Error;
 
 /// The card schema a pack's cards are written in.
-pub const CARD_SCHEMA_VERSION: &str = "3.0";
+pub const CARD_SCHEMA_VERSION: &str = "3.1";
 
 /// Keys of a card entry that are not treatments.
 pub const RESERVED: &[&str] = &["play", "text", "from", "for"];
@@ -86,6 +86,25 @@ impl Function {
                 .collect()
         }
     }
+}
+
+/// One of schema 3's minor steps (`migrations/3.0-to-3.1.toml` and after):
+/// settings renamed, old name to new.
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct SettingRenames {
+    #[serde(default)]
+    pub from: String,
+    #[serde(default)]
+    pub rename: BTreeMap<String, String>,
+}
+
+/// Schema 3's minor steps in order, as (old, new) pairs.
+fn ordered_renames(mut steps: Vec<SettingRenames>) -> Vec<(String, String)> {
+    let key = |s: &SettingRenames| -> Vec<u64> {
+        s.from.split('.').map(|p| p.parse().unwrap_or(0)).collect()
+    };
+    steps.sort_by_key(key);
+    steps.into_iter().flat_map(|s| s.rename).collect()
 }
 
 /// `migrations/2-to-3.toml`.
@@ -166,6 +185,8 @@ pub struct Pack {
     pub(crate) registry: Registry,
     pub functions: Vec<Function>,
     pub migration: Migration3,
+    /// Settings renamed since schema 3.0, (old, new), in order.
+    pub renames: Vec<(String, String)>,
     targets: HashMap<String, Target>,
     /// Treatments marked `independent`: read whatever the convention's own
     /// switch says (another place the convention is played).
@@ -245,6 +266,7 @@ impl Pack {
         let mut manifest = toml::Table::new();
         let mut functions_doc = toml::Table::new();
         let mut migration = Migration3::default();
+        let mut renames: Vec<SettingRenames> = Vec::new();
         let mut defs: Vec<(String, toml::Table)> = Vec::new();
         let mut settings: Vec<(String, toml::Table)> = Vec::new();
         for (name, text) in files {
@@ -255,6 +277,12 @@ impl Pack {
             } else if name == "migrations/2-to-3.toml" {
                 migration =
                     toml::from_str(text).map_err(|e| Error::toml(&e, text).in_file(name))?;
+            } else if name.starts_with("migrations/3.") && name.ends_with(".toml") {
+                let step: SettingRenames =
+                    toml::from_str(text).map_err(|e| Error::toml(&e, text).in_file(name))?;
+                if step.from.starts_with("3.") {
+                    renames.push(step);
+                }
             } else if let Some(id) = name
                 .strip_prefix("skills/")
                 .and_then(|rest| rest.strip_suffix("/skill.toml"))
@@ -286,7 +314,14 @@ impl Pack {
                 }
             }
         }
-        Pack::build(manifest, functions_doc, migration, defs, settings)
+        Pack::build(
+            manifest,
+            functions_doc,
+            migration,
+            ordered_renames(renames),
+            defs,
+            settings,
+        )
     }
 
     /// Build a pack from its published snapshot (`pack.json`, as
@@ -334,6 +369,22 @@ impl Pack {
                 .map_err(|e: toml::de::Error| in_file(Error::new(e.to_string())))?,
             None => Migration3::default(),
         };
+        let mut renames = Vec::new();
+        for m in doc
+            .get("migrations")
+            .and_then(Json::as_object)
+            .into_iter()
+            .flat_map(|m| m.values())
+        {
+            if m.get("from")
+                .and_then(Json::as_str)
+                .is_some_and(|f| f.starts_with("3."))
+            {
+                let step: SettingRenames = serde_json::from_value(m.clone())
+                    .map_err(|e| in_file(Error::new(e.to_string())))?;
+                renames.push(step);
+            }
+        }
         let mut defs = Vec::new();
         // `skills` holds the skills and judgement entries since the pack
         // gave them a list of their own; before, they were in `conventions`.
@@ -361,13 +412,21 @@ impl Pack {
         }
         // As a directory is read: sorted by file name.
         settings.sort_by(|a, b| a.0.cmp(&b.0));
-        Pack::build(manifest, functions_doc, migration, defs, settings)
+        Pack::build(
+            manifest,
+            functions_doc,
+            migration,
+            ordered_renames(renames),
+            defs,
+            settings,
+        )
     }
 
     fn build(
         manifest: toml::Table,
         functions_doc: toml::Table,
         migration: Migration3,
+        renames: Vec<(String, String)>,
         mut defs: Vec<(String, toml::Table)>,
         settings: Vec<(String, toml::Table)>,
     ) -> Result<Pack, Error> {
@@ -706,6 +765,7 @@ impl Pack {
             registry: Registry::from_fields(fields)?,
             functions,
             migration,
+            renames,
             targets,
             independent,
             option_words,
