@@ -573,7 +573,7 @@ function renderVsNt(doc, card, x, y, w) {
   drawSectionTitle(doc, x, y, 'Vs 1NT')
   let cy = y + 6
   drawLabelValue(doc, x + 1.2, cy, w - 2, 'Str',
-    ntHeadingText('strong', r(card, 'competitive.vs_1nt_strong.system'), r(card, NT_STRONG_INCLUDES), ntColumnFilled(r(card, 'competitive.vs_1nt_strong'))) || '', 8)
+    ntHeadingText('strong', r(card, 'competitive.vs_1nt_strong.system'), r(card, NT_STRONG_INCLUDES), ntColumnFilled(r(card, 'competitive.vs_1nt_strong')), !ntColumnFilled(r(card, 'competitive.vs_1nt_weak'))) || '', 8)
   cy += 3.4
   drawLabelValue(doc, x + 1.2, cy, w - 2, 'Wk',
     ntHeadingText('weak', r(card, 'competitive.vs_1nt_weak.system'), r(card, NT_STRONG_INCLUDES), ntColumnFilled(r(card, 'competitive.vs_1nt_weak'))) || '', 8)
