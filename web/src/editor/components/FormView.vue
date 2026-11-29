@@ -58,12 +58,12 @@
           <template v-else>Printed when you choose the notes page as the PDF's second page.</template>
         </p>
         <div class="notes-page" :style="{ aspectRatio: `${page.width} / ${page.height}` }">
-          <h4 class="notes-title">{{ notes.title }}</h4>
+          <h4 class="notes-title"><SuitText :text="notes.title" /></h4>
           <div class="notes-columns">
             <section v-for="b in notes.blocks" :key="b.heading" class="notes-block">
-              <h5 class="notes-heading">{{ b.heading }}</h5>
+              <h5 class="notes-heading"><SuitText :text="b.heading" /></h5>
               <template v-for="(item, i) in b.items" :key="i">
-                <h6 v-if="item.subheading" class="notes-sub">{{ item.subheading }}</h6>
+                <h6 v-if="item.subheading" class="notes-sub"><SuitText :text="item.subheading" /></h6>
                 <!-- Not a <button>: a button can't break across the columns -->
                 <div
                   v-else
@@ -74,7 +74,7 @@
                   :title="item.path ? labelOf(item.path) : ''"
                   @click="openNote(item, `${b.heading}:${i}`, $event)"
                   @keydown.enter.prevent="openNote(item, `${b.heading}:${i}`, $event)"
-                ><strong v-if="item.label">{{ item.label }}: </strong>{{ item.text }}</div>
+                ><strong v-if="item.label"><SuitText :text="`${item.label}: `" /></strong><SuitText :text="item.text" /></div>
               </template>
             </section>
           </div>
@@ -115,7 +115,7 @@
 </template>
 
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from 'vue'
+import { h, nextTick, onBeforeUnmount, onMounted, provide, ref, shallowRef, watch } from 'vue'
 import { field as specField } from '../../../../js/spec.js'
 import { ACBL_FIT } from '../acblFit.js'
 import { ledValue } from '../../../../js/leads.js'
@@ -139,6 +139,12 @@ const props = defineProps({
 const emit = defineEmits(['open'])
 
 const TEMPLATE_LABEL = { classic: 'Classic', new: 'New' }
+
+// Text with its suit symbols in the card's colours, as the PDF's notes page
+// draws them: hearts and diamonds red, spades and clubs black
+const SuitText = (props) => String(props.text ?? '').split(/([♠♥♦♣])/u).filter(Boolean)
+  .map(p => (/[♥♦]/u.test(p) ? h('span', { class: 'suit-red' }, p) : /[♠♣]/u.test(p) ? h('span', { class: 'suit-black' }, p) : p))
+SuitText.props = ['text']
 const PAGE_IMAGES = { classic: classicPage, new: newPage }
 
 // The PDF's own type, so a box looks as it prints
@@ -372,6 +378,8 @@ onBeforeUnmount(() => clearTimeout(timer))
   cursor: pointer;
 }
 .notes-item strong { font-weight: 600; }
+.notes-page :deep(.suit-red) { color: #cc1a1a; }
+.notes-page :deep(.suit-black) { color: #1a1a1a; }
 .notes-item.fixed { cursor: default; }
 .notes-item:hover:not(.fixed), .notes-item.active { background: rgba(45, 106, 79, 0.1); }
 
