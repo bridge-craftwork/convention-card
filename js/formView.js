@@ -8,7 +8,7 @@
 import { PDFCheckBox, PDFTextField, TextAlignment } from 'pdf-lib'
 import {
   buildAcblPdf, readEmbeddedPayload, boldBoxes, leadCirclePositions, sanitizeForWinAnsi,
-  notesPageOverflow, erasedRules, SMALL_SIZE, ACBL_FIELD_MAPS, ACBL_SPLIT_GROUPS,
+  notesPageOverflow, erasedRules, SMALL_SIZE, ACBL_FIELD_MAPS, ACBL_SPLIT_GROUPS, checkText,
 } from './acblClassicFillPdf.js'
 import { notesPageContent } from './notesPage.js'
 import { cardValues } from './checkCard.js'
@@ -16,7 +16,7 @@ import { ledCards } from './leads.js'
 import { circledLeads } from './leadDefaults.js'
 import { upgradeCard } from './migrate.js'
 import { readPath } from './paths.js'
-import { spellings } from './spec.js'
+import { field as specField, spellings } from './spec.js'
 
 const canonical = path => (spellings(path) || [path])[0]
 const ALIGN = { [TextAlignment.Left]: 'left', [TextAlignment.Center]: 'center', [TextAlignment.Right]: 'right' }
@@ -36,6 +36,19 @@ function mappedPaths(templateName) {
   }
   for (const g of ACBL_SPLIT_GROUPS[templateName] || []) for (const f of g.fields) add(f, g.card)
   return out
+}
+
+/**
+ * A box that stands for one way of filling in a text field (the Classic's
+ * preempt style: Sound, Light, Very Light), as `{ path, text }`: a click
+ * writes `text` into the field, or clears it, rather than opening the
+ * field's text box.
+ */
+function toggleOf(templateName, name) {
+  const entry = (ACBL_FIELD_MAPS[templateName] || []).find(e => e.pdf === name && e.card)
+  if (entry?.kind !== 'check' || typeof entry.value !== 'string') return null
+  if (specField(entry.card)?.kind !== 'text') return null
+  return { path: canonical(entry.card), text: checkText(entry.value) }
 }
 
 /**
@@ -85,6 +98,8 @@ const qualifier = (cardData, path) =>
  *                                     line breaks, suits as symbols
  *               size, align, bold,    the type
  *               checked,              a ticked box
+ *               toggle,               { path, text }: a box a click ticks
+ *                                     or unticks by writing a text field
  *               paths }],             the card fields it shows ([] for a
  *                                     box no setting fills yet)
  *     circles: [{ x, y, rx, ry, path }],   the leads circled
@@ -141,6 +156,8 @@ export async function formView(card, templateName = 'classic') {
       })
     } else {
       box.checked = field.isChecked()
+      const toggle = toggleOf(templateName, name)
+      if (toggle) box.toggle = toggle
     }
     boxes.push(box)
     byName.set(name, box)
