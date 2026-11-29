@@ -84,15 +84,18 @@ export const ntSystemFromShort = name =>
  * ("Strong: Cappelletti"; "Weak: Natural"). A name that would not fit is
  * shortened ("Strong 15+: Mod. Capp."); the side never is. `filled`: the
  * column has anything in it; an empty column with no system and no
- * starting point prints nothing.
+ * starting point prints nothing. `alone`: the other column is empty, so a
+ * strong column with no starting point says only its defense ("Mod. Capp."
+ * rather than "Strong: Mod. Capp."), it being the card's one defense.
  */
-export function ntHeadingText(side, system, includes, filled = false) {
+export function ntHeadingText(side, system, includes, filled = false, alone = false) {
   const Side = side === 'strong' ? 'Strong' : 'Weak'
   const own = readNtHeading(system)
   const n = includes == null || includes === '' ? own.includes : includes
   const start = n == null || n === '' ? Side : side === 'strong' ? `Strong ${n}+` : `Weak No ${n}`
   const named = isNatural(system) ? 'Natural' : ntSystemName(system)
   if (!named) return start !== Side || filled || (system != null && String(system).trim()) ? start : null
+  if (alone && side === 'strong' && start === Side) return named.length > HEADING_FITS && SHORT_NAMES[named] ? SHORT_NAMES[named] : named
   const full = `${start}: ${named}`
   return full.length > HEADING_FITS && SHORT_NAMES[named] ? `${start}: ${SHORT_NAMES[named]}` : full
 }

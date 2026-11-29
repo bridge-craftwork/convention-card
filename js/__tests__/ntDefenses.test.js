@@ -31,6 +31,17 @@ describe('ntHeadingText', () => {
   ])('%s column, %s, from %s (filled %s): %s', (side, system, includes, filled, heading) => {
     expect(ntHeadingText(side, system, includes, filled)).toBe(heading)
   })
+
+  // The card's one defense, the weak column empty: no need to say "Strong"
+  it.each([
+    ['strong', 'modified_cappelletti', null, 'Modified Cappelletti'],
+    ['strong', 'cappelletti', null, 'Cappelletti'],
+    ['strong', 'cappelletti', 15, 'Strong 15+: Cappelletti'],
+    ['strong', 'other', null, 'Strong'],
+    ['weak', 'natural', null, 'Weak: Natural'],
+  ])('%s column alone, %s, from %s: %s', (side, system, includes, heading) => {
+    expect(ntHeadingText(side, system, includes, true, true)).toBe(heading)
+  })
 })
 
 describe('readNtHeading', () => {
