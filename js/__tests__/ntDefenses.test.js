@@ -34,7 +34,7 @@ describe('ntHeadingText', () => {
 
   // The card's one defense, the weak column empty: no need to say "Strong"
   it.each([
-    ['strong', 'modified_cappelletti', null, 'Modified Cappelletti'],
+    ['strong', 'modified_cappelletti', null, 'Mod. Capp.'],
     ['strong', 'cappelletti', null, 'Cappelletti'],
     ['strong', 'cappelletti', 15, 'Strong 15+: Cappelletti'],
     ['strong', 'other', null, 'Strong'],
