@@ -29,7 +29,7 @@ import { ledCards } from './leads.js'
 import { TEMPLATE_INK } from './acblTemplateInk.js'
 import { loadTemplate, loadFont, loadBoldFont } from './assets.js'
 import { drawMark, markWidth } from './pdfMark.js'
-import { addNotesPages } from './notesPage.js'
+import { addNotesPages, outlineLines } from './notesPage.js'
 import { FIELDS, spellings } from './spec.js'
 
 // Custom Info-dict key under which we embed the source card_data as
@@ -1934,7 +1934,10 @@ export function withInk(da, ink) {
 // Chrome type with it, and leave a letter the subset lacks blank; Rick's
 // test in Chrome, 2026-11-21). The whole font adds about 50 KB.
 export async function buildAcblPdf(card, templateName = 'classic', { secondPage = 'none', subsetFont = false, ink = 'green' } = {}) {
-  card = upgradeCard(card)
+  // The card as written, for the notes page and the card inside the PDF;
+  // `card`, its notes on one line each, for the card's own boxes
+  const whole = upgradeCard(card)
+  card = { ...whole, card_data: oneLineCardData(whole.card_data) }
   if (!SECOND_PAGES.includes(secondPage)) throw new Error(`No second page "${secondPage}" (${SECOND_PAGES.join(', ')})`)
   if (!INKS.includes(ink)) throw new Error(`No ink "${ink}" (${INKS.join(', ')})`)
   const bytes = await loadTemplateBytes(templateName)
@@ -2020,12 +2023,12 @@ export async function buildAcblPdf(card, templateName = 'classic', { secondPage 
   if (typeset) eraseStruckRules(pdf, form, templateName)
   centerShortValues(form)
   forViewers(form)
-  embedCardDataInPdf(pdf, card, writtenFields(form, templateName, MOVED_BY_DOC.get(pdf), overflow.placed))
+  embedCardDataInPdf(pdf, whole, writtenFields(form, templateName, MOVED_BY_DOC.get(pdf), overflow.placed))
   NOTES_BY_DOC.set(pdf, { small, rest: overflow.rest })
   // What found no line on the card goes on a notes page: the second page,
   // or the third when the second is the scoresheet.
   if (secondPage === 'notes' || overflow.rest.length) {
-    addNotesPages(pdf, card, { font: narrow || markFont, markFont, small: [...small, ...overflow.rest], plain: !narrow })
+    addNotesPages(pdf, whole, { font: narrow || markFont, markFont, small: [...small, ...overflow.rest], plain: !narrow })
   }
   return pdf
 }
@@ -2638,6 +2641,27 @@ const checkKey = v => String(v).trim().toLowerCase().replace(/[\s-]+/g, '_')
 function checkText(value) {
   const t = String(value).replace(/_/g, ' ')
   return t.charAt(0).toUpperCase() + t.slice(1)
+}
+
+/**
+ * A note written on several lines, as the card's boxes print it: on one
+ * line, its list markers dropped and its lines joined by "; " ("Mixed; 3m:
+ * 6+ invitational"), or by a space after a line ending in a colon. The
+ * notes page keeps the lines and the indents.
+ */
+export function oneLine(text) {
+  if (typeof text !== 'string' || !text.includes('\n')) return text
+  return outlineLines(text).map(l => l.para.trim()).filter(Boolean)
+    .reduce((out, p) => (out ? out + (/[:;,]$/.test(out) ? ' ' : '; ') + p : p), '')
+}
+
+/** `cardData` with every text on several lines on one line (oneLine). */
+export function oneLineCardData(cardData) {
+  if (Array.isArray(cardData)) return cardData.map(oneLineCardData)
+  if (cardData && typeof cardData === 'object') {
+    return Object.fromEntries(Object.entries(cardData).map(([k, v]) => [k, oneLineCardData(v)]))
+  }
+  return oneLine(cardData)
 }
 
 /**

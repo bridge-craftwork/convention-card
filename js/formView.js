@@ -8,7 +8,7 @@
 import { PDFCheckBox, PDFTextField, TextAlignment } from 'pdf-lib'
 import {
   buildAcblPdf, readEmbeddedPayload, boldBoxes, leadCirclePositions, sanitizeForWinAnsi,
-  notesPageOverflow, erasedRules, SMALL_SIZE, ACBL_FIELD_MAPS, ACBL_SPLIT_GROUPS, checkText,
+  notesPageOverflow, erasedRules, SMALL_SIZE, ACBL_FIELD_MAPS, ACBL_SPLIT_GROUPS, checkText, oneLineCardData,
 } from './acblClassicFillPdf.js'
 import { notesPageContent } from './notesPage.js'
 import { cardValues } from './checkCard.js'
@@ -116,7 +116,8 @@ const qualifier = (cardData, path) =>
  */
 export async function formView(card, templateName = 'classic') {
   card = upgradeCard(card)
-  const cardData = card?.card_data || {}
+  // The card's boxes print each note on one line (oneLine)
+  const cardData = oneLineCardData(card?.card_data || {})
   const pdf = await buildAcblPdf(card, templateName, { secondPage: 'none' })
   const page = pdf.getPage(0)
   const { width, height } = page.getSize()

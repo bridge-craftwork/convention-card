@@ -58,3 +58,12 @@ describe('outlineLines', () => {
     expect(outlineLines('- 1♦-1♥\n  2♥-?\n  Hearts raised').map(l => l.para)).toEqual(['1♦-1♥', '2♥-?', 'Hearts raised'])
   })
 })
+
+describe('a note on several lines, in a box on the card', () => {
+  it('prints on one line, its list markers dropped', async () => {
+    const { oneLine } = await import('../acblClassicFillPdf.js')
+    expect(oneLine('Mixed\n- 3m: 6+ invitational')).toBe('Mixed; 3m: 6+ invitational')
+    expect(oneLine('Super-accepts:\n- 4♣ (5)\n  - 4♦ (4)')).toBe('Super-accepts: 4♣ (5); 4♦ (4)')
+    expect(oneLine('One line')).toBe('One line')
+  })
+})
