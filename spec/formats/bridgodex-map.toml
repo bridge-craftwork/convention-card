@@ -133,7 +133,7 @@
 "drury_in_comp" = "major_openings.drury.in_comp"
 "more"          = { text = "major_openings.notes" }
 # "Other responses"; the ACBL card's Other line under the raises.
-"other"         = { text = "major_openings.bergen_raises_notes", unless_same_as = "more" }
+"other"         = { text = "major_openings.other_responses", unless_same_as = "more" }
 
 ["1_no_trump"]
 # Seat and vulnerability: a box of its own for the first range, and words

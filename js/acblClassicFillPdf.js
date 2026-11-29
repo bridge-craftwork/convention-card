@@ -712,7 +712,7 @@ const FIELD_MAP_NEW = [
   { pdf: '1H1S.c.21', card: 'major_openings.jump_raise_after_overcall.mixed', kind: 'check' },
   { pdf: '1H1S.c.22', card: 'major_openings.jump_raise_after_overcall.inv',   kind: 'check' },
   { pdf: '1H1S.t.16', card: 'major_openings.notes',               kind: 'text' },
-  { pdf: '1H1S.t.16b', card: 'major_openings.bergen_raises_notes', kind: 'text' },
+  { pdf: '1H1S.t.16b', card: 'major_openings.other_responses', kind: 'text' },
 
   // ─── 1♣ opening (1C) ───
   { pdf: '1C.c.1', card: 'minor_openings.one_club.min_length', kind: 'check', value: '5' },

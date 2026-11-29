@@ -73,3 +73,40 @@ describe('upgrading a card from schema 1.x', () => {
     expect(taken.filter(p => field(p))).toEqual([])
   })
 })
+
+// Schema 3's minor steps rename settings (the pack's migrations/3.0-to-3.1.toml).
+describe('a setting renamed in schema 3.1', () => {
+  const OLD = 'major_openings.bergen_raises_notes'
+  const NEW = 'major_openings.other_responses'
+  const text = '1M–3m shows 6+ cards, invitational'
+
+  it('is in the pack, from a name that is no longer a setting to one that is', () => {
+    expect(PACK.migrations['3.0-to-3.1'].rename[OLD]).toBe(NEW)
+    expect(field(OLD)).toBeFalsy()
+    expect(field(NEW)?.path).toBe(NEW)
+  })
+
+  it('moves the value of a card saved in 3.0', () => {
+    const card = { schema_version: '3.0', conventions: {}, settings: { major_openings: { bergen_raises_notes: text, notes: 'n' } } }
+    const out = upgradeCardData(card)
+    expect(out.major_openings).toEqual({ other_responses: text, notes: 'n' })
+    expect(card.settings.major_openings.bergen_raises_notes).toBe(text)
+  })
+
+  it('moves the value of a card in the working form or an older schema', () => {
+    for (const v of ['2.0', '1.0']) {
+      const out = migrateCardData({ schema_version: v, major_openings: { bergen_raises_notes: text } })
+      expect([v, out.major_openings]).toEqual([v, { other_responses: text }])
+    }
+  })
+
+  it('keeps a value already under the new name', () => {
+    const out = migrateCardData({ schema_version: '2.0', major_openings: { bergen_raises_notes: 'old', other_responses: 'new' } })
+    expect(out.major_openings).toEqual({ other_responses: 'new' })
+  })
+
+  it('leaves a card without the old name as it was', () => {
+    const card = { schema_version: '2.0', major_openings: { other_responses: text } }
+    expect(migrateCardData(card)).toBe(card)
+  })
+})
