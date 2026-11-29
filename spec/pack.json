@@ -1,6 +1,6 @@
 {
  "generated_from": "bridge-common-conventions pack.json (do not edit: node scripts/sync_pack.mjs)",
- "source_commit": "10b86149fed76705f20747e1afc418e73c0669f1",
+ "source_commit": "75a9a65f2c1a19c5ba78710c5478a2c4dd8639fe",
  "schema": "pack/v1",
  "pack": {
   "name": "bridge-common-conventions",
@@ -1298,6 +1298,13 @@
       "bba",
       "two_nt_three_c"
      ],
+     "option_labels": {
+      "relay": "2♠ relay to 3♣",
+      "four_way": "Four-way: 2♠ → ♣, 2NT → ♦",
+      "four_way_reversed": "Four-way, reversed",
+      "bba": "2♠ → ♣, 3♣ → ♦",
+      "two_nt_three_c": "2NT → ♣, 3♣ → ♦"
+     },
      "default": "relay",
      "level": 5
     },
