@@ -175,6 +175,7 @@ const pt = size => `${(size / page.value.width) * 100}cqw`
 const labelOf = path => specField(path)?.label || specField(path)?.heading || path
 function titleOf(box) {
   if (!box.paths.length) return 'No setting for this yet'
+  if (box.toggle && props.editable) return `${labelOf(box.toggle.path)}: ${box.checked ? 'untick' : `tick for "${box.toggle.text}"`}`
   return box.paths.map(labelOf).join(', ')
 }
 
@@ -197,7 +198,16 @@ function openAt(key, paths, target) {
     popover.value?.querySelector('input, select, textarea, .rich-suit-display:not(.readonly)')?.focus?.()
   })
 }
-const openBox = (box, event) => openAt(box.name, box.paths, event.currentTarget)
+// A box that stands for one way of filling in a text field (the Classic's
+// preempt style) ticks and unticks where it is; the rest open their field.
+function openBox(box, event) {
+  if (box.toggle && props.editable) {
+    close()
+    props.writeField(box.toggle.path, box.checked ? null : box.toggle.text)
+    return
+  }
+  openAt(box.name, box.paths, event.currentTarget)
+}
 const openNote = (item, key, event) => openAt(key, item.path ? [item.path] : [], event.currentTarget)
 const close = () => { active.value = null }
 function toGuided() {

@@ -25,6 +25,7 @@ const CARD = { name: 'Test', card_data: { schema_version: '2.0',
     responses: { '3c': 'Puppet over 1♣ only' },
   },
   leads: { vs_suits: { honors: { lead_choice_AKx: 1 } } },
+  preempts: { three_level_style: 'Light' },
 } }
 
 describe('the Classic form view', () => {
@@ -56,6 +57,12 @@ describe('the Classic form view', () => {
   it('opens an overflow line\'s own field', () => {
     const line = view.boxes.find(b => b.text?.startsWith('Alternate 1NT seat'))
     expect(line.paths).toEqual(['notrump.one_nt_alt.seat_vul'])
+  })
+
+  it('ticks a preempt style box for the style as written, and a click writes it', () => {
+    expect(box('Light')).toMatchObject({ checked: true, toggle: { path: 'preempts.three_level_style', text: 'Light' } })
+    expect(box('Very Light')).toMatchObject({ checked: false, toggle: { text: 'Very light' } })
+    expect(box('Smolen').toggle).toBeUndefined()
   })
 
   it('names no field for a box no setting fills yet', () => {

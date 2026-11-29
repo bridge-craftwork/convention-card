@@ -188,6 +188,19 @@ describe('readCardFromPdf', () => {
     expect(off.card_data.slam.rkcb.play).toBe(false)
   })
 
+  it('reads the Classic\'s preempt style boxes as the words, and keeps them as written', async () => {
+    const card = { name: 'Light', card_data: { ...SEED, preempts: { ...SEED.preempts, three_level_style: 'Light' } } }
+    const bytes = await renderAcblPdfBytes(card, 'classic')
+    const same = await readCardFromPdf(bytes)
+    expect(same.card_data.preempts.three_level_style).toBe('Light')
+    expect(same.report.edits).toEqual([])
+    const sound = await readCardFromPdf(await edit(bytes, form => {
+      form.getCheckBox('Light').uncheck()
+      form.getCheckBox('Very Light').check()
+    }))
+    expect(sound.card_data.preempts.three_level_style).toBe('Very light')
+  })
+
   it('refuses a blank form', async () => {
     const blank = fs.readFileSync(path.join(ROOT, 'assets/templates', TEMPLATE_FILES.classic))
     expect(await readCardFromPdf(blank)).toBe(null)

@@ -23,6 +23,8 @@ import {
   ACBL_FIELD_MAPS,
   ACBL_SPLIT_GROUPS,
   isCheckOn,
+  checkKey,
+  checkText,
   entryValue,
   readEmbeddedPayload,
   sanitizeForWinAnsi,
@@ -351,8 +353,11 @@ export async function readCardFromPdf(bytes) {
       const v = on[0].value
       const values = (Array.isArray(v) ? v : [v]).map(String)
       // A yes/no field printed as two boxes (Same Resp: Y □ N □) stores a boolean.
-      const stored = field(path)?.kind === 'bool' ? values[0] === 'true' : values[0]
-      if (!values.includes(String(current))) set(box, path, stored)
+      // A text field one of whose ways the box stands for (the Classic's
+      // preempt style) stores it as written ("Very light").
+      const kind = field(path)?.kind
+      const stored = kind === 'bool' ? values[0] === 'true' : kind === 'text' ? checkText(values[0]) : values[0]
+      if (current == null || !values.some(x => checkKey(x) === checkKey(current))) set(box, path, stored)
       // RKCB's 1430 box: RKCB played 1430.
       if (play) set(box, play, true)
     } else if (entries.some(e => isCheckOn(e, current))) {

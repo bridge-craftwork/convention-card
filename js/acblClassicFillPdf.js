@@ -2509,7 +2509,7 @@ export function readEmbeddedPayload(pdf) {
 /** The fill maps and split groups, by template, for reading a PDF's boxes back (acblPdfImport.js). */
 export const ACBL_FIELD_MAPS = { classic: FIELD_MAP_CLASSIC, new: FIELD_MAP_NEW }
 export const ACBL_SPLIT_GROUPS = SPLIT_GROUPS
-export { isCheckOn, entryValue, sanitizeForWinAnsi }
+export { isCheckOn, checkKey, checkText, entryValue, sanitizeForWinAnsi }
 /** The boxes a built card prints in semibold (the names, the general approach). */
 export const boldBoxes = pdf => new Set(BOLD_SET_BY_DOC.get(pdf) || [])
 /** What a built card's notes page takes from its card page: `{ small, rest }` (card paths). */
@@ -2600,9 +2600,22 @@ function isCheckOn(entry, value) {
   // Compare as strings: map values are strings ('3'/'4'/'5', 'strong', …)
   // but importers store some as numbers (min_length = 3), so a strict ===
   // would miss them.
-  const v = String(value)
-  if (Array.isArray(entry.value)) return entry.value.some(e => String(e) === v)
-  return v === String(entry.value)
+  // A text field a box stands for (the Classic's preempt style) matches as
+  // written: "Light", "very light" and "Very-Light" are its boxes' values.
+  const v = checkKey(value)
+  if (Array.isArray(entry.value)) return entry.value.some(e => checkKey(e) === v)
+  return v === checkKey(entry.value)
+}
+
+const checkKey = v => String(v).trim().toLowerCase().replace(/[\s-]+/g, '_')
+
+/**
+ * A box's value as a text field holds it, where the box stands for one way
+ * of filling in a text field ('very_light' as "Very light").
+ */
+function checkText(value) {
+  const t = String(value).replace(/_/g, ' ')
+  return t.charAt(0).toUpperCase() + t.slice(1)
 }
 
 /**
