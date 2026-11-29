@@ -1,6 +1,6 @@
 {
  "generated_from": "bridge-common-conventions pack.json (do not edit: node scripts/sync_pack.mjs)",
- "source_commit": "75a9a65f2c1a19c5ba78710c5478a2c4dd8639fe",
+ "source_commit": "d4c1a0213a766bfb699d1d2612f35d356775330f",
  "schema": "pack/v1",
  "pack": {
   "name": "bridge-common-conventions",
@@ -1634,7 +1634,7 @@
    "names": [
     "Parrish relay"
    ],
-   "summary": "A treatment of the 2♥ bust over a 2♣ opening: a relay that follows the bust\nbid, so a partnership plays it only with that convention.\n"
+   "summary": "A relay that opener can use after the 2♥ bust (2♣–2♥). It is its own\nconvention, played on top of the bust, so a partnership plays it only with\nthat convention.\n"
   },
   "bidding_conventions/pick_a_slam_5nt": {
    "id": "bidding_conventions/pick_a_slam_5nt",
@@ -2690,21 +2690,20 @@
   "bidding_conventions/two_heart_bust": {
    "id": "bidding_conventions/two_heart_bust",
    "name": "2♥ bust over 2♣",
-   "brief": "After 2♣, 2♥ shows a flat 0-3 HCP",
-   "label": "Parrish 2♥ bust",
+   "brief": "After 2♣, 2♥ shows no king and at most one queen",
+   "label": "2♥ bust",
    "source": "proposed",
    "level": 7,
    "contexts": [
     "preemptive_openings"
    ],
    "names": [
-    "Parrish",
     "2♥ bust",
+    "2♥ negative",
     "Parrish 2♥ bust",
-    "Double negative",
-    "Second negative"
+    "Parrish"
    ],
-   "summary": "After 2♣–2♦ and opener's natural rebid, a cheapest-suit reply shows a very\nweak hand, so opener knows when to stop short of game. The Parrish form uses\n2♥ as the bust in some auctions.\n",
+   "summary": "Over a 2♣ opening, responder's 2♥ is a bust, saying nothing about hearts:\nusually no king and at most one queen (some partnerships define it by\npoints instead). 2♦ is then waiting, the hands that are not a bust. The\nParrish relay is a separate convention that opener can play after the bust.\n",
    "see": [
     {
      "title": "Todd Busts over 2C Opening Bids",
@@ -11150,11 +11149,10 @@
    {
     "names": [
      "2♥ bust over 2♣",
-     "Parrish",
      "2♥ bust",
+     "2♥ negative",
      "Parrish 2♥ bust",
-     "Double negative",
-     "Second negative"
+     "Parrish"
     ],
     "set": [
      "bidding_conventions/two_heart_bust"
