@@ -412,7 +412,11 @@ room for, so nothing depends on a section having a row for a field.
 `web/src/editor/cardFields.js` gives each field of the spec a section. A field
 that no row or panel of that section shows is listed under "More fields" by a
 generic row (`FieldRow.vue`, by the field's kind), and `other_agreements` are
-listed under Other conventions. A new spec field therefore shows up without any
+listed under Other conventions. They are grouped by the convention each
+belongs to (its `skill`): the convention's switch heads the group, and its
+other settings show while it is played or when they hold something; the rest
+follow under "Other settings". A setting the pack marks `hidden` (an
+engine's, such as `general.style`) is not offered. A new spec field therefore shows up without any
 editor change. `widgetFields.json` lists what the panels read; a test renders
 them and fails when it goes stale (`UPDATE_WIDGET_FIELDS=1` rewrites it).
 
@@ -704,7 +708,12 @@ view (a convenience).
   which the import and the form views share. Typing in a box is then the
   same as editing it in Acrobat and importing, at once.
 - **Lead circles** are spots to click; the export already knows where each
-  circle goes.
+  circle goes. *Done (2026-11-28):* a click circles a card or uncircles it.
+- **Leads in bold.** The ACBL cards say "circle card led, if not in bold": a
+  lone lead of the card a template prints in bold is not circled on it
+  (`js/leadDefaults.js`, read from the templates' fonts; the New bolds only
+  honor holdings). The guided view shows the Classic's bold cards (Rick,
+  2026-11-28).
 
 ### Settled (Rick, 2026-11-27 and 28)
 

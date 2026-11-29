@@ -21,6 +21,7 @@ import { ParseSpeeds, PDFDocument, PDFCheckBox, PDFRadioGroup, PDFTextField, PDF
 import fontkit from '@pdf-lib/fontkit'
 import { readPath } from './paths.js'
 import { ntHeadingText, ntColumnFilled, NT_STRONG_INCLUDES } from './ntDefenses.js'
+import { circledLeads } from './leadDefaults.js'
 import { cardValues } from './checkCard.js'
 import { upgradeCard, upgradeCardData } from './migrate.js'
 import { toSchema3 } from './schema3.js'
@@ -2828,8 +2829,9 @@ export function drawLeadCircles(pdf, card, templateName = 'new') {
     const { side, type, pattern } = holding[0]
     const choice = values.get(path)
     seen.push({ side, type, pattern, choice })
-    // One card, or several when either is led (the A and the K of AKx)
-    for (const n of ledCards(choice)) {
+    // One card, or several when either is led (the A and the K of AKx); a
+    // lone lead of the card the template prints in bold needs no circle
+    for (const n of circledLeads(path, ledCards(choice), templateName)) {
       const place = holding.find(p => p.n === n)
       if (!place) {
         missing.push({ side, type, pattern, choice })

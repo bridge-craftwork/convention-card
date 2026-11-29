@@ -5,7 +5,8 @@
       :key="idx"
       type="button"
       class="pattern-token"
-      :class="{ selected: [selected].flat().includes(idx + 1), readonly: !editable }"
+      :class="{ selected: [selected].flat().includes(idx + 1), bold: bold === idx + 1, readonly: !editable }"
+      :title="bold === idx + 1 ? 'In bold on the ACBL card: led unless another card is circled' : null"
       :disabled="!editable"
       @click="$emit('pick', idx + 1)"
     >{{ token }}</button>
@@ -19,7 +20,9 @@ const props = defineProps({
   pattern: { type: String, required: true },
   // The card led (1-based), or a list when either is led (A or K from AKx)
   selected: { type: [Number, Array], default: null },
-  editable: { type: Boolean, default: false }
+  editable: { type: Boolean, default: false },
+  // The card the ACBL Classic prints in bold (1-based): the standard lead
+  bold: { type: Number, default: null }
 })
 
 defineEmits(['pick'])
@@ -74,6 +77,8 @@ const tokens = computed(() => {
   border-radius: 50%;
   transition: background 0.15s;
 }
+
+.pattern-token.bold { font-weight: 800; }
 
 .pattern-token:hover:not(:disabled) { background: var(--green-pale, #d8f3dc); }
 

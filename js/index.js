@@ -38,3 +38,4 @@ export {
 } from './acblClassicFillPdf.js'
 export { buildAcblCardPdf, downloadAcblCardPdf } from './acblCardPdf.js'
 export { notesPageContent } from './notesPage.js'
+export { boldLead, circledLeads } from './leadDefaults.js'

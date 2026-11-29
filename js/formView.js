@@ -13,6 +13,7 @@ import {
 import { notesPageContent } from './notesPage.js'
 import { cardValues } from './checkCard.js'
 import { ledCards } from './leads.js'
+import { circledLeads } from './leadDefaults.js'
 import { upgradeCard } from './migrate.js'
 import { readPath } from './paths.js'
 import { spellings } from './spec.js'
@@ -87,6 +88,9 @@ const qualifier = (cardData, path) =>
  *               paths }],             the card fields it shows ([] for a
  *                                     box no setting fills yet)
  *     circles: [{ x, y, rx, ry, path }],   the leads circled
+ *     leadCards: [{ path, n, x, y, w, h, led }],   every card of the
+ *                                     leads that could be circled, `led`
+ *                                     when the card leads it
  *     erased: [{ x, y, w, h }],       printed rules the card whites out
  *                                     where its text crosses them
  *     fit: { [path]: { status, size } },   how each text value prints
@@ -158,12 +162,17 @@ export async function formView(card, templateName = 'classic') {
     if (back) own.forEach((b, i) => { b.lines = back[i].split('\n') })
   }
 
-  // The leads circled, as drawLeadCircles draws them
+  // The leads circled, as drawLeadCircles draws them, and every card that
+  // could be (`leadCards`), for a click to circle it
   const values = cardValues(cardData)
   const circles = []
   const places = leadCirclePositions(templateName)
+  const leadCards = places.map(p => ({
+    path: p.path, n: p.n, x: p.x - p.xScale, y: height - p.y - p.yScale, w: 2 * p.xScale, h: 2 * p.yScale,
+    led: ledCards(values.get(p.path)).includes(p.n),
+  }))
   for (const path of new Set(places.map(p => p.path))) {
-    for (const n of ledCards(values.get(path))) {
+    for (const n of circledLeads(path, ledCards(values.get(path)), templateName)) {
       const place = places.find(p => p.path === path && p.n === n)
       if (place) circles.push({ x: place.x, y: height - place.y, rx: place.xScale, ry: place.yScale, path })
     }
@@ -194,5 +203,5 @@ export async function formView(card, templateName = 'classic') {
   const erased = erasedRules(pdf).filter(e => e.page === 0)
     .map(e => ({ x: e.x, y: height - e.y - e.h, w: e.w, h: e.h }))
 
-  return { width, height, boxes, circles, erased, fit, notes }
+  return { width, height, boxes, circles, leadCards, erased, fit, notes }
 }
