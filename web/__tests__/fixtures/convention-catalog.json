@@ -267,8 +267,8 @@
  {
   "id": "parrish_2h_bust",
   "section": "two_level",
-  "name": "Parrish 2♥ bust",
-  "desc": "After 2♣, 2♥ shows a flat 0-3 HCP",
+  "name": "2♥ bust",
+  "desc": "After 2♣, 2♥ shows no king and at most one queen",
   "cardPath": "two_level.parrish_bust.play",
   "skillPath": null
  },
