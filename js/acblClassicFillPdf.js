@@ -2585,7 +2585,9 @@ function entryValue(entry, cardData) {
   if (entry.any) return readPath(cardData, entry.card) === true || entry.any.some(p => readPath(cardData, p) === true)
   if (entry.ntHeading) {
     const column = readPath(cardData, entry.card.replace(/\.system$/, ''))
-    return ntHeadingText(entry.ntHeading, readPath(cardData, entry.card), readPath(cardData, NT_STRONG_INCLUDES), ntColumnFilled(column))
+    const other = readPath(cardData, `competitive.vs_1nt_${entry.ntHeading === 'strong' ? 'weak' : 'strong'}`)
+    return ntHeadingText(entry.ntHeading, readPath(cardData, entry.card), readPath(cardData, NT_STRONG_INCLUDES),
+      ntColumnFilled(column), !ntColumnFilled(other))
   }
   return readPath(cardData, entry.card)
 }
