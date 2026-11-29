@@ -3,7 +3,7 @@
 //
 // A schema 3 card holds `conventions`, keyed by ID, and `settings`:
 //
-//   { "schema_version": "3.0",
+//   { "schema_version": "3.1",
 //     "conventions": { "bidding_conventions/stayman": { "forcing": true } },
 //     "settings": { "notrump": { "one_nt": { "range_min": 15 } } } }
 //
@@ -36,7 +36,7 @@ import PACK_DOC from '../spec/pack.json' with { type: 'json' }
 import { addressMaps, definitions } from './pack.js'
 
 /** The version a stored card records. */
-export const STORED_SCHEMA_VERSION = '3.0'
+export const STORED_SCHEMA_VERSION = '3.1'
 
 const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v)
 const clone = v => (v === undefined ? v : JSON.parse(JSON.stringify(v)))

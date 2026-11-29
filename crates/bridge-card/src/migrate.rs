@@ -191,6 +191,25 @@ fn apply(m: &Migration, card: &mut Map<String, Json>, original: &Map<String, Jso
     }
 }
 
+/// Move each leaf at an old path in `renames` to its new path, in order:
+/// schema 3's minor steps (`migrations/3.0-to-3.1.toml` and after), applied
+/// to a card's `settings`. A value already at the new path is kept and the
+/// old one dropped. Whether anything moved.
+pub(crate) fn rename_leaves(top: &mut Map<String, Json>, renames: &[(String, String)]) -> bool {
+    let mut moved = false;
+    for (old, new) in renames {
+        let Some(value) = leaf(top, old).cloned() else {
+            continue;
+        };
+        take_path(top, old);
+        if lookup(top, new).is_none() {
+            write_new(top, new, value);
+        }
+        moved = true;
+    }
+    moved
+}
+
 fn lookup<'a>(top: &'a Map<String, Json>, path: &str) -> Option<&'a Json> {
     let mut parts = path.split('.');
     let mut cur = top.get(parts.next()?)?;

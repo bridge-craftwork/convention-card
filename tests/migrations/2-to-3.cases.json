@@ -17,7 +17,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/stayman": {
       "forcing": true
@@ -45,7 +45,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/puppet_stayman": {
       "over_2nt": true
@@ -72,7 +72,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {},
     "settings": {}
    }
@@ -89,7 +89,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/texas": {
       "play": false,
@@ -111,7 +111,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "competitive_bidding/lebensohl": {
       "after_weak_two_double": true,
@@ -132,7 +132,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/gerber": {}
     },
@@ -150,7 +150,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "competitive_bidding/meckwell": {
       "text": "Meckwell",
@@ -176,7 +176,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "competitive_bidding/dont": {}
     },
@@ -197,7 +197,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "competitive_bidding/suction": {
       "text": "Strong - Suction"
@@ -224,7 +224,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {},
     "settings": {
      "competitive": {
@@ -250,7 +250,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {},
     "settings": {
      "competitive": {
@@ -272,7 +272,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "competitive_bidding/dont": {
       "for": [
@@ -310,7 +310,7 @@
       "section": "other_conventions"
      }
     ],
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "competitive_bidding/meckwell": {
       "text": "Meckwell",
@@ -336,7 +336,7 @@
     ]
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "competitive_bidding/suction": {
       "text": "Suction",
@@ -361,7 +361,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/strong_jump_shifts": {
       "two_level": true
@@ -383,7 +383,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/weak_jump_shifts": {
       "notes": "only by a passed hand"
@@ -415,7 +415,7 @@
       "section": "other_conventions"
      }
     ],
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/kokish_game_tries": {
       "text": "Kokish game tries",
@@ -457,7 +457,7 @@
       "approach": "2/1"
      }
     },
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {},
     "settings": {
      "leads": {
@@ -489,7 +489,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/weak_2s": {}
     },
@@ -519,7 +519,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/intermediate_twos": {
       "for": [
@@ -554,7 +554,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/flannery": {}
     },
@@ -587,7 +587,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/mini_roman_2d": {},
      "bidding_conventions/weak_2s": {}
@@ -614,7 +614,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/kickback": {},
      "bidding_conventions/minorwood": {},
@@ -639,7 +639,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/strong_jump_shifts": {
       "two_level": true,
@@ -665,7 +665,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/strong_jump_shifts": {
       "play": false,
@@ -690,7 +690,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/weak_jump_shifts": {
       "in_comp": true,
@@ -711,7 +711,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/puppet_stayman": {
       "over_2nt": true
@@ -738,7 +738,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/puppet_stayman": {
       "over_1nt": true
@@ -762,7 +762,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/jacoby_2nt": {
       "for": []
@@ -783,7 +783,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/modified_jacoby_2nt": {}
     },
@@ -807,7 +807,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/roman_keycard": {
       "style": "1430"
@@ -834,7 +834,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/reverse_flannery": {
       "two_d": true,
@@ -858,7 +858,7 @@
     }
    },
    "after": {
-    "schema_version": "3.0",
+    "schema_version": "3.1",
     "conventions": {
      "bidding_conventions/reverse_flannery": {
       "two_d": true,

@@ -502,7 +502,9 @@ const ROWS = [
   {
     id: 'stayman', section: 'notrump', name: 'Stayman',
     desc: '2♣ asking for 4-card major',
-    cardPath: 'notrump.stayman.forcing', skillPath: 'bidding_conventions/stayman'
+    cardPath: 'notrump.stayman.forcing', skillPath: 'bidding_conventions/stayman',
+    // The pack's alert rules hold for any Stayman, forcing or not
+    alertsFrom: 'notrump.stayman.play'
   },
   {
     id: 'jacoby_transfers', section: 'notrump', of: 'bidding_conventions/jacoby_transfers'

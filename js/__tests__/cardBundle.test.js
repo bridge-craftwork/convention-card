@@ -27,7 +27,7 @@ describe('Export all', () => {
     expect(isBundle(bundle)).toBe(true)
     // A card is stored as schema 3.
     expect(bundle.cards[0]).toMatchObject({ id: 'a', name: 'With Pat', updatedAt: A.updated_at, card_data: toSchema3(A.card_data) })
-    expect(bundle.cards[0].card_data.schema_version).toBe('3.0')
+    expect(bundle.cards[0].card_data.schema_version).toBe('3.1')
     const read = await importCards(JSON.stringify(bundle))
     expect(read.map(r => [r.id, r.name, r.updatedAt])).toEqual([['a', 'With Pat', A.updated_at], ['b', 'With Lee', B.updated_at]])
     await expect(importCard(bundle)).rejects.toThrow(/Export all/)

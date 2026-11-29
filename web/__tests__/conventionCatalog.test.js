@@ -9,6 +9,8 @@ import { CONVENTION_CATALOG } from '../src/editor/conventionCatalog.js'
 // the rows the editor shows must not change by being drawn another way.
 // Changed on purpose since: Reverse Flannery's row for a 2♦ opening gave way
 // to rows for its two jumps over one of a minor (Rick Wilson, 2026-11-14).
+// Stayman's row shows the alerts for any Stayman, the pack's alert rules
+// having moved off its forcing treatment (2026-11-28).
 // The 2/1 row offers opener's rebid style while 2/1 is played (Rick
 // Wilson, 2026-11-28).
 describe('the convention catalogue', () => {

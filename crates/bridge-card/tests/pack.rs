@@ -268,7 +268,7 @@ fn a_schema_2_card_migrates() {
 
     // Written as schema 3, and read back the same.
     let json = card.to_json();
-    assert_eq!(json["schema_version"], "3.0");
+    assert_eq!(json["schema_version"], "3.1");
     assert_eq!(
         json["conventions"]["bidding_conventions/texas"]["two_under"],
         true
@@ -585,5 +585,55 @@ fn an_id_is_read_from_either_list() {
         let tree = bridge_card::Skills::load_pack(&dir).expect("the pack's definitions load");
         assert!(tree.get("defense/opening_leads").is_some());
         assert!(tree.get("bidding_conventions/stayman").is_some());
+    }
+}
+
+/// Schema 3's minor steps rename settings (the pack's
+/// `migrations/3.0-to-3.1.toml`); js/__tests__/migrate.test.js checks the
+/// same.
+#[test]
+fn a_setting_renamed_in_3_1_moves() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let text = std::fs::read_to_string(root.join("spec/pack.json")).unwrap();
+    let snapshot = Vocabulary::from_snapshot(&text, bridge_card::standard::BBSA_MAP).unwrap();
+    let tree = vocab();
+    let words = "1M–3m shows 6+ cards, invitational";
+    for v in std::iter::once(&snapshot).chain(tree.as_ref()) {
+        assert_eq!(
+            v.pack().unwrap().renames,
+            vec![(
+                "major_openings.bergen_raises_notes".to_string(),
+                "major_openings.other_responses".to_string()
+            )]
+        );
+        // Saved in 3.0, and in schema 2
+        for json in [
+            serde_json::json!({"schema_version": "3.0", "conventions": {},
+                "settings": {"major_openings": {"bergen_raises_notes": words}}}),
+            serde_json::json!({"schema_version": "2.0",
+                "major_openings": {"bergen_raises_notes": words}}),
+        ] {
+            let (card, report) = Card::from_json(v, &json.to_string()).unwrap();
+            assert_eq!(
+                card.get("major_openings.other_responses"),
+                Some(&Value::Text(words.into()))
+            );
+            assert!(report.unknown.is_empty(), "{:?}", report.unknown);
+            assert_eq!(report.migrated.as_deref(), json["schema_version"].as_str());
+            let out = card.to_json();
+            assert_eq!(out["schema_version"], "3.1");
+            assert_eq!(out["settings"]["major_openings"]["other_responses"], words);
+            assert!(out["settings"]["major_openings"]
+                .get("bergen_raises_notes")
+                .is_none());
+        }
+        // A value already under the new name is kept
+        let json = serde_json::json!({"schema_version": "3.0", "conventions": {},
+            "settings": {"major_openings": {"bergen_raises_notes": "old", "other_responses": "new"}}});
+        let (card, _) = Card::from_json(v, &json.to_string()).unwrap();
+        assert_eq!(
+            card.get("major_openings.other_responses"),
+            Some(&Value::Text("new".into()))
+        );
     }
 }

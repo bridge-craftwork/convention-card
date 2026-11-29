@@ -553,6 +553,17 @@ impl Card {
                 pack.upgrade_to_3(&mut top, &crate::pack::Unset::from_env());
                 report.migrated.get_or_insert(saved);
             }
+            // Settings renamed since schema 3.0
+            if let Some(Json::Object(settings)) = top.get_mut("settings") {
+                if crate::migrate::rename_leaves(settings, &pack.renames) {
+                    let saved = top
+                        .get("schema_version")
+                        .and_then(Json::as_str)
+                        .unwrap_or("3.0")
+                        .to_string();
+                    report.migrated.get_or_insert(saved);
+                }
+            }
             card.read_schema_3(top, &mut report)?;
             card.refresh();
             return Ok((card, report));

@@ -4,6 +4,7 @@
   "section": "notrump",
   "name": "Stayman",
   "desc": "2♣ asking for 4-card major",
+  "alertsFrom": "notrump.stayman.play",
   "cardPath": "notrump.stayman.forcing",
   "skillPath": "bidding_conventions/stayman"
  },
