@@ -21,6 +21,9 @@
 #       Text kept as typed, without suit symbols.
 #   "key" = { text = "path", also = { "path" = value } }
 #       Text; when the slot is filled, these values too.
+#   "key" = { text = "path", printed_after = "word" }
+#       Text BBO's card prints a word after: export leaves that word off the
+#       end of the card's text, and import puts it back.
 #   "key" = { nt_heading = "path" }
 #       A column heading of the defense to 1NT: names a defense ("Meckwell"),
 #       says which 1NTs the column is for ("Strong 1NT"), or says where strong
@@ -30,6 +33,7 @@
 #
 # [[joined]] — several slots, one line each, in one field. Export fills the
 # slots in order, and a last slot takes the remaining lines joined by "; ".
+# `from`: the fields export takes the lines from, in order (default: `path`).
 # `export = false`: a copy of slots other entries carry; export ignores it.
 #
 # Two things are rules in js/bbo.js rather than entries here: the `leads`
@@ -109,12 +113,14 @@
 "minorO2RaiseF"    = "minor_openings.one_club.jump_raise_after_overcall.force"
 "minorO2RaiseW"    = "minor_openings.one_club.jump_raise_after_overcall.weak"
 "minorO2RaiseI"    = "minor_openings.one_club.jump_raise_after_overcall.inv"
-"minorSingleRaise" = "minor_openings.one_club.single_raise.nf"
+# "Forcing Raise: ... Single raise": the single raise is forcing (as the Classic card)
+"minorSingleRaise" = "minor_openings.inverted_minors.play"
 "minor2NTF"        = { set = { "minor_openings.two_nt_response" = "game_forcing" } }
 "minor2NTI"        = { set = { "minor_openings.two_nt_response" = "invitational" } }
 "bypassDs"         = "minor_openings.bypass_5_plus"
 # 2♣ and weak twos
-"2CStrong"     = { set = { "two_level.two_clubs.meaning" = "strong" } }
+# Printed "Very Strong" on the Classic card BBO draws
+"2CStrong"     = { set = { "two_level.two_clubs.meaning" = ["strong", "very_strong"] } }
 "2COther"      = { set = { "two_level.two_clubs.meaning" = ["natural", "conventional"] } }
 "2DWaiting"    = { set = { "two_level.two_clubs.2d_response" = "waiting" } }
 "2DNeg"        = { set = { "two_level.two_clubs.2d_response" = "negative" } }
@@ -248,7 +254,8 @@
 "1N3D"        = "notrump.responses.3d"
 "1N3H"        = "notrump.responses.3h"
 "1N3S"        = "notrump.responses.3s"
-"1NLebDenies" = "notrump.lebensohl.description"
+# BBO prints "denies" after the slot: "fast denies" goes in as "fast"
+"1NLebDenies" = { text = "notrump.lebensohl.description", printed_after = "denies" }
 "1NNegOther"  = "notrump.dbl.negative_desc"
 # 2NT and 3NT openings
 "2NTMin"  = { range = "notrump.two_nt.range_min" }
@@ -336,9 +343,15 @@
 "other4" = "other_conventions.notes_line_1"
 "other5" = "other_conventions.notes_line_2"
 
+# Export: the NT section's own notes, then the general NT notes
 [[joined]]
 path = "notes.notrump_notes"
-keys = ["1NOther1", "1NOther2", "1NOther3", "2NOther"]
+from = ["notrump.notes", "notes.notrump_notes"]
+keys = ["1NOther1", "1NOther2", "1NOther3"]
+
+[[joined]]
+path = "notrump.two_nt.notes"
+keys = ["2NOther"]
 
 [[joined]]
 path = "notrump.conventional_nt_openings"
@@ -352,8 +365,10 @@ keys = ["majorOther1", "majorOther2"]
 path = "notes.minor_notes"
 keys = ["minorOther1", "minorOther2"]
 
+# Export: each column's Other line, then the notes
 [[joined]]
 path = "competitive.notes"
+from = ["competitive.vs_1nt_strong.other", "competitive.vs_1nt_weak.other", "competitive.notes"]
 keys = ["vs1NTOther1", "vs1NTOther2"]
 
 [[joined]]
