@@ -225,7 +225,7 @@ describe('importBboJson', () => {
     expect(exportBboCard(c).leads).toEqual({ 'ls-akx-k': 'y' })
     c.leads.vs_suits.honors.lead_choice_akx = [2, 1]
     c.leads.vs_nt = { honors: { lead_choice_akxx: [1, 2] } }
-    expect(exportBboCard(c).leads).toEqual({ 'ls-akx-a': 'y', 'ls-akx-k': 'y', 'ln-akxx-a': 'y', 'ln-akxx-k': 'y' })
+    expect(exportBboCard(c).leads).toEqual({ 'ls-akx-a': 'y', 'ls-akx-k': 'y', 'ln-akjx-a': 'y', 'ln-akjx-k': 'y' })
   })
 
   it('reads a small card as x1, x2… and files Hxx with the lengths, as the spec does', () => {
@@ -410,8 +410,11 @@ describe('exportBboCard', () => {
     expect(Object.keys(after).length).toBeGreaterThan(100)
     // BBO has five lines for notrump notes and two for major notes; the rest
     // are joined onto the last line.
-    const roomy = Object.keys(after).filter(p => !['notes.notrump_notes', 'notes.major_notes'].includes(p))
+    // BBO's card is the Classic, which has AKJx where the New card has AKxx.
+    const akxx = 'leads.vs_nt.honors.lead_choice_akxx', akjx = 'leads.vs_nt.honors.lead_choice_akjx'
+    const roomy = Object.keys(after).filter(p => !['notes.notrump_notes', 'notes.major_notes', akjx].includes(p))
     expect(roomy.filter(p => after[p] !== before[p])).toEqual([])
+    expect(after[akjx]).toEqual(before[akxx])
     expect(after['notes.major_notes'].split('\n')).toHaveLength(2)
   })
 })
@@ -564,5 +567,46 @@ describe('the headings of the defense to 1NT', () => {
     expect(exportBboCard(c).fields).toMatchObject({ vs1NTHead1: 'Strong 16+', vs1NTHead2: 'Weak No 16' })
     c.competitive.vs_1nt_strong_includes = 15
     expect(exportBboCard(c).fields).toMatchObject({ vs1NTHead1: 'Strong 15+', vs1NTHead2: 'Weak No 15 (Natural)' })
+  })
+})
+
+describe('exportBboCard: a card made in the editor', () => {
+  // As the editor writes them (schema 3): a defense with no name, notes in
+  // each section, the AK of AKxx led against notrump
+  const card = upgradeCardData({
+    schema_version: '3.1',
+    conventions: { 'bidding_conventions/inverted_minors': {}, 'competitive_bidding/lebensohl': {} },
+    settings: {
+      notrump: { notes: '2♣-2♦-4♥: 4♥+6♠', one_nt: { sys_on_vs: 'Dbl, 2♣️' }, two_nt: { notes: '3NT: 4♥+5♠' }, lebensohl: { description: 'fast denies' } },
+      two_level: { two_clubs: { meaning: 'very_strong' } },
+      competitive: {
+        vs_1nt_strong: { system: 'other', dbl: 'relay to 2C', other: '2N: mm' },
+        vs_1nt_weak: { system: 'other', dbl: 'penalty', other: 'Dbl: C or D or MM' },
+      },
+      leads: { vs_nt: { honors: { lead_choice_akxx: [1, 2] } } },
+    },
+  })
+  const out = exportBboCard(card, { name: 'Editor' })
+
+  it('writes each section\'s notes on its own lines', () => {
+    expect(out.fields).toMatchObject({ '1NOther1': '2!C-2!D-4!H: 4!H+6!S', '2NOther': '3NT: 4!H+5!S', '1NSysOn': 'Dbl, 2!C' })
+  })
+
+  it('heads a defense with no name by its side, and writes each column\'s Other', () => {
+    expect(out.fields).toMatchObject({ vs1NTHead1: 'Strong', vs1NTHead2: 'Weak', vs1NTOther1: '2N: mm', vs1NTOther2: 'Dbl: C or D or MM' })
+  })
+
+  it('leaves off the "denies" BBO prints after Lebensohl\'s slot, and reads it back', () => {
+    expect(out.fields['1NLebDenies']).toBe('fast')
+    expect(importBboJson({ cards: [out] }).card_data.notrump.lebensohl.description).toBe('fast denies')
+  })
+
+  it('ticks the boxes as the Classic prints them', () => {
+    expect(out.conventions).toMatchObject({ minorSingleRaise: 'y', '2CStrong': 'y' })
+  })
+
+  it('circles AKxx against notrump where the Classic prints it, on AKJx', () => {
+    expect(out.leads).toMatchObject({ 'ln-akjx-a': 'y', 'ln-akjx-k': 'y' })
+    expect(out.leads['ln-akxx-a']).toBeUndefined()
   })
 })

@@ -25,7 +25,7 @@ import { readPath, writePath } from './paths.js'
 import { normalizeSuitShorthand } from './suits.js'
 import { ledCards, ledValue, sameLead } from './leads.js'
 import { upgradeCardData, CARD_SCHEMA_VERSION } from './migrate.js'
-import { readNtHeading, NT_STRONG_INCLUDES } from './ntDefenses.js'
+import { readNtHeading, ntSystemName, NT_DEFENSE_BIDS, NT_STRONG_INCLUDES } from './ntDefenses.js'
 
 const known = path => {
   if (!field(path)) throw new Error(`BBO map: unknown field ${path}`)
@@ -41,7 +41,8 @@ const on = v => v === 'y' || v === true || v === 'on' || v === 1
 /** Text typed on BBO, with its suit shorthand as ♠♥♦♣. */
 const suitText = v => (blank(v) ? null : normalizeSuitShorthand(String(v).trim()))
 /** Card text for BBO, which writes suits as !S !H !D !C. */
-const bboText = v => (blank(v) ? undefined : String(v)
+// The emoji and text selectors after a suit ("2♣️") have no place on BBO's card.
+const bboText = v => (blank(v) ? undefined : String(v).replace(/[\uFE0E\uFE0F]/g, '')
   .replace(/♠/g, '!S').replace(/♥/g, '!H').replace(/♦/g, '!D').replace(/♣/g, '!C'))
 
 /** "14+" → { n: 14, plus: true }; "17" → { n: 17 }; "" → { n: null }. */
@@ -107,13 +108,21 @@ function textField(key, spec) {
   }
   const path = known(spec.text)
   const also = Object.entries(spec.also || {}).map(([p, v]) => [known(p), v])
+  // A slot BBO prints a word after (Lebensohl's "denies"): the card's text
+  // ends with it, and the slot holds the words before it
+  const after = spec.printed_after
+  const trailing = after && new RegExp(`\\s*\\b${after}\\s*$`, 'i')
   return {
     group: 'fields', keys: [key], paths: [path, ...also.map(([p]) => p)],
     read: slots => {
       const t = suitText(slots[key])
-      return t ? [[path, t], ...also] : []
+      if (!t) return []
+      return [[path, after && !trailing.test(t) ? `${t} ${after}` : t], ...also]
     },
-    write: get => ({ [key]: bboText(get(path)) }),
+    write: get => {
+      const t = bboText(get(path))
+      return { [key]: after && t ? (t.replace(trailing, '') || undefined) : t }
+    },
   }
 }
 
@@ -137,10 +146,11 @@ const MECKWELL = {
 function ntHeading(key, column) {
   const path = known(`${column}.system`)
   const includes = known(NT_STRONG_INCLUDES)
+  const bids = [...NT_DEFENSE_BIDS.map(b => known(`${column}.${b.key}`)), known(`${column}.other`)]
   const side = key.at(-1)
   const strong = column.endsWith('strong')
   return {
-    group: 'fields', keys: [key], paths: [path, includes],
+    group: 'fields', keys: [key], paths: [path, includes, ...bids],
     read: slots => {
       const head = suitText(slots[key])
       // A spelling the spec reads as one defense ("Strong 14+ (Meckwell)") stays whole
@@ -155,24 +165,37 @@ function ntHeading(key, column) {
     },
     write: get => {
       const n = get(includes)
-      const system = bboText(get(path))
-      if (n == null || n === '') return { [key]: system }
+      // As the ACBL cards print it: `other` names no defense, and a column
+      // with bids in it and no name says which 1NTs it is for
+      // (an option, `multi_landy`, by its name); a heading kept from
+      // another card ("Strong 14+ (Meckwell)") as written
+      const own = String(get(path) ?? '').trim()
+      const system = bboText(/^[a-z_]+$/.test(own) ? (own === 'natural' ? 'Natural' : ntSystemName(own)) : own)
+      if (n == null || n === '') {
+        const filled = NT_DEFENSE_BIDS.some(({ key: bid }) => !blank(get(`${column}.${bid}`))) || !blank(get(`${column}.other`))
+        return { [key]: system ?? (filled ? (strong ? 'Strong' : 'Weak') : undefined) }
+      }
       const start = strong ? `Strong ${n}+` : `Weak No ${n}`
       return { [key]: system ? `${start} (${system})` : start }
     },
   }
 }
 
-function joined({ path, keys, export: exported = true }) {
+function joined({ path, keys, from, export: exported = true }) {
   known(path)
+  // `from`: the fields whose lines export fills the slots with, in order
+  // (the card's own Other lines before the general notes); import keeps
+  // the slots in `path`
+  const sources = (from || [path]).map(known)
+  const linesOf = get => sources.flatMap(p => (blank(get(p)) ? [] : String(get(p)).split('\n').map(l => l.trim()).filter(Boolean)))
   return {
-    group: 'fields', keys, paths: [path], importOnly: !exported,
+    group: 'fields', keys, paths: [...new Set([path, ...sources])], importOnly: !exported,
     read: slots => {
       const lines = keys.map(k => suitText(slots[k])).filter(Boolean)
       return lines.length ? [[path, lines.join('\n')]] : []
     },
     write: get => {
-      const lines = blank(get(path)) ? [] : String(get(path)).split('\n').filter(l => l.trim())
+      const lines = linesOf(get)
       const last = keys.length - 1
       return Object.fromEntries(keys.map((k, i) =>
         [k, bboText(i < last ? lines[i] : lines.slice(last).join('; '))]))
@@ -269,6 +292,15 @@ export function leadKey(path, pos) {
     : smalls === 1 && smalls < cards.length ? 'x'
     : `x${cards.slice(0, pos).filter(ch => ch === 'x').length}`
   return `${m[1] === 'vs_suits' ? 'ls' : 'ln'}-${cards.join('')}-${led}`
+}
+
+// The holdings BBO's card (the ACBL Classic) has no place for, by the one
+// it prints where the New card has them: AKJx for AKxx, AJ109 for AJ10x,
+// Q1098 for Q109x. The led card is at the same place in both.
+const CLASSIC_PLACE = {
+  'leads.vs_nt.honors.lead_choice_akxx': 'leads.vs_nt.honors.lead_choice_akjx',
+  'leads.vs_nt.honors.lead_choice_ajtx': 'leads.vs_nt.honors.lead_choice_ajt9',
+  'leads.vs_nt.honors.lead_choice_qt9x': 'leads.vs_nt.honors.lead_choice_qt98',
 }
 
 /** The lead choices a card holds: lower-case path → position, or a list of them. */
@@ -438,8 +470,12 @@ export function exportBboCard(cardData, { name } = {}) {
     const path = lead && lead[0].toLowerCase()
     if (path && !sameLead(now.get(path), then.get(path))) delete out.leads[key]
   }
-  for (const [path, choice] of now) {
-    if (sameLead(choice, then.get(path))) continue
+  for (const [held, choice] of now) {
+    if (sameLead(choice, then.get(held))) continue
+    // A holding BBO's card lacks goes where the Classic prints it, unless
+    // the card says that holding too
+    const stand = CLASSIC_PLACE[held]
+    const path = stand && !now.has(stand) ? stand : held
     for (const pos of ledCards(choice)) {
       const key = leadKey(path, pos)
       if (key) out.leads[key] = 'y'

@@ -110,7 +110,7 @@
   "minorO2RaiseF": "minor_openings.one_club.jump_raise_after_overcall.force",
   "minorO2RaiseW": "minor_openings.one_club.jump_raise_after_overcall.weak",
   "minorO2RaiseI": "minor_openings.one_club.jump_raise_after_overcall.inv",
-  "minorSingleRaise": "minor_openings.one_club.single_raise.nf",
+  "minorSingleRaise": "minor_openings.inverted_minors.play",
   "minor2NTF": {
    "set": {
     "minor_openings.two_nt_response": "game_forcing"
@@ -124,7 +124,10 @@
   "bypassDs": "minor_openings.bypass_5_plus",
   "2CStrong": {
    "set": {
-    "two_level.two_clubs.meaning": "strong"
+    "two_level.two_clubs.meaning": [
+     "strong",
+     "very_strong"
+    ]
    }
   },
   "2COther": {
@@ -367,7 +370,10 @@
   "1N3D": "notrump.responses.3d",
   "1N3H": "notrump.responses.3h",
   "1N3S": "notrump.responses.3s",
-  "1NLebDenies": "notrump.lebensohl.description",
+  "1NLebDenies": {
+   "text": "notrump.lebensohl.description",
+   "printed_after": "denies"
+  },
   "1NNegOther": "notrump.dbl.negative_desc",
   "2NTMin": {
    "range": "notrump.two_nt.range_min"
@@ -510,10 +516,19 @@
  "joined": [
   {
    "path": "notes.notrump_notes",
+   "from": [
+    "notrump.notes",
+    "notes.notrump_notes"
+   ],
    "keys": [
     "1NOther1",
     "1NOther2",
-    "1NOther3",
+    "1NOther3"
+   ]
+  },
+  {
+   "path": "notrump.two_nt.notes",
+   "keys": [
     "2NOther"
    ]
   },
@@ -540,6 +555,11 @@
   },
   {
    "path": "competitive.notes",
+   "from": [
+    "competitive.vs_1nt_strong.other",
+    "competitive.vs_1nt_weak.other",
+    "competitive.notes"
+   ],
    "keys": [
     "vs1NTOther1",
     "vs1NTOther2"
