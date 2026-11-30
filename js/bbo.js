@@ -20,7 +20,7 @@
 // unchanged, and a text slot keeps its words unless the fields it fills have
 // changed. Ticks are worked out from the card each time.
 
-import { field, BBO_MAP } from './spec.js'
+import { field, BBO_MAP, BBO_SLOTS } from './spec.js'
 import { readPath, writePath } from './paths.js'
 import { normalizeSuitShorthand } from './suits.js'
 import { ledCards, ledValue, sameLead } from './leads.js'
@@ -400,6 +400,21 @@ export function importBboJson(input) {
   for (const e of ENTRIES.filter(e => e.group === 'fields')) {
     for (const [path, v] of e.read(slots.fields)) writePath(card_data, path, v)
   }
+  // Leads the export wrote on the Other Leads line, BBO having no row for
+  // them ("vs NT K109x: 9"), are lead choices again
+  const otherLeads = readPath(card_data, 'notes.leads_notes')
+  if (typeof otherLeads === 'string') {
+    const rest = []
+    for (const part of otherLeads.split(/\s*;\s*/)) {
+      const m = part.match(/^vs (suits|NT) ((?:[AKQJHx2-9]|10)+): ((?:(?:[AKQJHx2-9]|10|[1-5](?:st|nd|rd|th))(?:, |$))+)$/i)
+      const side = m && (m[1].toLowerCase() === 'nt' ? 'ln' : 'ls')
+      const leads = m ? m[3].split(', ').map(c => leadPath(`${side}-${m[2].toLowerCase()}-${c.toLowerCase().replace(/(st|nd|rd|th)$/, '')}`)) : []
+      if (!leads.length || !leads.every(l => l && field(l[0]) && l[0] === leads[0][0])) { rest.push(part); continue }
+      writePath(card_data, leads[0][0], ledValue(leads.map(l => l[1])))
+    }
+    if (rest.length) writePath(card_data, 'notes.leads_notes', rest.join('; '))
+    else delete card_data.notes.leads_notes
+  }
   card_data._bbo_raw = card
 
   return { name, description: 'Imported from BBO', card_data }
@@ -470,16 +485,33 @@ export function exportBboCard(cardData, { name } = {}) {
     const path = lead && lead[0].toLowerCase()
     if (path && !sameLead(now.get(path), then.get(path))) delete out.leads[key]
   }
+  const unplaced = []
   for (const [held, choice] of now) {
     if (sameLead(choice, then.get(held))) continue
     // A holding BBO's card lacks goes where the Classic prints it, unless
     // the card says that holding too
     const stand = CLASSIC_PLACE[held]
     const path = stand && !now.has(stand) ? stand : held
-    for (const pos of ledCards(choice)) {
-      const key = leadKey(path, pos)
-      if (key) out.leads[key] = 'y'
+    const keys = ledCards(choice).map(pos => leadKey(path, pos)).filter(Boolean)
+    // ...or, with no place there either (KT9x against notrump), is written
+    // on the Other Leads line: "vs NT K109x: 9"
+    if (keys.length && !keys.every(k => k in BBO_SLOTS.leads)) {
+      const m = keys[0].match(/^(ls|ln)-([a-z0-9]+)-/)
+      // A small card by its place where there are several ("Hxxx: 4th")
+      const cards = bboCards(m[2])
+      const holding = cards.map(c => (c === 'x' ? c : c.toUpperCase())).join('')
+      const ord = n => `${n}${['th', 'st', 'nd', 'rd'][n] || 'th'}`
+      const led = ledCards(choice).map(pos => cards[pos - 1] !== 'x' ? cards[pos - 1].toUpperCase()
+        : cards.filter(c => c === 'x').length > 1 ? ord(pos) : 'x')
+      unplaced.push(`${m[1] === 'ls' ? 'vs suits' : 'vs NT'} ${holding}: ${led.join(', ')}`)
+      continue
     }
+    for (const key of keys) out.leads[key] = 'y'
+  }
+  if (unplaced.length) {
+    const own = String(out.fields.leadsOther ?? '').trim()
+    const extra = unplaced.filter(t => !own.includes(t))
+    if (extra.length) out.fields.leadsOther = [own, ...extra].filter(Boolean).join('; ')
   }
 
   const partnerNames = cardData?.metadata?.partner_names
