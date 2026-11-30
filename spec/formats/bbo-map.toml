@@ -334,6 +334,8 @@
 "cueOther"     = "direct_cuebids.description"
 "vsTOOther"    = "vs_to_double.notes"
 "discardOther" = "carding.notes"
+# Other Leads also takes the lead choices BBO has no row for (KT9x and
+# Hxx vs NT...), as "vs NT K109x: 9": a rule in js/bbo.js
 "leadsOther"   = "notes.leads_notes"
 # OTHER CONV. CALLS, top to bottom: after New Minor Forcing, after Weak Jump
 # Shifts, after 4th Suit Forcing, then the two catch-all lines.

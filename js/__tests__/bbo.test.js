@@ -251,6 +251,18 @@ describe('importBboJson', () => {
     expect(exportBboCard(c).leads).toEqual({ 'ls-akx-x': 'y', 'ls-kj10x-10': 'y', 'ln-xxx-x2': 'y' })
   })
 
+  it('writes a lead BBO\'s card has no row for on the Other Leads line, after its own words', () => {
+    const { card_data: c } = importBboJson(bboFixture({}))
+    c.leads = { vs_nt: { honors: { lead_choice_kt9x: 3 } }, vs_suits: { honors: { lead_choice_kt9x: 2 } } }
+    c.notes = { ...(c.notes || {}), leads_notes: 'Jack denies' }
+    const out = exportBboCard(c)
+    expect(out.leads).toEqual({ 'ls-k109x-10': 'y' })
+    expect(out.fields.leadsOther).toBe('Jack denies; vs NT K109x: 9')
+    const back = importBboJson({ cards: [out] }).card_data
+    expect(back.leads.vs_nt.honors.lead_choice_kt9x).toBe(3)
+    expect(back.notes.leads_notes).toBe('Jack denies')
+  })
+
   it('maps the Drury boxes by the words printed on them, not their swapped ids', () => {
     const fx = bboFixture({})
     fx.cards[0].conventions = { druryFit: 'y' }
