@@ -22,5 +22,10 @@ export default defineConfig({
   plugins: [vue(), fontLicence],
   // The app imports the library, the spec and the assets from the repo root.
   server: { fs: { allow: ['..'] } },
-  build: { outDir: 'dist', emptyOutDir: true },
+  // Two pages: the editor, and the fields page (where each card field goes
+  // on every card we write; scripts/field-coverage.mjs)
+  build: {
+    outDir: 'dist', emptyOutDir: true,
+    rollupOptions: { input: { main: new URL('index.html', import.meta.url).pathname, fields: new URL('fields.html', import.meta.url).pathname } },
+  },
 })
