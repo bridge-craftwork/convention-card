@@ -14,6 +14,7 @@ import { drawMark, markWidth } from './pdfMark.js'
 import { upgradeCardData } from './migrate.js'
 import { repeatedNoteLines, withoutRepeats } from './noteRepeats.js'
 import { BULLET } from './outlineBullets.js'
+import { cardWords } from './cardWords.js'
 
 const text = v => (typeof v === 'string' ? v.trim() : '')
 const sectionOf = path => path.split('.')[0]
@@ -40,7 +41,10 @@ export function notesPageContent(card, { small = [] } = {}) {
     // A convention the card had no room for, by name
     if (raw === true && FIELDS[path]?.kind === 'bool') { under(sectionOf(path)).push({ text: FIELDS[path].label || path, path }); continue }
     const value = text(raw)
-    if (value) under(sectionOf(path)).push({ label: FIELDS[path]?.label || path, text: value, path })
+    if (!value) continue
+    // A code a program wrote prints as words; a lone convention name, as the name
+    const words = cardWords(value)
+    under(sectionOf(path)).push(words.convention ? { text: words.text, path } : { label: FIELDS[path]?.label || path, text: words.text, path })
   }
   for (const a of Array.isArray(data.other_agreements) ? data.other_agreements : []) {
     const t = text(a?.text)

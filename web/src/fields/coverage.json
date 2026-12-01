@@ -4125,8 +4125,7 @@
     "classic": {
      "status": "carried",
      "where": [
-      "3NT",
-      "3s 1"
+      "3NT"
      ]
     },
     "new": {
@@ -13871,7 +13870,6 @@
     "new": {
      "status": "carried",
      "where": [
-      "O.t.8",
       "SL.c.1"
      ]
     }
@@ -13915,7 +13913,6 @@
     "new": {
      "status": "carried",
      "where": [
-      "O.t.8",
       "SL.c.2"
      ]
     }
@@ -13959,7 +13956,6 @@
     "new": {
      "status": "carried",
      "where": [
-      "O.t.8",
       "SL.c.3"
      ]
     }
@@ -14005,7 +14001,6 @@
     "new": {
      "status": "carried",
      "where": [
-      "O.t.8",
       "SL.t.4"
      ]
     }
@@ -22365,7 +22360,6 @@
     "classic": {
      "status": "carried",
      "where": [
-      "1_5",
       "undefined_19"
      ]
     },
@@ -23042,8 +23036,10 @@
      "where": []
     },
     "classic": {
-     "status": "none",
-     "where": []
+     "status": "line",
+     "where": [
+      "1_5"
+     ]
     },
     "new": {
      "status": "carried",
@@ -23077,8 +23073,10 @@
      "where": []
     },
     "classic": {
-     "status": "none",
-     "where": []
+     "status": "line",
+     "where": [
+      "1_5"
+     ]
     },
     "new": {
      "status": "carried",
@@ -23147,8 +23145,10 @@
      "where": []
     },
     "classic": {
-     "status": "none",
-     "where": []
+     "status": "line",
+     "where": [
+      "1_5"
+     ]
     },
     "new": {
      "status": "carried",
@@ -23182,8 +23182,10 @@
      "where": []
     },
     "classic": {
-     "status": "none",
-     "where": []
+     "status": "line",
+     "where": [
+      "1_5"
+     ]
     },
     "new": {
      "status": "carried",
@@ -23449,8 +23451,10 @@
      "where": []
     },
     "classic": {
-     "status": "none",
-     "where": []
+     "status": "line",
+     "where": [
+      "1_5"
+     ]
     },
     "new": {
      "status": "carried",
@@ -23484,8 +23488,10 @@
      "where": []
     },
     "classic": {
-     "status": "none",
-     "where": []
+     "status": "line",
+     "where": [
+      "1_5"
+     ]
     },
     "new": {
      "status": "carried",
@@ -23554,8 +23560,10 @@
      "where": []
     },
     "classic": {
-     "status": "none",
-     "where": []
+     "status": "line",
+     "where": [
+      "1_5"
+     ]
     },
     "new": {
      "status": "carried",
@@ -23589,8 +23597,10 @@
      "where": []
     },
     "classic": {
-     "status": "none",
-     "where": []
+     "status": "line",
+     "where": [
+      "1_5"
+     ]
     },
     "new": {
      "status": "carried",

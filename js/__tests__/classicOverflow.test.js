@@ -208,3 +208,21 @@ describe('a convention the card plays and the template has no box for', () => {
     expect(pdf.getPageCount()).toBe(2)
   })
 })
+
+describe('the spare lines\' words', () => {
+  const card = cd => ({ name: 'Words', card_data: { schema_version: '2.0', ...cd } })
+
+  it('prints a code as words, and a convention once, by name', async () => {
+    const pdf = await load(card({
+      two_level: { two_hearts: { meaning: 'weak', rebid_2nt: 'ogust' }, two_spades: { meaning: 'weak', rebid_2nt: 'ogust' }, ogust: { play: true } },
+      slam: { gerber: { play: true, over: '1nt_2nt_only' } },
+    }))
+    expect(text(pdf, '1_5')).toBe('Ogust; Gerber applies over: 1NT 2NT only')
+  })
+
+  it('fits the starter card on one page', async () => {
+    const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'web/src/cards/2-1-intermediate.json'), 'utf8'))
+    const pdf = await load({ name: 'Starter', card_data: raw })
+    expect(pdf.getPageCount()).toBe(1)
+  })
+})
