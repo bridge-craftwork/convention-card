@@ -16,6 +16,8 @@
 # Not hashed: revalidate, or a deploy never reaches anyone holding the old one.
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
+/fields.html
+  Cache-Control: public, max-age=0, must-revalidate
 
 # For readers without JavaScript (people and assistants): plain text, current.
 /reference.txt
