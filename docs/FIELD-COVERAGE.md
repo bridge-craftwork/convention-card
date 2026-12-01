@@ -45,10 +45,12 @@ place for. For each card, each gap should end up as exactly one of these:
 2. **On a spare line.** Text with no box goes on a free line in its section,
    labelled. The ACBL PDFs already do this for text fields (`OVERFLOW_LINES`
    in `js/acblClassicFillPdf.js`).
-3. **On the notes page.** Whatever has no line goes on page 2 under its
-   section's heading, as "label: value". The PDFs already do this for text.
-   *Proposed:* yes/no and number fields go there too, worded as the editor
-   words them. Today they are dropped.
+3. **On the notes page.** Text with no line goes on page 2 under its
+   section's heading, as "label: value". The PDFs already do this. Yes/no
+   and number fields don't go there: most are left at their usual value
+   almost every time, and a page of them would be clutter (Rick,
+   2026-11-30). Once systems are defined, the notes page could list only
+   the ones that differ from the system's usual value.
 4. **On an Other line**, for a format with write-in lines, such as BBO's
    section Other lines and the Other Leads line. It uses the same words as
    the notes page.

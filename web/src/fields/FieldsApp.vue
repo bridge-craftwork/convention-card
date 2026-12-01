@@ -153,7 +153,7 @@
       <ol>
         <li><b>Mapped.</b> The card has a place for it after all, or for a value of it: add the map entry (a box, a slot, a key). The "places no field fills" lists are where to look first.</li>
         <li><b>On a spare line.</b> Text the card has no box for goes on a free line in its section, labelled (the ACBL PDFs do this now, for text fields).</li>
-        <li><b>On the notes page.</b> What has no line goes to page 2 under its section's heading, as "label: value". The ACBL PDFs do this for text; yes/no and number fields are lost now. Proposed: they go there too, written as the editor words them.</li>
+        <li><b>On the notes page.</b> Text that has no line goes to page 2 under its section's heading, as "label: value" (the ACBL PDFs do this now). Not yes/no or number fields: most are left as usual almost every time, and listing them would be clutter. Once systems are defined, the ones that differ from the system could go there.</li>
         <li><b>Into an Other line</b>, for a file format with write-in lines (BBO's section Other lines): the same words as the notes page.</li>
         <li><b>Left out on purpose</b>, with the reason recorded in that format's map: a field only an engine reads (engine-only fields are left out everywhere), or one the format already says in another way.</li>
       </ol>
