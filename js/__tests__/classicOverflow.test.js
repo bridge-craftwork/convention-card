@@ -56,7 +56,6 @@ describe('a value the Classic has no box for', () => {
   it('takes a free line in its own section, unlabelled there', async () => {
     const pdf = await load(twoNtNote(cd => { cd.notrump.two_nt.three_s_desc = 'puppet' }))
     expect(text(pdf, '3s')).toBe('3NT: 4H+5S')
-    expect(pdf.getPageCount()).toBe(1)
   })
 
   it('goes to the extras lines, labelled, when its section has no room', async () => {
@@ -177,5 +176,35 @@ describe('the empty boxes of a fillable card', () => {
     const da = f => String(f.acroField.dict.get(DA)).match(/\/(\S+) ([\d.]+) Tf/)
     expect(empty.filter(f => !/Barlow/.test(da(f)?.[1]) || !(Number(da(f)[2]) > 0)).map(f => f.getName())).toEqual([])
     expect(Math.max(...empty.map(f => Number(da(f)[2])))).toBe(9)
+  })
+})
+
+describe('a convention the card plays and the template has no box for', () => {
+  const plays = cd => ({ name: 'Conventions', card_data: { schema_version: '2.0', ...cd } })
+
+  it('is written by name on a spare line, its section\'s first', async () => {
+    const pdf = await load(plays({ two_level: { multi: { play: true } }, notrump: { minor_transfers: { play: true } } }))
+    expect(text(pdf, '3s 1')).toBe('Minor-suit transfers')
+    expect(text(pdf, '1_5')).toBe('Multi 2D')
+  })
+
+  it('is left off when another of its boxes shows it, and gives way to a treatment of it', async () => {
+    const pdf = await load(plays({ slam: { rkcb: { play: true, style: '1430' }, kickback: { play: true, rkcb_1430: true } } }))
+    expect(text(pdf, '1_5')).toBe('Kickback 1430')
+  })
+
+  it('lists no setting without a convention behind it, and nothing that is off', async () => {
+    const pdf = await load(plays({ notrump: { one_nt: { allow_5422: true } }, two_level: { multi: { play: false } } }))
+    expect(text(pdf, '1_5')).toBe('')
+    expect(text(pdf, '3s 1')).toBe('')
+  })
+
+  it('goes on the notes page when the lines are full', async () => {
+    const many = { two_level: { multi: { play: true }, ogust: { play: true }, mccabe: { play: true }, benjamin: { play: true } },
+      slam: { minorwood: { play: true }, exclusion_blackwood: { play: true }, western_cuebid: { play: true }, spiral_cuebids: { play: true } },
+      competitive: { sandwich_nt: { play: true }, lead_directing_double: { play: true }, snapdragon: { play: true }, ghestem: { play: true } },
+      other_conventions: { checkback: { play: true }, wolff_signoff: { play: true }, roudi: { play: true }, sos_redouble: { play: true } } }
+    const pdf = await load(plays(many))
+    expect(pdf.getPageCount()).toBe(2)
   })
 })

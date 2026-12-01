@@ -36,7 +36,10 @@ export function notesPageContent(card, { small = [] } = {}) {
   const under = section => extras.get(home.get(section) || fallback)
 
   for (const path of small) {
-    const value = text(readPath(data, path))
+    const raw = readPath(data, path)
+    // A convention the card had no room for, by name
+    if (raw === true && FIELDS[path]?.kind === 'bool') { under(sectionOf(path)).push({ text: FIELDS[path].label || path, path }); continue }
+    const value = text(raw)
     if (value) under(sectionOf(path)).push({ label: FIELDS[path]?.label || path, text: value, path })
   }
   for (const a of Array.isArray(data.other_agreements) ? data.other_agreements : []) {
