@@ -31,6 +31,8 @@ import { loadTemplate, loadFont, loadBoldFont } from './assets.js'
 import { drawMark, markWidth } from './pdfMark.js'
 import { addNotesPages, outlineLines } from './notesPage.js'
 import { FIELDS, CONVENTIONS, spellings } from './spec.js'
+import { cardWords } from './cardWords.js'
+import { findConventions } from './recogniseConventions.js'
 
 // Custom Info-dict key under which we embed the source card_data as
 // JSON, so a generated PDF can be re-imported into the editor with
@@ -2007,7 +2009,7 @@ export async function buildAcblPdf(card, templateName = 'classic', { secondPage 
   drawLastEdit(pdf, form, templateName, card, narrow || markFont, markFont)
   // The card's words with no box of their own on this card
   const overflow = {
-    items: [...overflowItems(card?.card_data, templateName, fieldMap), ...conventionItems(card?.card_data, templateName, fieldMap)],
+    items: spareLineItems(card?.card_data, templateName, fieldMap),
     placed: new Map(), rest: [],
   }
   let small = []
@@ -2140,9 +2142,24 @@ function overflowItems(cardData, templateName, fieldMap) {
     if (def.kind !== 'text' || path.startsWith('notes.') || mapped.has(path) || NOT_OVERFLOW.has(path)) continue
     const value = readPath(cardData, path)
     if (value == null || String(value).trim() === '') continue
-    items.push({ path, label: def.label || path, text: String(value).trim() })
+    // A value that only names a convention ("ogust") is that convention, by
+    // name; a code a program wrote is its words
+    const { text, convention } = cardWords(value)
+    items.push(convention
+      ? { path, label: text, text, bare: true, id: convention }
+      : { path, label: def.label || path, text })
   }
   return items
+}
+
+/**
+ * What the spare lines take, in order: the text with no box, then the
+ * conventions with no box (conventionItems), each convention once.
+ */
+function spareLineItems(cardData, templateName, fieldMap) {
+  const seen = new Set()
+  return [...overflowItems(cardData, templateName, fieldMap), ...conventionItems(cardData, templateName, fieldMap)]
+    .filter(item => !item.id || (!seen.has(item.id) && seen.add(item.id)))
 }
 
 /**
@@ -2162,9 +2179,14 @@ function conventionItems(cardData, templateName, fieldMap) {
   const canon = p => (spellings(p) || [p])[0]
   const mapped = new Set(fieldMap.flatMap(e => [e.card, ...(e.any || [])]).filter(Boolean).map(canon))
   for (const g of ACBL_SPLIT_GROUPS[templateName] || []) mapped.add(canon(g.card))
+  // A field's convention: its own `skill`, else that of the switch beside
+  // it (slam.gerber.over is Gerber's, as slam.gerber.play is)
   const conventionOf = p => {
     const id = [FIELDS[p]?.skill || []].flat()[0]
-    return id && CONVENTIONS[id] ? id : null
+    if (id && CONVENTIONS[id]) return id
+    const play = p.replace(/\.[^.]+$/, '.play')
+    const sibling = play !== p && [FIELDS[play]?.skill || []].flat()[0]
+    return sibling && CONVENTIONS[sibling] ? sibling : null
   }
   // Shown already: by a field with a box, or by text (printed on a box, a
   // spare line or the notes page: "Gerber applies over: …")
@@ -2172,7 +2194,11 @@ function conventionItems(cardData, templateName, fieldMap) {
   for (const [p, def] of Object.entries(FIELDS)) {
     if (!mapped.has(p) && def.kind !== 'text') continue
     const v = readPath(cardData, p)
-    if (v != null && v !== false && String(v).trim() !== '' && conventionOf(p)) shown.add(conventionOf(p))
+    if (v == null || v === false || String(v).trim() === '') continue
+    if (conventionOf(p)) shown.add(conventionOf(p))
+    // ...or text on the card that names it: "2/1 Game Force" as the
+    // system, "Puppet" as the 3♠ response
+    if (def.kind === 'text') for (const c of findConventions(String(v))) if (!c.confirm) shown.add(c.id)
   }
   const listed = []
   for (const [path, def] of Object.entries(FIELDS)) {
@@ -2184,7 +2210,7 @@ function conventionItems(cardData, templateName, fieldMap) {
   }
   return listed
     .filter(item => !(item.path.endsWith('.play') && listed.some(o => o !== item && o.id === item.id)))
-    .map(({ path, label }) => ({ path, label, text: label, bare: true }))
+    .map(({ path, label, id }) => ({ path, label, text: label, bare: true, id: path.endsWith('.play') ? id : null }))
 }
 
 /**
@@ -2607,7 +2633,8 @@ function applyEntry(form, entry, cardValue, cardData) {
   if (entry.kind === 'text') {
     if (cardValue == null) return
     const tf = form.getTextField(entry.pdf)
-    const shaped = entry.transform ? entry.transform(cardValue) : String(cardValue)
+    // A code a program wrote ("ogust", "1nt_2nt_only") prints as words
+    const shaped = entry.transform ? entry.transform(cardValue) : cardWords(cardValue).text
     tf.setText(sanitizeForWinAnsi(shaped + plusSuffixFor(entry, cardData)))
     return
   }
