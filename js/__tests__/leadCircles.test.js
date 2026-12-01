@@ -36,7 +36,19 @@ describe('drawLeadCircles', () => {
     const both = { card_data: { leads: { vs_suits: { honors: { lead_choice_akx: [1, 2] } }, vs_nt: { honors: { lead_choice_akxx: [2, 1] } } } } }
     for (const name of ['classic', 'new']) {
       const drawn = drawLeadCircles(await template(name), both, name)
-      expect(drawn.map(d => `${d.side}.${d.pattern}.${d.n}`).sort()).toEqual(['vs_nt.akxx.1', 'vs_nt.akxx.2', 'vs_suits.akx.1', 'vs_suits.akx.2'])
+      // The Classic prints AKJx where the New card has AKxx
+      const akxx = name === 'classic' ? 'akjx' : 'akxx'
+      expect(drawn.map(d => `${d.side}.${d.pattern}.${d.n}`).sort()).toEqual([`vs_nt.${akxx}.1`, `vs_nt.${akxx}.2`, 'vs_suits.akx.1', 'vs_suits.akx.2'])
     }
+  })
+
+  it('circles every holding the Classic prints: KQT9 vs suits, AT9x and T9xx vs NT', async () => {
+    const card = { card_data: { leads: {
+      vs_suits: { honors: { lead_choice_kqt9: 2 } },
+      vs_nt: { honors: { lead_choice_at98: 3, lead_choice_t98x: 2, lead_choice_akjx: 3, lead_choice_akxx: 1 } },
+    } } }
+    const drawn = drawLeadCircles(await template('classic'), card, 'classic')
+    // AKJx's own choice wins over AKxx
+    expect(drawn.map(d => `${d.side}.${d.pattern}.${d.n}`).sort()).toEqual(['vs_nt.akjx.3', 'vs_nt.at98.3', 'vs_nt.t98x.2', 'vs_suits.kqt9.2'])
   })
 })

@@ -7,7 +7,7 @@
 
 import { PDFCheckBox, PDFTextField, TextAlignment } from 'pdf-lib'
 import {
-  buildAcblPdf, readEmbeddedPayload, boldBoxes, leadCirclePositions, sanitizeForWinAnsi,
+  buildAcblPdf, readEmbeddedPayload, boldBoxes, leadCirclePositions, placedLead, sanitizeForWinAnsi,
   notesPageOverflow, erasedRules, SMALL_SIZE, ACBL_FIELD_MAPS, ACBL_SPLIT_GROUPS, checkText, oneLineCardData,
 } from './acblClassicFillPdf.js'
 import { notesPageContent } from './notesPage.js'
@@ -187,10 +187,11 @@ export async function formView(card, templateName = 'classic') {
   const places = leadCirclePositions(templateName)
   const leadCards = places.map(p => ({
     path: p.path, n: p.n, x: p.x - p.xScale, y: height - p.y - p.yScale, w: 2 * p.xScale, h: 2 * p.yScale,
-    led: ledCards(values.get(p.path)).includes(p.n),
+    led: ledCards(placedLead(values, p)).includes(p.n),
   }))
   for (const path of new Set(places.map(p => p.path))) {
-    for (const n of circledLeads(path, ledCards(values.get(path)), templateName)) {
+    const first = places.find(p => p.path === path)
+    for (const n of circledLeads(path, ledCards(placedLead(values, first)), templateName)) {
       const place = places.find(p => p.path === path && p.n === n)
       if (place) circles.push({ x: place.x, y: height - place.y, rx: place.xScale, ry: place.yScale, path })
     }

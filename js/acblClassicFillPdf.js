@@ -30,7 +30,7 @@ import { TEMPLATE_INK } from './acblTemplateInk.js'
 import { loadTemplate, loadFont, loadBoldFont } from './assets.js'
 import { drawMark, markWidth } from './pdfMark.js'
 import { addNotesPages, outlineLines } from './notesPage.js'
-import { FIELDS, spellings } from './spec.js'
+import { FIELDS, CONVENTIONS, spellings } from './spec.js'
 
 // Custom Info-dict key under which we embed the source card_data as
 // JSON, so a generated PDF can be re-imported into the editor with
@@ -2006,7 +2006,10 @@ export async function buildAcblPdf(card, templateName = 'classic', { secondPage 
   makeRoomForMark(pdf, form, templateName, markFont)
   drawLastEdit(pdf, form, templateName, card, narrow || markFont, markFont)
   // The card's words with no box of their own on this card
-  const overflow = { items: overflowItems(card?.card_data, templateName, fieldMap), placed: new Map(), rest: [] }
+  const overflow = {
+    items: [...overflowItems(card?.card_data, templateName, fieldMap), ...conventionItems(card?.card_data, templateName, fieldMap)],
+    placed: new Map(), rest: [],
+  }
   let small = []
   let typeset = false
   if (narrow) {
@@ -2143,6 +2146,48 @@ function overflowItems(cardData, templateName, fieldMap) {
 }
 
 /**
+ * The conventions the card plays that this template has no box for, by
+ * name, for the spare lines (and after them the notes page): a yes/no
+ * field that is on, belongs to a convention (`skill`), and has no box
+ * here. Not when the card shows the convention already, through another
+ * of its fields that has a box and a value (the 1430 box shows RKCB) or
+ * through its text ("Gerber applies over: …"); and a convention's switch
+ * gives way to a treatment of it that is listed ("Kickback 1430", not
+ * "Kickback; Kickback 1430"). Settings with no
+ * convention behind them (1NT may be 5-4-2-2) are never listed: most are
+ * as usual on nearly every card. `[{ path, label, text, bare }]`.
+ */
+function conventionItems(cardData, templateName, fieldMap) {
+  if (!OVERFLOW_LINES[templateName] || !cardData) return []
+  const canon = p => (spellings(p) || [p])[0]
+  const mapped = new Set(fieldMap.flatMap(e => [e.card, ...(e.any || [])]).filter(Boolean).map(canon))
+  for (const g of ACBL_SPLIT_GROUPS[templateName] || []) mapped.add(canon(g.card))
+  const conventionOf = p => {
+    const id = [FIELDS[p]?.skill || []].flat()[0]
+    return id && CONVENTIONS[id] ? id : null
+  }
+  // Shown already: by a field with a box, or by text (printed on a box, a
+  // spare line or the notes page: "Gerber applies over: …")
+  const shown = new Set()
+  for (const [p, def] of Object.entries(FIELDS)) {
+    if (!mapped.has(p) && def.kind !== 'text') continue
+    const v = readPath(cardData, p)
+    if (v != null && v !== false && String(v).trim() !== '' && conventionOf(p)) shown.add(conventionOf(p))
+  }
+  const listed = []
+  for (const [path, def] of Object.entries(FIELDS)) {
+    if (def.kind !== 'bool' || def.hidden || def.default === true || mapped.has(path)) continue
+    if (readPath(cardData, path) !== true) continue
+    const id = conventionOf(path)
+    if (!id || shown.has(id)) continue
+    listed.push({ path, id, label: def.label || CONVENTIONS[id].name })
+  }
+  return listed
+    .filter(item => !(item.path.endsWith('.play') && listed.some(o => o !== item && o.id === item.id)))
+    .map(({ path, label }) => ({ path, label, text: label, bare: true }))
+}
+
+/**
  * Put each overflow item on a free line (see OVERFLOW_LINES), recording
  * `overflow.placed` (box → { paths, prefix }) and `overflow.rest` (the
  * paths left for the notes page). `font` measures; `boxes`, when given,
@@ -2164,7 +2209,8 @@ function placeOverflow(form, overflow, templateName, font, boxes) {
     form.getTextField(name).setText(sanitizeForWinAnsi(text))
     overflow.placed.set(name, { paths, ...(prefix && { prefix: sanitizeForWinAnsi(prefix) }) })
   }
-  const labelled = item => `${item.label}: `
+  // A convention listed by name needs no label
+  const labelled = item => (item.bare ? '' : `${item.label}: `)
 
   const pending = []
   for (const item of overflow.items) {
@@ -2783,9 +2829,9 @@ const LEAD_COORDS_NEW = {
 // The Classic (2023 SS1B) template's grid, from its text positions
 // (pdftotext -bbox): each row's top in top-down points, and each holding's
 // character centres. The Classic prints a slightly different set of
-// holdings from the New: JT9 for JTx, AKJx for AKxx(+), AJT9 for AJTx; no
-// Hxx rows, and no KT9x against notrump. A choice with no place on it is
-// left out (the card itself, inside the PDF, still has it).
+// holdings from the New: JT9 for JTx, and against notrump AKJx, AJT9, AT9x
+// and T9xx; no Hxx rows, and no KT9x against notrump. A choice with no
+// place on it is left out (the card itself, inside the PDF, still has it).
 const CLASSIC_PAGE_H = 612
 const CLASSIC_ROW = [430.5, 442.0, 453.5, 465.0, 476.5, 488.0, 499.5]
 // Text centre below a row's top: tuned against renders.
@@ -2808,6 +2854,7 @@ const LEAD_COORDS_CLASSIC = {
       kt9x:  classicRow(4, [45.0, 54.1, 63.1, 72.0]),
       jtx:   classicRow(5, [9.0, 18.0, 26.8]),
       qt9x:  classicRow(5, [45.1, 54.1, 63.1, 72.0]),
+      kqt9:  classicRow(6, [9.0, 18.0, 27.0, 36.0]),
     },
   },
   vs_nt: {
@@ -2818,16 +2865,41 @@ const LEAD_COORDS_CLASSIC = {
       xxxxx: classicRow(1, [129.0, 135.6, 142.2, 148.9, 155.5]),
     },
     honors: {
-      akxx:  classicRow(2, [84.0, 93.0, 102.0, 111.0]),
+      akjx:  classicRow(2, [84.0, 93.0, 102.0, 111.0]),
       aqjx:  classicRow(2, [129.0, 138.1, 147.0, 156.0]),
-      ajtx:  classicRow(3, [84.0, 93.0, 102.0, 110.7]),
+      ajt9:  classicRow(3, [84.0, 93.0, 102.0, 110.7]),
+      // AT9x: the spec's AT98, the same lead (the T, as the Classic bolds it)
+      at98:  classicRow(3, [129.0, 138.0, 147.0, 156.0]),
       kqjx:  classicRow(4, [84.0, 93.1, 102.0, 111.0]),
       kqt9:  classicRow(4, [129.0, 138.1, 147.1, 156.1]),
       qjtx:  classicRow(5, [84.1, 93.0, 102.1, 111.0]),
       qt9x:  classicRow(5, [129.1, 138.1, 147.1, 156.0]),
       jt9x:  classicRow(6, [84.0, 93.0, 102.0, 111.0]),
+      // T9xx: the spec's T98x
+      t98x:  classicRow(6, [129.0, 138.0, 147.0, 156.0]),
     },
   },
+}
+
+// The Classic's holdings that a card may answer as the New card's: AKJx
+// (the Classic) as AKxx (the New), AJT9 as AJTx, QT9x as QT98 (BBO's). The
+// lead is at the same place in both; the Classic's own holding wins.
+const CLASSIC_STANDS_IN = {
+  'leads.vs_nt.honors.lead_choice_akjx': ['leads.vs_nt.honors.lead_choice_akxx'],
+  'leads.vs_nt.honors.lead_choice_ajt9': ['leads.vs_nt.honors.lead_choice_ajtx'],
+  'leads.vs_nt.honors.lead_choice_qt9x': ['leads.vs_nt.honors.lead_choice_qt98'],
+}
+
+/**
+ * The lead choice a printed holding shows: the card's value for it, else
+ * for a holding it stands in for (`also`, from leadCirclePositions).
+ */
+export function placedLead(values, place) {
+  for (const p of [place.path, ...(place.also || [])]) {
+    const v = values.get(p)
+    if (v != null) return v
+  }
+  return undefined
 }
 
 /**
@@ -2844,9 +2916,11 @@ export function leadCirclePositions(templateName = 'new') {
   for (const side of ['vs_suits', 'vs_nt']) {
     for (const type of ['length', 'honors']) {
       for (const [pattern, positions] of Object.entries(coords[side]?.[type] || {})) {
+        const path = `leads.${side}.${type}.lead_choice_${pattern}`
         positions.forEach((coord, i) => out.push({
-          side, type, pattern, n: i + 1,
-          path: `leads.${side}.${type}.lead_choice_${pattern}`,
+          side, type, pattern, n: i + 1, path,
+          // The New card's holding a card may hold instead (AKxx for AKJx)
+          also: (classic && CLASSIC_STANDS_IN[path]) || [],
           // New: pdfplumber gave the LEFT edge, so shift to the char center,
           // and correct a slightly-overshot character-height estimate.
           // Classic: centres already, and larger type.
@@ -2886,7 +2960,7 @@ export function drawLeadCircles(pdf, card, templateName = 'new') {
   for (const path of [...new Set(places.map(p => p.path))]) {
     const holding = places.filter(p => p.path === path)
     const { side, type, pattern } = holding[0]
-    const choice = values.get(path)
+    const choice = placedLead(values, holding[0])
     seen.push({ side, type, pattern, choice })
     // One card, or several when either is led (the A and the K of AKx); a
     // lone lead of the card the template prints in bold needs no circle

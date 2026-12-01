@@ -276,7 +276,7 @@ for (const template of ['classic', 'new']) {
       const cd = cardWith(p, v)
       let status = 'none', where = []
       if (p.includes('.lead_choice_')) {
-        const spots = places.filter(x => x.path === p)
+        const spots = places.filter(x => x.path === p || (x.also || []).includes(p))
         if (spots.length) { status = 'carried'; where = [`circle:${p.split('.').slice(1, 2)[0]}:${p.split('lead_choice_')[1]}`] }
       } else {
         const { boxes, overflow, notes } = await pdfSlots(cd, template)

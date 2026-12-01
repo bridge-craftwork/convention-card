@@ -22,8 +22,12 @@ describe('the page after the card', () => {
   }))
 
   it('leaves the Classic scoresheet out by default, with its fields and objects', async () => {
-    const one = await renderAcblPdfBytes(card, 'classic')
-    const two = await renderAcblPdfBytes(card, 'classic', { secondPage: 'acbl' })
+    // The card's conventions without a box need no notes page here
+    const plain = structuredClone(card)
+    plain.card_data.other_conventions = {}
+    plain.card_data.competitive = { ...plain.card_data.competitive, lead_directing_double: { play: false } }
+    const one = await renderAcblPdfBytes(plain, 'classic')
+    const two = await renderAcblPdfBytes(plain, 'classic', { secondPage: 'acbl' })
     const [a, b] = await Promise.all([PDFDocument.load(one), PDFDocument.load(two)])
     expect(a.getPageCount()).toBe(1)
     expect(b.getPageCount()).toBe(2)
