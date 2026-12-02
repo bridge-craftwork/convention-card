@@ -33,7 +33,7 @@ import { setAssetLoader, TEMPLATE_FILES, FONT_FILE } from '../js/assets.js'
 import { buildAcblPdf, readEmbeddedPayload, leadCirclePositions, notesPageOverflow, ACBL_FIELD_MAPS, checkText } from '../js/acblClassicFillPdf.js'
 import { notesPageContent } from '../js/notesPage.js'
 import { boldLead } from '../js/leadDefaults.js'
-import { FIELDS, BBO_SLOTS, PACK, LEVEL_BANDS, fieldLevel } from '../js/spec.js'
+import { FIELDS, BBO_SLOTS, PACK, LEVEL_BANDS, fieldLevel, fieldType } from '../js/spec.js'
 import { writePath, readPath } from '../js/paths.js'
 import { CARD_SCHEMA_VERSION } from '../js/migrate.js'
 import { exportBboCard, importBboJson } from '../js/bbo.js'
@@ -185,7 +185,7 @@ const fields = {}
 for (const p of paths) {
   const f = FIELDS[p]
   fields[p] = {
-    section: p.split('.')[0], label: f.label, kind: f.kind,
+    section: p.split('.')[0], label: f.label, kind: f.kind, type: fieldType(p),
     ...(fieldLevel(p) != null ? { level: fieldLevel(p) } : {}),
     ...(f.hidden ? { hidden: true } : {}),
     ...(f.note ? { note: true } : {}),

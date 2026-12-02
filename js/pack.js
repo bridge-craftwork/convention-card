@@ -149,3 +149,47 @@ export function schema2Alerts(pack) {
     alert: (pack.alerts.alert || []).map(a => ({ ...a, fields: a.fields.map(f => path.get(f) ?? f) })),
   }
 }
+
+/**
+ * What kind of agreement each schema 2 field records, for a person rather
+ * than a program: `{ path: type }`, one of
+ *
+ *   convention  whether the card plays a convention (Stayman, Smith echo),
+ *               or which convention fills a part (the defence to 1NT)
+ *   detail      a treatment or option of a convention (Stayman forcing)
+ *   range       a point range or limit, or its + or – (1NT 15–17, a weak
+ *               two's maximum)
+ *   number      another number (a suit's minimum length)
+ *   agreement   a yes/no agreement no convention covers (1NT may hold 5422)
+ *   choice      a choice among a few ways (a major's minimum length)
+ *   play        leads and signals that aren't a convention (standard
+ *               count, the card led from KQx)
+ *   text        words of the card's own
+ *
+ * A convention switch and a treatment are the ones the pack's 2-to-3
+ * migration moved to a convention's address.
+ */
+const RANGE = /range_m(in|ax)$|(min|max)_hcp|hcp_(min|max)/
+
+export function fieldTypes(pack) {
+  const mig = pack.migrations['2-to-3']
+  const fields = schema2Fields(pack)
+  const conventions = new Set(Object.keys(mig.convention || {}))
+  for (const place of mig.place || []) for (const p of Object.keys(place.switches)) conventions.add(p)
+  for (const f of mig.function || []) for (const p of Object.values(f.settings || {})) conventions.add(p)
+  const details = new Set(Object.keys(mig.treatment || {}))
+  const out = {}
+  for (const [path, def] of Object.entries(fields)) {
+    const section = path.split('.')[0]
+    const playing = section === 'carding' || section === 'leads'
+    out[path] = conventions.has(path) ? 'convention'
+      : RANGE.test(path.replace(/_(plus|minus)$/, '')) && def.kind !== 'text' ? 'range'
+      : playing && def.kind !== 'text' ? 'play'
+      : (details.has(path) || def.skill) && def.kind !== 'text' ? 'detail'
+      : def.kind === 'int' ? 'number'
+      : def.kind === 'bool' ? 'agreement'
+      : def.kind === 'enum' ? 'choice'
+      : 'text'
+  }
+  return out
+}

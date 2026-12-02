@@ -36,6 +36,7 @@
    "section": "general",
    "label": "System",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -77,6 +78,7 @@
    "section": "general",
    "label": "System category",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "two_over_one",
     "sayc",
@@ -160,6 +162,7 @@
    "section": "general",
    "label": "Bidding style",
    "kind": "enum",
+   "type": "choice",
    "hidden": true,
    "options": [
     "standard",
@@ -220,6 +223,7 @@
    "section": "general",
    "label": "Min HCP to open",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -255,6 +259,7 @@
    "section": "general",
    "label": "Min HCP to respond",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -290,6 +295,7 @@
    "section": "general",
    "label": "Light openings in 3rd/4th seat",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -321,6 +327,7 @@
    "section": "general",
    "label": "1NT opening style",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "strong",
     "weak",
@@ -395,6 +402,7 @@
    "section": "general",
    "label": "Forcing 1♣ opening",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -436,6 +444,7 @@
    "section": "general",
    "label": "Forcing 2♣ opening",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -477,6 +486,7 @@
    "section": "general",
    "label": "Forcing opening (other)",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -520,6 +530,7 @@
    "section": "general",
    "label": "Bids that may require preparation",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -557,6 +568,7 @@
    "section": "general",
    "label": "Strong jump shifts (2-level)",
    "kind": "bool",
+   "type": "convention",
    "level": 3,
    "formats": {
     "bbo": {
@@ -591,6 +603,7 @@
    "section": "general",
    "label": "Strong jump shifts (3-level)",
    "kind": "bool",
+   "type": "convention",
    "level": 3,
    "formats": {
     "bbo": {
@@ -625,6 +638,7 @@
    "section": "general",
    "label": "Weak jump shifts (2-level)",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/weak_jump_shifts",
    "formats": {
@@ -664,6 +678,7 @@
    "section": "general",
    "label": "Weak jump shifts (3-level)",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/weak_jump_shifts",
    "formats": {
@@ -703,6 +718,7 @@
    "section": "general",
    "label": "Invitational jump shifts",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "formats": {
     "bbo": {
@@ -737,6 +753,7 @@
    "section": "general",
    "label": "Soloway jump shifts",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/soloway",
    "formats": {
@@ -776,6 +793,7 @@
    "section": "general",
    "label": "Soloway jump shifts: extended",
    "kind": "bool",
+   "type": "detail",
    "level": 9,
    "skill": "bidding_conventions/soloway",
    "formats": {
@@ -816,6 +834,7 @@
    "section": "general",
    "label": "Forcing opening (as written)",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -847,6 +866,7 @@
    "section": "general",
    "label": "Very light: openings",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -884,6 +904,7 @@
    "section": "general",
    "label": "Very light: 3rd hand",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -921,6 +942,7 @@
    "section": "general",
    "label": "Very light: overcalls",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -958,6 +980,7 @@
    "section": "general",
    "label": "Very light: preempts",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -995,6 +1018,7 @@
    "section": "general",
    "label": "Natural 2 bids",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -1032,6 +1056,7 @@
    "section": "notrump",
    "label": "1NT range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -1075,6 +1100,7 @@
    "section": "notrump",
    "label": "1NT range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -1118,6 +1144,7 @@
    "section": "notrump",
    "label": "1NT may contain a 5-card major",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "never",
     "sometimes",
@@ -1202,6 +1229,7 @@
    "section": "notrump",
    "label": "1NT may be 4-4-4-1",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -1235,6 +1263,7 @@
    "section": "notrump",
    "label": "1NT may be 5-4-2-2",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -1268,6 +1297,7 @@
    "section": "notrump",
    "label": "1NT may contain a 6-card minor",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -1301,6 +1331,7 @@
    "section": "notrump",
    "label": "1NT may be 1 HCP light",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -1334,6 +1365,7 @@
    "section": "notrump",
    "label": "1NT seat / vulnerability",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -1371,6 +1403,7 @@
    "section": "notrump",
    "label": "Systems on vs",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -1412,6 +1445,7 @@
    "section": "notrump",
    "label": "Alternate 1NT range: minimum",
    "kind": "int",
+   "type": "range",
    "level": 7,
    "formats": {
     "bbo": {
@@ -1454,6 +1488,7 @@
    "section": "notrump",
    "label": "Alternate 1NT range: maximum",
    "kind": "int",
+   "type": "range",
    "level": 7,
    "formats": {
     "bbo": {
@@ -1496,6 +1531,7 @@
    "section": "notrump",
    "label": "Alternate 1NT seat / vulnerability",
    "kind": "text",
+   "type": "text",
    "level": 7,
    "formats": {
     "bbo": {
@@ -1535,6 +1571,7 @@
    "section": "notrump",
    "label": "Alternate 1NT uses same responses",
    "kind": "bool",
+   "type": "agreement",
    "level": 7,
    "formats": {
     "bbo": {
@@ -1571,6 +1608,7 @@
    "section": "notrump",
    "label": "Double of 1NT interference: negative",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -1612,6 +1650,7 @@
    "section": "notrump",
    "label": "Double of 1NT interference: penalty",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -1647,6 +1686,7 @@
    "section": "notrump",
    "label": "Negative double notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -1688,6 +1728,7 @@
    "section": "notrump",
    "label": "Other double notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -1725,6 +1766,7 @@
    "section": "notrump",
    "label": "Stayman",
    "kind": "bool",
+   "type": "convention",
    "level": 3,
    "skill": "bidding_conventions/stayman",
    "formats": {
@@ -1764,6 +1806,7 @@
    "section": "notrump",
    "label": "Stayman is forcing",
    "kind": "bool",
+   "type": "detail",
    "level": 3,
    "skill": "bidding_conventions/stayman",
    "formats": {
@@ -1807,6 +1850,7 @@
    "section": "notrump",
    "label": "Garbage Stayman",
    "kind": "bool",
+   "type": "detail",
    "level": 3,
    "skill": "bidding_conventions/stayman",
    "formats": {
@@ -1848,6 +1892,7 @@
    "section": "notrump",
    "label": "Puppet Stayman over 1NT (3♣)",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/puppet_stayman",
    "formats": {
@@ -1896,6 +1941,7 @@
    "section": "notrump",
    "label": "2NT: Puppet Stayman (3♣)",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/puppet_stayman",
    "formats": {
@@ -1944,6 +1990,7 @@
    "section": "notrump",
    "label": "2NT–3♣–3NT shows both majors",
    "kind": "bool",
+   "type": "detail",
    "level": 4,
    "skill": "bidding_conventions/stayman",
    "formats": {
@@ -1985,6 +2032,7 @@
    "section": "notrump",
    "label": "Smolen",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "bidding_conventions/smolen",
    "formats": {
@@ -2030,6 +2078,7 @@
    "section": "notrump",
    "label": "Minor Suit Stayman (1NT–2♠)",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "bidding_conventions/minor_suit_stayman",
    "formats": {
@@ -2069,6 +2118,7 @@
    "section": "notrump",
    "label": "Minor Suit Stayman over 2NT",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "bidding_conventions/minor_suit_stayman",
    "formats": {
@@ -2108,6 +2158,7 @@
    "section": "notrump",
    "label": "Jacoby transfers",
    "kind": "bool",
+   "type": "convention",
    "level": 3,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2156,6 +2207,7 @@
    "section": "notrump",
    "label": "Super-acceptance of transfers",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/super_accept",
    "formats": {
@@ -2208,6 +2260,7 @@
    "section": "notrump",
    "label": "Super-accept by bidding a doubleton",
    "kind": "bool",
+   "type": "detail",
    "level": 7,
    "skill": "bidding_conventions/super_accept",
    "formats": {
@@ -2260,6 +2313,7 @@
    "section": "notrump",
    "label": "Transfers on if RHO doubles",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2310,6 +2364,7 @@
    "section": "notrump",
    "label": "Transfers on if RHO bids clubs",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2360,6 +2415,7 @@
    "section": "notrump",
    "label": "Jacoby transfers over 2NT (3♦/3♥)",
    "kind": "bool",
+   "type": "detail",
    "level": 4,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2413,6 +2469,7 @@
    "section": "notrump",
    "label": "Transfers over 2♣–2♦–3NT",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2461,6 +2518,7 @@
    "section": "notrump",
    "label": "Texas transfers",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2507,6 +2565,7 @@
    "section": "notrump",
    "label": "4♣ is a transfer",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2546,6 +2605,7 @@
    "section": "notrump",
    "label": "4♦ is a transfer",
    "kind": "bool",
+   "type": "detail",
    "level": 4,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2587,6 +2647,7 @@
    "section": "notrump",
    "label": "4♥ is a transfer",
    "kind": "bool",
+   "type": "detail",
    "level": 4,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2628,6 +2689,7 @@
    "section": "notrump",
    "label": "4♠ is a transfer",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2665,6 +2727,7 @@
    "section": "notrump",
    "label": "2-under Texas",
    "kind": "bool",
+   "type": "detail",
    "level": 7,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2702,6 +2765,7 @@
    "section": "notrump",
    "label": "Texas transfers over 2NT (4♦/4♥)",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "bidding_conventions/jacoby_transfers",
    "formats": {
@@ -2745,6 +2809,7 @@
    "section": "notrump",
    "label": "Minor-suit transfers",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/minor_suit_transfers",
    "formats": {
@@ -2782,6 +2847,7 @@
    "section": "notrump",
    "label": "Minor-suit transfers: style",
    "kind": "enum",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/minor_suit_transfers",
    "options": [
@@ -2864,6 +2930,7 @@
    "section": "notrump",
    "label": "1NT–2♠ transfer",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/minor_suit_transfers",
    "formats": {
@@ -2903,6 +2970,7 @@
    "section": "notrump",
    "label": "1NT–2♠ transfer to clubs",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/minor_suit_transfers",
    "formats": {
@@ -2942,6 +3010,7 @@
    "section": "notrump",
    "label": "1NT–2NT transfer",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/minor_suit_transfers",
    "formats": {
@@ -2981,6 +3050,7 @@
    "section": "notrump",
    "label": "1NT–2NT transfer to clubs",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/minor_suit_transfers",
    "formats": {
@@ -3020,6 +3090,7 @@
    "section": "notrump",
    "label": "1NT–2NT transfer to diamonds",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/minor_suit_transfers",
    "formats": {
@@ -3059,6 +3130,7 @@
    "section": "notrump",
    "label": "1NT–3♣ transfer to diamonds",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/minor_suit_transfers",
    "formats": {
@@ -3098,6 +3170,7 @@
    "section": "notrump",
    "label": "Minor-suit transfers over 2NT",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "bidding_conventions/minor_suit_transfers",
    "formats": {
@@ -3137,6 +3210,7 @@
    "section": "notrump",
    "label": "2NT–3♠ transfer to clubs",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/minor_suit_transfers",
    "formats": {
@@ -3176,6 +3250,7 @@
    "section": "notrump",
    "label": "2NT–4♣ transfer to diamonds",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/minor_suit_transfers",
    "formats": {
@@ -3215,6 +3290,7 @@
    "section": "notrump",
    "label": "1NT–2NT natural (invitational)",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -3250,6 +3326,7 @@
    "section": "notrump",
    "label": "1NT–2♦ natural",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -3285,6 +3362,7 @@
    "section": "notrump",
    "label": "1NT–2♥ natural",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -3320,6 +3398,7 @@
    "section": "notrump",
    "label": "1NT–2♠ natural",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -3355,6 +3434,7 @@
    "section": "notrump",
    "label": "1NT–3♦ response",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "natural",
     "majors",
@@ -3433,6 +3513,7 @@
    "section": "notrump",
    "label": "1NT–3♥/3♠ splinter",
    "kind": "bool",
+   "type": "agreement",
    "level": 6,
    "formats": {
     "bbo": {
@@ -3467,6 +3548,7 @@
    "section": "notrump",
    "label": "Lebensohl over interference to 1NT",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "competitive_bidding/lebensohl",
    "formats": {
@@ -3512,6 +3594,7 @@
    "section": "notrump",
    "label": "Lebensohl notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "written",
@@ -3553,6 +3636,7 @@
    "section": "notrump",
    "label": "Rubensohl over interference to 1NT",
    "kind": "bool",
+   "type": "convention",
    "level": 9,
    "skill": "competitive_bidding/rubensohl",
    "formats": {
@@ -3592,6 +3676,7 @@
    "section": "notrump",
    "label": "2NT range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -3633,6 +3718,7 @@
    "section": "notrump",
    "label": "2NT range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -3674,6 +3760,7 @@
    "section": "notrump",
    "label": "2NT: 3♠ relay",
    "kind": "bool",
+   "type": "agreement",
    "level": 8,
    "formats": {
     "bbo": {
@@ -3710,6 +3797,7 @@
    "section": "notrump",
    "label": "2NT 3♠ relay notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -3751,6 +3839,7 @@
    "section": "notrump",
    "label": "2NT: negative double",
    "kind": "bool",
+   "type": "agreement",
    "level": 6,
    "formats": {
     "bbo": {
@@ -3787,6 +3876,7 @@
    "section": "notrump",
    "label": "Minor suit slam try after 2NT",
    "kind": "bool",
+   "type": "agreement",
    "level": 8,
    "formats": {
     "bbo": {
@@ -3821,6 +3911,7 @@
    "section": "notrump",
    "label": "2NT notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -3861,6 +3952,7 @@
    "section": "notrump",
    "label": "2NT opening is conventional",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -3896,6 +3988,7 @@
    "section": "notrump",
    "label": "2NT opening: conventional meaning",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -3933,6 +4026,7 @@
    "section": "notrump",
    "label": "Conventional NT openings",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -3973,6 +4067,7 @@
    "section": "notrump",
    "label": "3NT range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4014,6 +4109,7 @@
    "section": "notrump",
    "label": "3NT range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4055,6 +4151,7 @@
    "section": "notrump",
    "label": "Gambling 3NT",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "bidding_conventions/gambling_3nt",
    "formats": {
@@ -4096,6 +4193,7 @@
    "section": "notrump",
    "label": "Gambling 3NT notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4141,6 +4239,7 @@
    "section": "notrump",
    "label": "2♦ response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -4178,6 +4277,7 @@
    "section": "notrump",
    "label": "2♣ response: other",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -4215,6 +4315,7 @@
    "section": "notrump",
    "label": "2♥ response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -4253,6 +4354,7 @@
    "section": "notrump",
    "label": "2♠ response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4295,6 +4397,7 @@
    "section": "notrump",
    "label": "2NT response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4337,6 +4440,7 @@
    "section": "notrump",
    "label": "3♣ response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4378,6 +4482,7 @@
    "section": "notrump",
    "label": "3♦ response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4419,6 +4524,7 @@
    "section": "notrump",
    "label": "3♥ response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4460,6 +4566,7 @@
    "section": "notrump",
    "label": "3♠ response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4501,6 +4608,7 @@
    "section": "notrump",
    "label": "Notrump notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -4543,6 +4651,7 @@
    "section": "notrump",
    "label": "1NT range: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4584,6 +4693,7 @@
    "section": "notrump",
    "label": "1NT range: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4625,6 +4735,7 @@
    "section": "notrump",
    "label": "1NT range: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4666,6 +4777,7 @@
    "section": "notrump",
    "label": "1NT range: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4707,6 +4819,7 @@
    "section": "notrump",
    "label": "Alternate 1NT range: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4748,6 +4861,7 @@
    "section": "notrump",
    "label": "Alternate 1NT range: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4789,6 +4903,7 @@
    "section": "notrump",
    "label": "Alternate 1NT range: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4830,6 +4945,7 @@
    "section": "notrump",
    "label": "Alternate 1NT range: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4871,6 +4987,7 @@
    "section": "notrump",
    "label": "2NT range: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4912,6 +5029,7 @@
    "section": "notrump",
    "label": "2NT range: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4953,6 +5071,7 @@
    "section": "notrump",
    "label": "2NT range: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -4994,6 +5113,7 @@
    "section": "notrump",
    "label": "2NT range: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -5035,6 +5155,7 @@
    "section": "notrump",
    "label": "3NT range: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -5076,6 +5197,7 @@
    "section": "notrump",
    "label": "3NT range: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -5117,6 +5239,7 @@
    "section": "notrump",
    "label": "3NT range: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -5158,6 +5281,7 @@
    "section": "notrump",
    "label": "3NT range: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -5199,6 +5323,7 @@
    "section": "major_openings",
    "label": "Five-card majors",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -5230,6 +5355,7 @@
    "section": "major_openings",
    "label": "Min length 1st/2nd seat",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "4",
     "5"
@@ -5301,6 +5427,7 @@
    "section": "major_openings",
    "label": "Min length 3rd/4th seat",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "4",
     "5"
@@ -5372,6 +5499,7 @@
    "section": "major_openings",
    "label": "Forcing 1NT response",
    "kind": "bool",
+   "type": "detail",
    "level": 4,
    "skill": "bidding_conventions/forcing_1nt",
    "formats": {
@@ -5417,6 +5545,7 @@
    "section": "major_openings",
    "label": "Semi-forcing 1NT response",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/semi_forcing_1nt",
    "formats": {
@@ -5462,6 +5591,7 @@
    "section": "major_openings",
    "label": "1NT may bypass 1♠ over 1♥",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -5498,6 +5628,7 @@
    "section": "major_openings",
    "label": "2/1 game force",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "bidding_conventions/two_over_one",
    "formats": {
@@ -5539,6 +5670,7 @@
    "section": "major_openings",
    "label": "2/1 opener's rebid style",
    "kind": "enum",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/two_over_one",
    "options": [
@@ -5617,6 +5749,7 @@
    "section": "major_openings",
    "label": "3NT artificial raise (4-3-3-3)",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "bidding_conventions/three_nt_raise",
    "formats": {
@@ -5660,6 +5793,7 @@
    "section": "major_openings",
    "label": "Other artificial raises",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -5699,6 +5833,7 @@
    "section": "major_openings",
    "label": "Jump raise: weak",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -5743,6 +5878,7 @@
    "section": "major_openings",
    "label": "Jump raise: mixed",
    "kind": "bool",
+   "type": "agreement",
    "level": 6,
    "formats": {
     "bbo": {
@@ -5779,6 +5915,7 @@
    "section": "major_openings",
    "label": "Jump raise: invitational",
    "kind": "bool",
+   "type": "agreement",
    "level": 3,
    "formats": {
     "bbo": {
@@ -5823,6 +5960,7 @@
    "section": "major_openings",
    "label": "Jump raise: forcing",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -5861,6 +5999,7 @@
    "section": "major_openings",
    "label": "Jump raise after overcall: weak",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -5903,6 +6042,7 @@
    "section": "major_openings",
    "label": "Jump raise after overcall: mixed",
    "kind": "bool",
+   "type": "agreement",
    "level": 6,
    "formats": {
     "bbo": {
@@ -5939,6 +6079,7 @@
    "section": "major_openings",
    "label": "Jump raise after overcall: invitational",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -5981,6 +6122,7 @@
    "section": "major_openings",
    "label": "Jump raise after overcall: forcing",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -6019,6 +6161,7 @@
    "section": "major_openings",
    "label": "Jacoby 2NT",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "bidding_conventions/jacoby_2nt",
    "formats": {
@@ -6064,6 +6207,7 @@
    "section": "major_openings",
    "label": "Modified Jacoby 2NT",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "bidding_conventions/modified_jacoby_2nt",
    "formats": {
@@ -6101,6 +6245,7 @@
    "section": "major_openings",
    "label": "Bergen raises",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/bergen_raises",
    "formats": {
@@ -6140,6 +6285,7 @@
    "section": "major_openings",
    "label": "Reverse Bergen raises",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/reverse_bergen_raises",
    "formats": {
@@ -6179,6 +6325,7 @@
    "section": "major_openings",
    "label": "Splinters",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/splinters",
    "formats": {
@@ -6224,6 +6371,7 @@
    "section": "major_openings",
    "label": "Splinters by responder",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/splinters",
    "formats": {
@@ -6269,6 +6417,7 @@
    "section": "major_openings",
    "label": "Splinters by opener",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/splinters",
    "formats": {
@@ -6314,6 +6463,7 @@
    "section": "major_openings",
    "label": "Mini splinters",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/mini_splinters",
    "formats": {
@@ -6353,6 +6503,7 @@
    "section": "major_openings",
    "label": "Drury",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/drury",
    "formats": {
@@ -6398,6 +6549,7 @@
    "section": "major_openings",
    "label": "Reverse Drury",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/reverse_drury",
    "formats": {
@@ -6447,6 +6599,7 @@
    "section": "major_openings",
    "label": "Two-way Drury (2♦)",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/two_way_drury",
    "formats": {
@@ -6497,6 +6650,7 @@
    "section": "major_openings",
    "label": "Drury in competition",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/drury",
    "formats": {
@@ -6544,6 +6698,7 @@
    "section": "major_openings",
    "label": "Gazzilli",
    "kind": "bool",
+   "type": "convention",
    "level": 9,
    "skill": "bidding_conventions/gazzilli",
    "formats": {
@@ -6583,6 +6738,7 @@
    "section": "major_openings",
    "label": "Impossible 2♠",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/impossible_2s",
    "formats": {
@@ -6622,6 +6778,7 @@
    "section": "major_openings",
    "label": "Major opening notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -6662,6 +6819,7 @@
    "section": "major_openings",
    "label": "1M–2NT forcing",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -6699,6 +6857,7 @@
    "section": "major_openings",
    "label": "1M–2NT invitational",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -6736,6 +6895,7 @@
    "section": "major_openings",
    "label": "1M–2NT range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -6773,6 +6933,7 @@
    "section": "major_openings",
    "label": "1M–2NT range: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -6808,6 +6969,7 @@
    "section": "major_openings",
    "label": "1M–2NT range: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -6843,6 +7005,7 @@
    "section": "major_openings",
    "label": "1M–2NT range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -6880,6 +7043,7 @@
    "section": "major_openings",
    "label": "1M–2NT range: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -6915,6 +7079,7 @@
    "section": "major_openings",
    "label": "1M–2NT range: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -6950,6 +7115,7 @@
    "section": "major_openings",
    "label": "Drury: fit",
    "kind": "bool",
+   "type": "detail",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -6996,6 +7162,7 @@
    "section": "major_openings",
    "label": "2/1 game forcing except when suit rebid",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/two_over_one",
    "formats": {
@@ -7040,6 +7207,7 @@
    "section": "major_openings",
    "label": "3NT artificial raise: minimum",
    "kind": "int",
+   "type": "range",
    "level": 6,
    "skill": "bidding_conventions/three_nt_raise",
    "formats": {
@@ -7079,6 +7247,7 @@
    "section": "major_openings",
    "label": "3NT artificial raise: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "level": 6,
    "skill": "bidding_conventions/three_nt_raise",
    "formats": {
@@ -7116,6 +7285,7 @@
    "section": "major_openings",
    "label": "3NT artificial raise: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "level": 6,
    "skill": "bidding_conventions/three_nt_raise",
    "formats": {
@@ -7153,6 +7323,7 @@
    "section": "major_openings",
    "label": "3NT artificial raise: maximum",
    "kind": "int",
+   "type": "range",
    "level": 6,
    "skill": "bidding_conventions/three_nt_raise",
    "formats": {
@@ -7192,6 +7363,7 @@
    "section": "major_openings",
    "label": "3NT artificial raise: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "level": 6,
    "skill": "bidding_conventions/three_nt_raise",
    "formats": {
@@ -7229,6 +7401,7 @@
    "section": "major_openings",
    "label": "3NT artificial raise: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "level": 6,
    "skill": "bidding_conventions/three_nt_raise",
    "formats": {
@@ -7266,6 +7439,7 @@
    "section": "minor_openings",
    "label": "1♣ min length",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "2",
     "3",
@@ -7356,6 +7530,7 @@
    "section": "minor_openings",
    "label": "1♣ unbalanced",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -7387,6 +7562,7 @@
    "section": "minor_openings",
    "label": "1♣ NF2",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -7426,6 +7602,7 @@
    "section": "minor_openings",
    "label": "1♣ NF1",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -7463,6 +7640,7 @@
    "section": "minor_openings",
    "label": "1♣ NF0",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -7502,6 +7680,7 @@
    "section": "minor_openings",
    "label": "1♣ NF2: 4-4-3-2 only",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -7539,6 +7718,7 @@
    "section": "minor_openings",
    "label": "1♦ NF1",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -7576,6 +7756,7 @@
    "section": "minor_openings",
    "label": "1♦ NF0",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -7615,6 +7796,7 @@
    "section": "minor_openings",
    "label": "1♣–1♦ response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -7652,6 +7834,7 @@
    "section": "minor_openings",
    "label": "1♣ artificial forcing",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -7693,6 +7876,7 @@
    "section": "minor_openings",
    "label": "Transfer responses to 1♣",
    "kind": "bool",
+   "type": "convention",
    "level": 9,
    "skill": "bidding_conventions/transfer_walsh",
    "formats": {
@@ -7732,6 +7916,7 @@
    "section": "minor_openings",
    "label": "1♣–1NT range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -7773,6 +7958,7 @@
    "section": "minor_openings",
    "label": "1♣–1NT range: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -7810,6 +7996,7 @@
    "section": "minor_openings",
    "label": "1♣–1NT range: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -7847,6 +8034,7 @@
    "section": "minor_openings",
    "label": "1♣–1NT range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -7888,6 +8076,7 @@
    "section": "minor_openings",
    "label": "1♣–1NT range: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -7925,6 +8114,7 @@
    "section": "minor_openings",
    "label": "1♣–1NT range: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -7962,6 +8152,7 @@
    "section": "minor_openings",
    "label": "1♣–2NT range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -8003,6 +8194,7 @@
    "section": "minor_openings",
    "label": "1♣–2NT range: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -8040,6 +8232,7 @@
    "section": "minor_openings",
    "label": "1♣–2NT range: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -8077,6 +8270,7 @@
    "section": "minor_openings",
    "label": "1♣–2NT range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -8118,6 +8312,7 @@
    "section": "minor_openings",
    "label": "1♣–2NT range: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -8155,6 +8350,7 @@
    "section": "minor_openings",
    "label": "1♣–2NT range: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -8192,6 +8388,7 @@
    "section": "minor_openings",
    "label": "1♣ single raise: non-forcing",
    "kind": "bool",
+   "type": "agreement",
    "level": 2,
    "formats": {
     "bbo": {
@@ -8228,6 +8425,7 @@
    "section": "minor_openings",
    "label": "1♣ single raise: invitational+",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/inverted_minors",
    "formats": {
@@ -8273,6 +8471,7 @@
    "section": "minor_openings",
    "label": "1♣ single raise: game forcing",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/inverted_minors",
    "formats": {
@@ -8318,6 +8517,7 @@
    "section": "minor_openings",
    "label": "1♣ jump raise: weak",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -8360,6 +8560,7 @@
    "section": "minor_openings",
    "label": "1♣ jump raise: mixed",
    "kind": "bool",
+   "type": "agreement",
    "level": 6,
    "formats": {
     "bbo": {
@@ -8396,6 +8597,7 @@
    "section": "minor_openings",
    "label": "1♣ jump raise: invitational",
    "kind": "bool",
+   "type": "agreement",
    "level": 3,
    "formats": {
     "bbo": {
@@ -8438,6 +8640,7 @@
    "section": "minor_openings",
    "label": "1♣ jump raise: forcing",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -8476,6 +8679,7 @@
    "section": "minor_openings",
    "label": "1♣ jump raise after overcall: weak",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -8518,6 +8722,7 @@
    "section": "minor_openings",
    "label": "1♣ jump raise after overcall: mixed",
    "kind": "bool",
+   "type": "agreement",
    "level": 6,
    "formats": {
     "bbo": {
@@ -8554,6 +8759,7 @@
    "section": "minor_openings",
    "label": "1♣ jump raise after overcall: invitational",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -8596,6 +8802,7 @@
    "section": "minor_openings",
    "label": "1♣ jump raise after overcall: forcing",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -8634,6 +8841,7 @@
    "section": "minor_openings",
    "label": "1♦ min length",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "2",
     "3",
@@ -8728,6 +8936,7 @@
    "section": "minor_openings",
    "label": "1♦ unbalanced",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -8763,6 +8972,7 @@
    "section": "minor_openings",
    "label": "1♦ NF2 (4-4-3-2 only)",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -8802,6 +9012,7 @@
    "section": "minor_openings",
    "label": "1♦ responses same as over 1♣",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -8837,6 +9048,7 @@
    "section": "minor_openings",
    "label": "1♣ responses: other agreements",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -8874,6 +9086,7 @@
    "section": "minor_openings",
    "label": "1♦ responses: other agreements",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -8911,6 +9124,7 @@
    "section": "minor_openings",
    "label": "Bypass 5+ ♦ to bid 1♥/1♠",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -8952,6 +9166,7 @@
    "section": "minor_openings",
    "label": "1♣/1♦ may hold a 5-card major",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -8985,6 +9200,7 @@
    "section": "minor_openings",
    "label": "Inverted minors",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/inverted_minors",
    "formats": {
@@ -9028,6 +9244,7 @@
    "section": "minor_openings",
    "label": "Walsh responses (BBA's switch)",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "bidding_conventions/walsh",
    "formats": {
@@ -9067,6 +9284,7 @@
    "section": "minor_openings",
    "label": "1♣ responses with diamonds and a major",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "up_the_line",
     "walsh"
@@ -9126,6 +9344,7 @@
    "section": "minor_openings",
    "label": "1m–2NT response",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "invitational",
     "game_forcing"
@@ -9194,6 +9413,7 @@
    "section": "minor_openings",
    "label": "Minor opening notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -9234,6 +9454,7 @@
    "section": "minor_openings",
    "label": "1♦ artificial forcing",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -9275,6 +9496,7 @@
    "section": "minor_openings",
    "label": "1♣ single raise: other",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9312,6 +9534,7 @@
    "section": "minor_openings",
    "label": "1♦–1NT range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9347,6 +9570,7 @@
    "section": "minor_openings",
    "label": "1♦–1NT range: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9380,6 +9604,7 @@
    "section": "minor_openings",
    "label": "1♦–1NT range: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9413,6 +9638,7 @@
    "section": "minor_openings",
    "label": "1♦–1NT range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9448,6 +9674,7 @@
    "section": "minor_openings",
    "label": "1♦–1NT range: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9481,6 +9708,7 @@
    "section": "minor_openings",
    "label": "1♦–1NT range: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9514,6 +9742,7 @@
    "section": "minor_openings",
    "label": "1♦–2NT range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9549,6 +9778,7 @@
    "section": "minor_openings",
    "label": "1♦–2NT range: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9582,6 +9812,7 @@
    "section": "minor_openings",
    "label": "1♦–2NT range: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9615,6 +9846,7 @@
    "section": "minor_openings",
    "label": "1♦–2NT range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9650,6 +9882,7 @@
    "section": "minor_openings",
    "label": "1♦–2NT range: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9683,6 +9916,7 @@
    "section": "minor_openings",
    "label": "1♦–2NT range: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -9716,6 +9950,7 @@
    "section": "minor_openings",
    "label": "1♦ single raise: non-forcing",
    "kind": "bool",
+   "type": "agreement",
    "level": 2,
    "formats": {
     "bbo": {
@@ -9752,6 +9987,7 @@
    "section": "minor_openings",
    "label": "1♦ single raise: invitational+",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/inverted_minors",
    "formats": {
@@ -9797,6 +10033,7 @@
    "section": "minor_openings",
    "label": "1♦ single raise: game forcing",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/inverted_minors",
    "formats": {
@@ -9842,6 +10079,7 @@
    "section": "minor_openings",
    "label": "1♦ jump raise: weak",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -9878,6 +10116,7 @@
    "section": "minor_openings",
    "label": "1♦ jump raise: mixed",
    "kind": "bool",
+   "type": "agreement",
    "level": 6,
    "formats": {
     "bbo": {
@@ -9914,6 +10153,7 @@
    "section": "minor_openings",
    "label": "1♦ jump raise: invitational",
    "kind": "bool",
+   "type": "agreement",
    "level": 3,
    "formats": {
     "bbo": {
@@ -9950,6 +10190,7 @@
    "section": "minor_openings",
    "label": "1♦ jump raise after overcall: weak",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -9986,6 +10227,7 @@
    "section": "minor_openings",
    "label": "1♦ jump raise after overcall: mixed",
    "kind": "bool",
+   "type": "agreement",
    "level": 6,
    "formats": {
     "bbo": {
@@ -10022,6 +10264,7 @@
    "section": "minor_openings",
    "label": "1♦ jump raise after overcall: invitational",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -10058,6 +10301,7 @@
    "section": "minor_openings",
    "label": "1♣–3NT range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -10095,6 +10339,7 @@
    "section": "minor_openings",
    "label": "1♣–3NT range: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -10130,6 +10375,7 @@
    "section": "minor_openings",
    "label": "1♣–3NT range: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -10165,6 +10411,7 @@
    "section": "minor_openings",
    "label": "1♣–3NT range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -10202,6 +10449,7 @@
    "section": "minor_openings",
    "label": "1♣–3NT range: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -10237,6 +10485,7 @@
    "section": "minor_openings",
    "label": "1♣–3NT range: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -10272,6 +10521,7 @@
    "section": "two_level",
    "label": "2♣ meaning",
    "kind": "enum",
+   "type": "detail",
    "level": 3,
    "skill": "bidding_conventions/strong_2c",
    "options": [
@@ -10368,6 +10618,7 @@
    "section": "two_level",
    "label": "2♣ minimum HCP",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -10399,6 +10650,7 @@
    "section": "two_level",
    "label": "2♣ minimum (text)",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -10440,6 +10692,7 @@
    "section": "two_level",
    "label": "2♣–2♦ response",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "negative",
     "waiting",
@@ -10526,6 +10779,7 @@
    "section": "two_level",
    "label": "2♣–2♥ response",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "negative",
     "steps"
@@ -10591,6 +10845,7 @@
    "section": "two_level",
    "label": "Kokish relay",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/kokish",
    "formats": {
@@ -10630,6 +10885,7 @@
    "section": "two_level",
    "label": "2♥ bust",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/two_heart_bust",
    "formats": {
@@ -10667,6 +10923,7 @@
    "section": "two_level",
    "label": "Parrish relay",
    "kind": "bool",
+   "type": "detail",
    "level": 7,
    "skill": "bidding_conventions/parrish_relay",
    "formats": {
@@ -10704,6 +10961,7 @@
    "section": "two_level",
    "label": "2♦ meaning",
    "kind": "enum",
+   "type": "convention",
    "level": 3,
    "skill": "bidding_conventions/weak_2s",
    "options": [
@@ -10808,6 +11066,7 @@
    "section": "two_level",
    "label": "2♦ range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -10849,6 +11108,7 @@
    "section": "two_level",
    "label": "2♦ range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -10890,6 +11150,7 @@
    "section": "two_level",
    "label": "2♦ minimum length",
    "kind": "int",
+   "type": "number",
    "formats": {
     "bbo": {
      "status": "none",
@@ -10921,6 +11182,7 @@
    "section": "two_level",
    "label": "2♦ two-suited",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -10954,6 +11216,7 @@
    "section": "two_level",
    "label": "2♦: new suit non-forcing",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -10993,6 +11256,7 @@
    "section": "two_level",
    "label": "2♦: 2NT response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -11030,6 +11294,7 @@
    "section": "two_level",
    "label": "Multi 2♦",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/multi_2d",
    "formats": {
@@ -11069,6 +11334,7 @@
    "section": "two_level",
    "label": "Multi 2♦: strong option",
    "kind": "enum",
+   "type": "detail",
    "level": 9,
    "skill": "bidding_conventions/multi_2d",
    "options": [
@@ -11165,6 +11431,7 @@
    "section": "two_level",
    "label": "Mini-Roman 2♦",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/mini_roman_2d",
    "formats": {
@@ -11202,6 +11469,7 @@
    "section": "two_level",
    "label": "Mini-Roman 2♦: Mini-Maxi (also 19+)",
    "kind": "bool",
+   "type": "detail",
    "level": 8,
    "skill": "bidding_conventions/mini_roman_2d",
    "formats": {
@@ -11239,6 +11507,7 @@
    "section": "two_level",
    "label": "2♥ meaning",
    "kind": "enum",
+   "type": "convention",
    "level": 3,
    "skill": "bidding_conventions/weak_2s",
    "options": [
@@ -11339,6 +11608,7 @@
    "section": "two_level",
    "label": "2♥ range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -11380,6 +11650,7 @@
    "section": "two_level",
    "label": "2♥ range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -11421,6 +11692,7 @@
    "section": "two_level",
    "label": "2♥ minimum length",
    "kind": "int",
+   "type": "number",
    "formats": {
     "bbo": {
      "status": "none",
@@ -11452,6 +11724,7 @@
    "section": "two_level",
    "label": "2♥ two-suited",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -11487,6 +11760,7 @@
    "section": "two_level",
    "label": "2♥: new suit non-forcing",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -11526,6 +11800,7 @@
    "section": "two_level",
    "label": "2♥: 2NT response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -11563,6 +11838,7 @@
    "section": "two_level",
    "label": "2♠ meaning",
    "kind": "enum",
+   "type": "convention",
    "level": 3,
    "skill": "bidding_conventions/weak_2s",
    "options": [
@@ -11663,6 +11939,7 @@
    "section": "two_level",
    "label": "2♠ range: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -11704,6 +11981,7 @@
    "section": "two_level",
    "label": "2♠ range: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -11745,6 +12023,7 @@
    "section": "two_level",
    "label": "2♠ minimum length",
    "kind": "int",
+   "type": "number",
    "formats": {
     "bbo": {
      "status": "none",
@@ -11776,6 +12055,7 @@
    "section": "two_level",
    "label": "2♠ two-suited",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -11811,6 +12091,7 @@
    "section": "two_level",
    "label": "2♠: new suit non-forcing",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -11850,6 +12131,7 @@
    "section": "two_level",
    "label": "2♠: 2NT response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -11887,6 +12169,7 @@
    "section": "two_level",
    "label": "Ogust",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/ogust",
    "formats": {
@@ -11926,6 +12209,7 @@
    "section": "two_level",
    "label": "Weak two: 2NT response",
    "kind": "enum",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/ogust",
    "options": [
@@ -11987,6 +12271,7 @@
    "section": "two_level",
    "label": "McCabe adjunct",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/mccabe",
    "formats": {
@@ -12024,6 +12309,7 @@
    "section": "two_level",
    "label": "Flannery 2♦",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "bidding_conventions/flannery",
    "formats": {
@@ -12063,6 +12349,7 @@
    "section": "two_level",
    "label": "Reverse Flannery",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/reverse_flannery",
    "formats": {
@@ -12100,6 +12387,7 @@
    "section": "two_level",
    "label": "Reverse Flannery 2♥",
    "kind": "bool",
+   "type": "detail",
    "level": 8,
    "skill": "bidding_conventions/reverse_flannery",
    "formats": {
@@ -12139,6 +12427,7 @@
    "section": "two_level",
    "label": "Reverse Flannery 2♠",
    "kind": "bool",
+   "type": "detail",
    "level": 8,
    "skill": "bidding_conventions/reverse_flannery",
    "formats": {
@@ -12178,6 +12467,7 @@
    "section": "two_level",
    "label": "Benjamin 2♦",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/benjamin_2d",
    "formats": {
@@ -12217,6 +12507,7 @@
    "section": "two_level",
    "label": "French 2♦",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/french_2d",
    "formats": {
@@ -12256,6 +12547,7 @@
    "section": "two_level",
    "label": "Precision 2♦",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/precision_2d",
    "formats": {
@@ -12295,6 +12587,7 @@
    "section": "two_level",
    "label": "Polish two-suiters",
    "kind": "bool",
+   "type": "convention",
    "level": 9,
    "skill": "bidding_conventions/polish_two_suiters",
    "formats": {
@@ -12334,6 +12627,7 @@
    "section": "two_level",
    "label": "Wilkosz 2♦",
    "kind": "bool",
+   "type": "convention",
    "level": 9,
    "skill": "bidding_conventions/wilkosz",
    "formats": {
@@ -12373,6 +12667,7 @@
    "section": "two_level",
    "label": "2♣ maximum (text)",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -12414,6 +12709,7 @@
    "section": "two_level",
    "label": "2♣: describe",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -12456,6 +12752,7 @@
    "section": "two_level",
    "label": "2♣: describe (second line)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -12494,6 +12791,7 @@
    "section": "two_level",
    "label": "2♣: responses / rebids",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -12536,6 +12834,7 @@
    "section": "two_level",
    "label": "2♣: responses / rebids (second line)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -12574,6 +12873,7 @@
    "section": "two_level",
    "label": "2♣: steps",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -12611,6 +12911,7 @@
    "section": "two_level",
    "label": "2♦: describe",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -12653,6 +12954,7 @@
    "section": "two_level",
    "label": "2♦: responses / rebids",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -12695,6 +12997,7 @@
    "section": "two_level",
    "label": "2♦: 2NT response forcing",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -12732,6 +13035,7 @@
    "section": "two_level",
    "label": "2♥: describe",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -12774,6 +13078,7 @@
    "section": "two_level",
    "label": "2♥: responses / rebids",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -12816,6 +13121,7 @@
    "section": "two_level",
    "label": "2♥: 2NT response forcing",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -12853,6 +13159,7 @@
    "section": "two_level",
    "label": "2♠: describe",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -12895,6 +13202,7 @@
    "section": "two_level",
    "label": "2♠: responses / rebids",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -12937,6 +13245,7 @@
    "section": "two_level",
    "label": "2♠: 2NT response forcing",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -12974,6 +13283,7 @@
    "section": "preempts",
    "label": "3-level style",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -13050,6 +13360,7 @@
    "section": "preempts",
    "label": "3-level responses",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -13091,6 +13402,7 @@
    "section": "preempts",
    "label": "4-level style",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -13128,6 +13440,7 @@
    "section": "preempts",
    "label": "4-level responses",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -13165,6 +13478,7 @@
    "section": "preempts",
    "label": "Namyats",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "bidding_conventions/namyats",
    "formats": {
@@ -13206,6 +13520,7 @@
    "section": "preempts",
    "label": "Preempt notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -13244,6 +13559,7 @@
    "section": "slam",
    "label": "Standard Blackwood",
    "kind": "bool",
+   "type": "convention",
    "level": 2,
    "skill": "bidding_conventions/blackwood",
    "formats": {
@@ -13289,6 +13605,7 @@
    "section": "slam",
    "label": "4NT notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -13326,6 +13643,7 @@
    "section": "slam",
    "label": "Roman Keycard Blackwood",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "bidding_conventions/roman_keycard",
    "formats": {
@@ -13363,6 +13681,7 @@
    "section": "slam",
    "label": "RKCB responses",
    "kind": "enum",
+   "type": "detail",
    "level": 4,
    "skill": "bidding_conventions/roman_keycard",
    "options": [
@@ -13442,6 +13761,7 @@
    "section": "slam",
    "label": "RKCB 0314 with a minor as trumps (1430 in the majors)",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/roman_keycard",
    "formats": {
@@ -13479,6 +13799,7 @@
    "section": "slam",
    "label": "Queen ask",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/roman_keycard",
    "formats": {
@@ -13516,6 +13837,7 @@
    "section": "slam",
    "label": "King ask",
    "kind": "enum",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/roman_keycard",
    "options": [
@@ -13588,6 +13910,7 @@
    "section": "slam",
    "label": "King ask: specific kings",
    "kind": "bool",
+   "type": "detail",
    "level": 7,
    "skill": "bidding_conventions/roman_keycard",
    "formats": {
@@ -13625,6 +13948,7 @@
    "section": "slam",
    "label": "Quantitative 4NT",
    "kind": "bool",
+   "type": "convention",
    "level": 3,
    "skill": "bidding_conventions/quantitative_4nt",
    "formats": {
@@ -13664,6 +13988,7 @@
    "section": "slam",
    "label": "4NT opening (specific aces)",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/four_nt_opening",
    "formats": {
@@ -13703,6 +14028,7 @@
    "section": "slam",
    "label": "Gerber",
    "kind": "bool",
+   "type": "convention",
    "level": 3,
    "skill": "bidding_conventions/gerber",
    "formats": {
@@ -13748,6 +14074,7 @@
    "section": "slam",
    "label": "Gerber applies over",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "written",
@@ -13792,6 +14119,7 @@
    "section": "slam",
    "label": "Gerber only over NT openings",
    "kind": "bool",
+   "type": "detail",
    "formats": {
     "bbo": {
      "status": "written",
@@ -13836,6 +14164,7 @@
    "section": "slam",
    "label": "Gerber directly over NT",
    "kind": "bool",
+   "type": "detail",
    "formats": {
     "bbo": {
      "status": "written",
@@ -13879,6 +14208,7 @@
    "section": "slam",
    "label": "Gerber over NT sequence",
    "kind": "bool",
+   "type": "detail",
    "formats": {
     "bbo": {
      "status": "written",
@@ -13922,6 +14252,7 @@
    "section": "slam",
    "label": "Gerber in non-NT sequence",
    "kind": "bool",
+   "type": "detail",
    "formats": {
     "bbo": {
      "status": "written",
@@ -13965,6 +14296,7 @@
    "section": "slam",
    "label": "Gerber (4♣) notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "written",
@@ -14010,6 +14342,7 @@
    "section": "slam",
    "label": "Kickback",
    "kind": "bool",
+   "type": "convention",
    "level": 9,
    "skill": "bidding_conventions/kickback",
    "formats": {
@@ -14047,6 +14380,7 @@
    "section": "slam",
    "label": "Kickback 1430",
    "kind": "bool",
+   "type": "detail",
    "level": 9,
    "skill": "bidding_conventions/kickback",
    "formats": {
@@ -14086,6 +14420,7 @@
    "section": "slam",
    "label": "Kickback 0314",
    "kind": "bool",
+   "type": "detail",
    "level": 9,
    "skill": "bidding_conventions/kickback",
    "formats": {
@@ -14125,6 +14460,7 @@
    "section": "slam",
    "label": "Minorwood",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/minorwood",
    "formats": {
@@ -14162,6 +14498,7 @@
    "section": "slam",
    "label": "Exclusion Blackwood",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/exclusion_blackwood",
    "formats": {
@@ -14201,6 +14538,7 @@
    "section": "slam",
    "label": "Pick-a-slam 5NT",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/pick_a_slam_5nt",
    "formats": {
@@ -14240,6 +14578,7 @@
    "section": "slam",
    "label": "Western cuebid",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "bidding_conventions/western_cuebid",
    "formats": {
@@ -14277,6 +14616,7 @@
    "section": "slam",
    "label": "Spiral cuebids",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/spiral",
    "formats": {
@@ -14314,6 +14654,7 @@
    "section": "slam",
    "label": "Non-serious 3NT",
    "kind": "bool",
+   "type": "convention",
    "level": 9,
    "skill": "bidding_conventions/serious_3nt",
    "formats": {
@@ -14351,6 +14692,7 @@
    "section": "slam",
    "label": "DOPI",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/dopi_ropi",
    "formats": {
@@ -14394,6 +14736,7 @@
    "section": "slam",
    "label": "DEPO",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/depo",
    "formats": {
@@ -14437,6 +14780,7 @@
    "section": "slam",
    "label": "ROPI",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/dopi_ropi",
    "formats": {
@@ -14480,6 +14824,7 @@
    "section": "slam",
    "label": "Control bids (notes)",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -14521,6 +14866,7 @@
    "section": "slam",
    "label": "Control (cue) bids",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/control_bids",
    "formats": {
@@ -14560,6 +14906,7 @@
    "section": "slam",
    "label": "Control bids show",
    "kind": "enum",
+   "type": "detail",
    "options": [
     "first_round",
     "first_or_second_round"
@@ -14626,6 +14973,7 @@
    "section": "slam",
    "label": "Vs interference",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -14667,6 +15015,7 @@
    "section": "slam",
    "label": "Trump-level cutover",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -14706,6 +15055,7 @@
    "section": "slam",
    "label": "Slam notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -14744,6 +15094,7 @@
    "section": "overcalls",
    "label": "1-level overcall: minimum",
    "kind": "int",
+   "type": "number",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -14785,6 +15136,7 @@
    "section": "overcalls",
    "label": "1-level overcall: maximum",
    "kind": "int",
+   "type": "number",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -14826,6 +15178,7 @@
    "section": "overcalls",
    "label": "2-level overcall: minimum",
    "kind": "int",
+   "type": "number",
    "formats": {
     "bbo": {
      "status": "none",
@@ -14861,6 +15214,7 @@
    "section": "overcalls",
    "label": "2-level overcall: maximum",
    "kind": "int",
+   "type": "number",
    "formats": {
     "bbo": {
      "status": "none",
@@ -14896,6 +15250,7 @@
    "section": "overcalls",
    "label": "Often 4-card suits at 1-level",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -14937,6 +15292,7 @@
    "section": "overcalls",
    "label": "Jump overcalls",
    "kind": "enum",
+   "type": "choice",
    "level": 3,
    "options": [
     "weak",
@@ -15024,6 +15380,7 @@
    "section": "overcalls",
    "label": "Conventional overcalls",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15066,6 +15423,7 @@
    "section": "overcalls",
    "label": "New-suit response",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "forcing",
     "nf_constructive",
@@ -15164,6 +15522,7 @@
    "section": "overcalls",
    "label": "Jump-raise response",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "weak",
     "mixed",
@@ -15250,6 +15609,7 @@
    "section": "overcalls",
    "label": "Cuebid response",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -15287,6 +15647,7 @@
    "section": "overcalls",
    "label": "Jump cuebid: mixed raise",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "competitive_bidding/mixed_raise",
    "formats": {
@@ -15326,6 +15687,7 @@
    "section": "overcalls",
    "label": "Advancer's bid of responder's suit is natural",
    "kind": "bool",
+   "type": "agreement",
    "level": 6,
    "formats": {
     "bbo": {
@@ -15360,6 +15722,7 @@
    "section": "overcalls",
    "label": "Very light overcalls",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15397,6 +15760,7 @@
    "section": "overcalls",
    "label": "Overcall notes (card write-in)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -15439,6 +15803,7 @@
    "section": "nt_overcalls",
    "label": "Direct 1NT: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15480,6 +15845,7 @@
    "section": "nt_overcalls",
    "label": "Direct 1NT: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15521,6 +15887,7 @@
    "section": "nt_overcalls",
    "label": "Direct 1NT: systems on",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -15563,6 +15930,7 @@
    "section": "nt_overcalls",
    "label": "Balancing 1NT: minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15604,6 +15972,7 @@
    "section": "nt_overcalls",
    "label": "Balancing 1NT: maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15645,6 +16014,7 @@
    "section": "nt_overcalls",
    "label": "Direct 1NT: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15686,6 +16056,7 @@
    "section": "nt_overcalls",
    "label": "Direct 1NT: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15727,6 +16098,7 @@
    "section": "nt_overcalls",
    "label": "Direct 1NT: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15768,6 +16140,7 @@
    "section": "nt_overcalls",
    "label": "Direct 1NT: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15809,6 +16182,7 @@
    "section": "nt_overcalls",
    "label": "Balancing 1NT: minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15850,6 +16224,7 @@
    "section": "nt_overcalls",
    "label": "Balancing 1NT: minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15891,6 +16266,7 @@
    "section": "nt_overcalls",
    "label": "Balancing 1NT: maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15932,6 +16308,7 @@
    "section": "nt_overcalls",
    "label": "Balancing 1NT: maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -15973,6 +16350,7 @@
    "section": "nt_overcalls",
    "label": "Balancing 1NT: systems on",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -16009,6 +16387,7 @@
    "section": "nt_overcalls",
    "label": "Other treatments",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -16050,6 +16429,7 @@
    "section": "nt_overcalls",
    "label": "Jump 2NT: minors",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -16087,6 +16467,7 @@
    "section": "nt_overcalls",
    "label": "Direct 1NT: conventional",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -16128,6 +16509,7 @@
    "section": "nt_overcalls",
    "label": "Balancing 1NT: conventional",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -16166,6 +16548,7 @@
    "section": "nt_overcalls",
    "label": "NT overcall notes (card write-in)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -16204,6 +16587,7 @@
    "section": "doubles",
    "label": "Takeout double style",
    "kind": "text",
+   "type": "text",
    "level": 2,
    "skill": "competitive_bidding/takeout_doubles",
    "formats": {
@@ -16243,6 +16627,7 @@
    "section": "doubles",
    "label": "Negative doubles",
    "kind": "bool",
+   "type": "convention",
    "level": 3,
    "skill": "competitive_bidding/negative_doubles",
    "formats": {
@@ -16286,6 +16671,7 @@
    "section": "doubles",
    "label": "Negative doubles through",
    "kind": "text",
+   "type": "text",
    "level": 3,
    "skill": "competitive_bidding/negative_doubles",
    "formats": {
@@ -16334,6 +16720,7 @@
    "section": "doubles",
    "label": "Responsive doubles",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "competitive_bidding/responsive_doubles",
    "formats": {
@@ -16379,6 +16766,7 @@
    "section": "doubles",
    "label": "Responsive doubles through",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -16427,6 +16815,7 @@
    "section": "doubles",
    "label": "Support doubles",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "competitive_bidding/support_doubles",
    "formats": {
@@ -16470,6 +16859,7 @@
    "section": "doubles",
    "label": "Support doubles through",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -16516,6 +16906,7 @@
    "section": "doubles",
    "label": "Support redouble",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "competitive_bidding/support_doubles",
    "formats": {
@@ -16566,6 +16957,7 @@
    "section": "doubles",
    "label": "Maximal doubles",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "competitive_bidding/maximal_doubles",
    "formats": {
@@ -16611,6 +17003,7 @@
    "section": "doubles",
    "label": "Double after overcall: penalty",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -16650,6 +17043,7 @@
    "section": "doubles",
    "label": "Special doubles",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -16690,6 +17084,7 @@
    "section": "doubles",
    "label": "Card-showing doubles",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -16727,6 +17122,7 @@
    "section": "doubles",
    "label": "Minimum off-shape takeout doubles",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -16764,6 +17160,7 @@
    "section": "doubles",
    "label": "Double notes (card write-in)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -16806,6 +17203,7 @@
    "section": "competitive",
    "label": "Michaels cuebid",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "competitive_bidding/michaels",
    "formats": {
@@ -16843,6 +17241,7 @@
    "section": "competitive",
    "label": "Michaels strength",
    "kind": "enum",
+   "type": "detail",
    "options": [
     "wide_range",
     "weak_or_strong"
@@ -16906,6 +17305,7 @@
    "section": "competitive",
    "label": "Advancing Michaels over a major: which minor",
    "kind": "enum",
+   "type": "detail",
    "level": 5,
    "skill": "competitive_bidding/michaels",
    "options": [
@@ -16971,6 +17371,7 @@
    "section": "competitive",
    "label": "Leaping Michaels",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "competitive_bidding/leaping_michaels",
    "formats": {
@@ -17010,6 +17411,7 @@
    "section": "competitive",
    "label": "Non-leaping Michaels",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "competitive_bidding/non_leaping_michaels",
    "formats": {
@@ -17049,6 +17451,7 @@
    "section": "competitive",
    "label": "Unusual 1NT",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "competitive_bidding/unusual_notrump",
    "formats": {
@@ -17088,6 +17491,7 @@
    "section": "competitive",
    "label": "Unusual 2NT",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "competitive_bidding/unusual_notrump",
    "formats": {
@@ -17133,6 +17537,7 @@
    "section": "competitive",
    "label": "Unusual 2NT shows",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -17168,6 +17573,7 @@
    "section": "competitive",
    "label": "Unusual 3NT",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "competitive_bidding/unusual_notrump",
    "formats": {
@@ -17207,6 +17613,7 @@
    "section": "competitive",
    "label": "Unusual 4NT",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "competitive_bidding/unusual_notrump",
    "formats": {
@@ -17246,6 +17653,7 @@
    "section": "competitive",
    "label": "Unusual vs Unusual",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "competitive_bidding/unusual_vs_unusual",
    "formats": {
@@ -17285,6 +17693,7 @@
    "section": "competitive",
    "label": "Defense vs strong 1NT",
    "kind": "enum",
+   "type": "convention",
    "level": 5,
    "skill": "competitive_bidding/defense_vs_1nt",
    "options": [
@@ -17411,6 +17820,7 @@
    "section": "competitive",
    "label": "Vs strong 1NT: double",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -17455,6 +17865,7 @@
    "section": "competitive",
    "label": "Vs strong 1NT: 2♣",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -17499,6 +17910,7 @@
    "section": "competitive",
    "label": "Vs strong 1NT: 2♦",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -17543,6 +17955,7 @@
    "section": "competitive",
    "label": "Vs strong 1NT: 2♥",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -17587,6 +18000,7 @@
    "section": "competitive",
    "label": "Vs strong 1NT: 2♠",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -17631,6 +18045,7 @@
    "section": "competitive",
    "label": "Vs strong 1NT: 2NT",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "written",
@@ -17672,6 +18087,7 @@
    "section": "competitive",
    "label": "Vs strong 1NT: other",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "written",
@@ -17714,6 +18130,7 @@
    "section": "competitive",
    "label": "Defense vs weak 1NT",
    "kind": "enum",
+   "type": "convention",
    "level": 5,
    "skill": "competitive_bidding/defense_vs_1nt",
    "options": [
@@ -17835,6 +18252,7 @@
    "section": "competitive",
    "label": "Vs weak 1NT: double",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -17879,6 +18297,7 @@
    "section": "competitive",
    "label": "Vs weak 1NT: 2♣",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -17923,6 +18342,7 @@
    "section": "competitive",
    "label": "Vs weak 1NT: 2♦",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -17967,6 +18387,7 @@
    "section": "competitive",
    "label": "Vs weak 1NT: 2♥",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -18011,6 +18432,7 @@
    "section": "competitive",
    "label": "Vs weak 1NT: 2♠",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -18055,6 +18477,7 @@
    "section": "competitive",
    "label": "Vs weak 1NT: 2NT",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "written",
@@ -18096,6 +18519,7 @@
    "section": "competitive",
    "label": "Vs weak 1NT: other",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "written",
@@ -18138,6 +18562,7 @@
    "section": "competitive",
    "label": "Their 1NT is strong if its range includes",
    "kind": "int",
+   "type": "number",
    "level": 5,
    "formats": {
     "bbo": {
@@ -18179,6 +18604,7 @@
    "section": "competitive",
    "label": "DONT",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "competitive_bidding/dont",
    "formats": {
@@ -18222,6 +18648,7 @@
    "section": "competitive",
    "label": "Cue-bid raise",
    "kind": "bool",
+   "type": "convention",
    "level": 4,
    "skill": "competitive_bidding/support_cuebids",
    "formats": {
@@ -18261,6 +18688,7 @@
    "section": "competitive",
    "label": "Lead-directing doubles",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "competitive_bidding/lead_directing_doubles",
    "formats": {
@@ -18298,6 +18726,7 @@
    "section": "competitive",
    "label": "Lebensohl after doubling a weak two",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "competitive_bidding/lebensohl",
    "formats": {
@@ -18343,6 +18772,7 @@
    "section": "competitive",
    "label": "Rubensohl after doubling a weak two",
    "kind": "bool",
+   "type": "convention",
    "level": 9,
    "skill": "competitive_bidding/rubensohl",
    "formats": {
@@ -18382,6 +18812,7 @@
    "section": "competitive",
    "label": "Sandwich NT",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "competitive_bidding/sandwich_nt",
    "formats": {
@@ -18419,6 +18850,7 @@
    "section": "competitive",
    "label": "Snapdragon doubles",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "competitive_bidding/snapdragon",
    "formats": {
@@ -18458,6 +18890,7 @@
    "section": "competitive",
    "label": "BROMAD",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "competitive_bidding/bromad",
    "formats": {
@@ -18497,6 +18930,7 @@
    "section": "competitive",
    "label": "Ghestem",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "competitive_bidding/ghestem",
    "formats": {
@@ -18536,6 +18970,7 @@
    "section": "competitive",
    "label": "Raptor 1NT",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "competitive_bidding/raptor",
    "formats": {
@@ -18575,6 +19010,7 @@
    "section": "competitive",
    "label": "Scrambling 2NT",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "competitive_bidding/scrambling_2nt",
    "formats": {
@@ -18614,6 +19050,7 @@
    "section": "competitive",
    "label": "Fit-showing jumps",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "competitive_bidding/fit_showing_jumps",
    "formats": {
@@ -18653,6 +19090,7 @@
    "section": "competitive",
    "label": "Jordan (Truscott) 2NT",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "competitive_bidding/jordan_2nt",
    "formats": {
@@ -18696,6 +19134,7 @@
    "section": "competitive",
    "label": "1X–(Y)–2Z new suit forcing",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -18730,6 +19169,7 @@
    "section": "competitive",
    "label": "1X–(1Y)–2Z jump shift",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "weak",
     "strong"
@@ -18792,6 +19232,7 @@
    "section": "competitive",
    "label": "Direct jump cuebid over a major",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "gambling",
     "minor",
@@ -18862,6 +19303,7 @@
    "section": "competitive",
    "label": "Direct jump cuebid over a minor",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "gambling",
     "majors",
@@ -18932,6 +19374,7 @@
    "section": "competitive",
    "label": "Defense vs 1NT notes (card write-in)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -18972,6 +19415,7 @@
    "section": "direct_cuebids",
    "label": "Cue of an artificial 1♣/1♦: Michaels",
    "kind": "bool",
+   "type": "detail",
    "level": 4,
    "skill": "competitive_bidding/michaels",
    "formats": {
@@ -19011,6 +19455,7 @@
    "section": "direct_cuebids",
    "label": "Cue of an artificial 1♣/1♦: natural",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -19048,6 +19493,7 @@
    "section": "direct_cuebids",
    "label": "Cue of an artificial 1♣/1♦: other",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -19085,6 +19531,7 @@
    "section": "direct_cuebids",
    "label": "Cue of a possibly short 1♣/1♦: Michaels",
    "kind": "bool",
+   "type": "detail",
    "level": 4,
    "skill": "competitive_bidding/michaels",
    "formats": {
@@ -19124,6 +19571,7 @@
    "section": "direct_cuebids",
    "label": "Cue of a possibly short 1♣/1♦: natural",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -19159,6 +19607,7 @@
    "section": "direct_cuebids",
    "label": "Cue of a possibly short 1♣/1♦: other",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -19194,6 +19643,7 @@
    "section": "direct_cuebids",
    "label": "Cue of a natural 1♣/1♦: Michaels (both majors)",
    "kind": "bool",
+   "type": "detail",
    "level": 4,
    "skill": "competitive_bidding/michaels",
    "formats": {
@@ -19237,6 +19687,7 @@
    "section": "direct_cuebids",
    "label": "Cue of a natural 1♣/1♦: natural",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -19278,6 +19729,7 @@
    "section": "direct_cuebids",
    "label": "Cue of a natural 1♣/1♦: other",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -19319,6 +19771,7 @@
    "section": "direct_cuebids",
    "label": "Cue of 1♥/1♠: Michaels (the other major and a minor)",
    "kind": "bool",
+   "type": "detail",
    "level": 4,
    "skill": "competitive_bidding/michaels",
    "formats": {
@@ -19362,6 +19815,7 @@
    "section": "direct_cuebids",
    "label": "Cue of 1♥/1♠: natural",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -19403,6 +19857,7 @@
    "section": "direct_cuebids",
    "label": "Cue of 1♥/1♠: other",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -19444,6 +19899,7 @@
    "section": "direct_cuebids",
    "label": "Direct cuebids: notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -19485,6 +19941,7 @@
    "section": "carding",
    "label": "Inverted (upside-down) count",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "defense/upside_down_signals",
    "formats": {
@@ -19524,6 +19981,7 @@
    "section": "carding",
    "label": "Smith echo",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "defense/smith_echo",
    "formats": {
@@ -19563,6 +20021,7 @@
    "section": "carding",
    "label": "Lavinthal from void",
    "kind": "bool",
+   "type": "play",
    "level": 6,
    "skill": "defense/lavinthal",
    "formats": {
@@ -19602,6 +20061,7 @@
    "section": "carding",
    "label": "Lavinthal on ace",
    "kind": "bool",
+   "type": "play",
    "level": 6,
    "skill": "defense/lavinthal",
    "formats": {
@@ -19641,6 +20101,7 @@
    "section": "carding",
    "label": "Lavinthal on trump",
    "kind": "bool",
+   "type": "play",
    "level": 6,
    "skill": "defense/lavinthal",
    "formats": {
@@ -19680,6 +20141,7 @@
    "section": "carding",
    "label": "Lavinthal to void",
    "kind": "bool",
+   "type": "play",
    "level": 6,
    "skill": "defense/lavinthal",
    "formats": {
@@ -19719,6 +20181,7 @@
    "section": "carding",
    "label": "Signal on declarer's lead: attitude",
    "kind": "bool",
+   "type": "play",
    "level": 4,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -19758,6 +20221,7 @@
    "section": "carding",
    "label": "Signal on declarer's lead: count",
    "kind": "bool",
+   "type": "play",
    "level": 4,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -19797,6 +20261,7 @@
    "section": "carding",
    "label": "Signal on declarer's lead: suit preference",
    "kind": "bool",
+   "type": "play",
    "level": 5,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -19836,6 +20301,7 @@
    "section": "carding",
    "label": "First discard: standard",
    "kind": "bool",
+   "type": "play",
    "level": 3,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -19875,6 +20341,7 @@
    "section": "carding",
    "label": "First discard: upside-down",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "defense/upside_down_signals",
    "formats": {
@@ -19914,6 +20381,7 @@
    "section": "carding",
    "label": "First discard: Lavinthal",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "defense/lavinthal",
    "formats": {
@@ -19957,6 +20425,7 @@
    "section": "carding",
    "label": "First discard: Lavinthal vs suits",
    "kind": "bool",
+   "type": "play",
    "level": 6,
    "skill": "defense/lavinthal",
    "formats": {
@@ -20002,6 +20471,7 @@
    "section": "carding",
    "label": "First discard: Lavinthal vs NT",
    "kind": "bool",
+   "type": "play",
    "level": 6,
    "skill": "defense/lavinthal",
    "formats": {
@@ -20047,6 +20517,7 @@
    "section": "carding",
    "label": "First discard: odd/even",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "defense/odd_even_discards",
    "formats": {
@@ -20090,6 +20561,7 @@
    "section": "carding",
    "label": "First discard: odd/even vs suits",
    "kind": "bool",
+   "type": "play",
    "level": 6,
    "skill": "defense/odd_even_discards",
    "formats": {
@@ -20135,6 +20607,7 @@
    "section": "carding",
    "label": "First discard: odd/even vs NT",
    "kind": "bool",
+   "type": "play",
    "level": 6,
    "skill": "defense/odd_even_discards",
    "formats": {
@@ -20180,6 +20653,7 @@
    "section": "carding",
    "label": "First discard: other, vs suits",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -20217,6 +20691,7 @@
    "section": "carding",
    "label": "First discard: other, vs NT",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -20255,6 +20730,7 @@
    "section": "carding",
    "label": "First discard: notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -20295,6 +20771,7 @@
    "section": "carding",
    "label": "Carding exceptions",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -20334,6 +20811,7 @@
    "section": "carding",
    "label": "Primary signals to partner's leads",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -20369,6 +20847,7 @@
    "section": "carding",
    "label": "Signal exceptions",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -20406,6 +20885,7 @@
    "section": "carding",
    "label": "Reverse Smith echo",
    "kind": "bool",
+   "type": "play",
    "level": 8,
    "skill": "defense/reverse_smith_echo",
    "formats": {
@@ -20448,6 +20928,7 @@
    "section": "carding",
    "label": "Carding exceptions",
    "kind": "bool",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -20485,6 +20966,7 @@
    "section": "carding",
    "label": "Carding exceptions vs suits",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -20522,6 +21004,7 @@
    "section": "carding",
    "label": "Carding exceptions vs NT",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -20559,6 +21042,7 @@
    "section": "carding",
    "label": "Upside-down signals notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -20597,6 +21081,7 @@
    "section": "carding",
    "label": "Foster echo vs suits",
    "kind": "bool",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -20634,6 +21119,7 @@
    "section": "carding",
    "label": "Foster echo vs NT",
    "kind": "bool",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -20671,6 +21157,7 @@
    "section": "carding",
    "label": "Special carding",
    "kind": "bool",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -20708,6 +21195,7 @@
    "section": "carding",
    "label": "Standard attitude vs suits",
    "kind": "bool",
+   "type": "play",
    "level": 2,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -20751,6 +21239,7 @@
    "section": "carding",
    "label": "Standard count vs suits",
    "kind": "bool",
+   "type": "play",
    "level": 3,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -20790,6 +21279,7 @@
    "section": "carding",
    "label": "Upside-down attitude vs suits",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "defense/upside_down_signals",
    "formats": {
@@ -20833,6 +21323,7 @@
    "section": "carding",
    "label": "Upside-down count vs suits",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "defense/upside_down_signals",
    "formats": {
@@ -20876,6 +21367,7 @@
    "section": "carding",
    "label": "Standard attitude vs NT",
    "kind": "bool",
+   "type": "play",
    "level": 2,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -20919,6 +21411,7 @@
    "section": "carding",
    "label": "Standard count vs NT",
    "kind": "bool",
+   "type": "play",
    "level": 3,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -20958,6 +21451,7 @@
    "section": "carding",
    "label": "Upside-down attitude vs NT",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "defense/upside_down_signals",
    "formats": {
@@ -21001,6 +21495,7 @@
    "section": "carding",
    "label": "Upside-down count vs NT",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "defense/upside_down_signals",
    "formats": {
@@ -21044,6 +21539,7 @@
    "section": "carding",
    "label": "Primary signal to partner's lead: attitude",
    "kind": "bool",
+   "type": "play",
    "level": 2,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -21087,6 +21583,7 @@
    "section": "carding",
    "label": "Primary signal to partner's lead: count",
    "kind": "bool",
+   "type": "play",
    "level": 3,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -21130,6 +21627,7 @@
    "section": "carding",
    "label": "Primary signal to partner's lead: suit preference",
    "kind": "bool",
+   "type": "play",
    "level": 5,
    "skill": "defense/defensive_signals",
    "formats": {
@@ -21173,6 +21671,7 @@
    "section": "carding",
    "label": "Smith echo vs suits",
    "kind": "bool",
+   "type": "play",
    "level": 8,
    "skill": "defense/smith_echo",
    "formats": {
@@ -21218,6 +21717,7 @@
    "section": "carding",
    "label": "Smith echo vs NT",
    "kind": "bool",
+   "type": "play",
    "level": 8,
    "skill": "defense/smith_echo",
    "formats": {
@@ -21263,6 +21763,7 @@
    "section": "carding",
    "label": "Trump signals",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -21300,6 +21801,7 @@
    "section": "carding",
    "label": "Trump suit preference",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "defense/trump_suit_preference",
    "formats": {
@@ -21341,6 +21843,7 @@
    "section": "carding",
    "label": "Carding notes (card write-in)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -21381,6 +21884,7 @@
    "section": "other_conventions",
    "label": "Fourth suit forcing",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/fourth_suit_forcing",
    "formats": {
@@ -21418,6 +21922,7 @@
    "section": "other_conventions",
    "label": "Fourth suit forcing (1 round)",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/fourth_suit_forcing",
    "formats": {
@@ -21463,6 +21968,7 @@
    "section": "other_conventions",
    "label": "Fourth suit forcing (game force)",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/fourth_suit_forcing",
    "formats": {
@@ -21508,6 +22014,7 @@
    "section": "other_conventions",
    "label": "Help suit game tries",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/help_suit_game_try",
    "formats": {
@@ -21545,6 +22052,7 @@
    "section": "other_conventions",
    "label": "Two-way game tries",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/two_way_game_tries",
    "formats": {
@@ -21584,6 +22092,7 @@
    "section": "other_conventions",
    "label": "Reverses forcing",
    "kind": "bool",
+   "type": "detail",
    "level": 4,
    "skill": "bidding_conventions/reverse_bids",
    "formats": {
@@ -21621,6 +22130,7 @@
    "section": "other_conventions",
    "label": "New minor forcing",
    "kind": "bool",
+   "type": "convention",
    "level": 5,
    "skill": "bidding_conventions/new_minor_forcing",
    "formats": {
@@ -21666,6 +22176,7 @@
    "section": "other_conventions",
    "label": "NMF after a 2NT rebid",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "bidding_conventions/new_minor_forcing",
    "formats": {
@@ -21705,6 +22216,7 @@
    "section": "other_conventions",
    "label": "NMF by a passed hand",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "bidding_conventions/new_minor_forcing",
    "formats": {
@@ -21744,6 +22256,7 @@
    "section": "other_conventions",
    "label": "Two-way new minor forcing",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/two_way_nmf",
    "formats": {
@@ -21789,6 +22302,7 @@
    "section": "other_conventions",
    "label": "Two-way NMF by a passed hand",
    "kind": "bool",
+   "type": "detail",
    "level": 8,
    "skill": "bidding_conventions/two_way_nmf",
    "formats": {
@@ -21835,6 +22349,7 @@
    "section": "other_conventions",
    "label": "Checkback",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "bidding_conventions/checkback",
    "formats": {
@@ -21874,6 +22389,7 @@
    "section": "other_conventions",
    "label": "Roudi",
    "kind": "bool",
+   "type": "convention",
    "level": 8,
    "skill": "bidding_conventions/roudi",
    "formats": {
@@ -21913,6 +22429,7 @@
    "section": "other_conventions",
    "label": "XYZ",
    "kind": "bool",
+   "type": "convention",
    "level": 9,
    "skill": "bidding_conventions/xyz",
    "formats": {
@@ -21952,6 +22469,7 @@
    "section": "other_conventions",
    "label": "SOS redouble",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "competitive_bidding/sos_redouble",
    "formats": {
@@ -21989,6 +22507,7 @@
    "section": "other_conventions",
    "label": "Ingberman 2NT",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/ingberman",
    "formats": {
@@ -22026,6 +22545,7 @@
    "section": "other_conventions",
    "label": "Jump shift responses (as written)",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -22061,6 +22581,7 @@
    "section": "other_conventions",
    "label": "Other conventions notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -22099,6 +22620,7 @@
    "section": "other_conventions",
    "label": "Defense vs strong openings",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -22136,6 +22658,7 @@
    "section": "other_conventions",
    "label": "Wolff sign-off",
    "kind": "bool",
+   "type": "convention",
    "level": 7,
    "skill": "bidding_conventions/wolff_signoff",
    "formats": {
@@ -22173,6 +22696,7 @@
    "section": "other_conventions",
    "label": "Weak jump shifts (not in competition)",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/weak_jump_shifts",
    "formats": {
@@ -22214,6 +22738,7 @@
    "section": "other_conventions",
    "label": "Weak jump shifts in competition",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "bidding_conventions/weak_jump_shifts",
    "formats": {
@@ -22255,6 +22780,7 @@
    "section": "other_conventions",
    "label": "Weak jump shift notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -22295,6 +22821,7 @@
    "section": "other_conventions",
    "label": "New minor forcing notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -22335,6 +22862,7 @@
    "section": "other_conventions",
    "label": "Fourth suit forcing notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -22375,6 +22903,7 @@
    "section": "other_conventions",
    "label": "Other conventions (write-in line 1)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -22415,6 +22944,7 @@
    "section": "other_conventions",
    "label": "Other conventions (write-in line 2)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -22455,6 +22985,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: new suit forcing at the 1-level",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -22493,6 +23024,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: new suit forcing at the 2-level",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -22535,6 +23067,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: transfer responses",
    "kind": "bool",
+   "type": "convention",
    "level": 9,
    "skill": "bidding_conventions/transfers_after_double",
    "formats": {
@@ -22574,6 +23107,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: new suit notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -22611,6 +23145,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: jump shift",
    "kind": "enum",
+   "type": "choice",
    "options": [
     "weak",
     "mixed",
@@ -22712,6 +23247,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: redouble shows 10+",
    "kind": "bool",
+   "type": "agreement",
    "level": 2,
    "formats": {
     "bbo": {
@@ -22750,6 +23286,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: conventional redouble",
    "kind": "bool",
+   "type": "agreement",
    "level": 7,
    "formats": {
     "bbo": {
@@ -22786,6 +23323,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: redouble implies no fit",
    "kind": "bool",
+   "type": "agreement",
    "level": 4,
    "formats": {
     "bbo": {
@@ -22822,6 +23360,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: redouble notes",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -22860,6 +23399,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT raise of a major",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "competitive_bidding/jordan_2nt",
    "formats": {
@@ -22899,6 +23439,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT raise of a major, limit",
    "kind": "bool",
+   "type": "detail",
    "level": 5,
    "skill": "competitive_bidding/jordan_2nt",
    "formats": {
@@ -22940,6 +23481,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT raise of a major, weak",
    "kind": "bool",
+   "type": "detail",
    "level": 7,
    "skill": "competitive_bidding/jordan_2nt",
    "formats": {
@@ -22981,6 +23523,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a major, minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23016,6 +23559,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a major, minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23053,6 +23597,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a major, minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23090,6 +23635,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a major, maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23125,6 +23671,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a major, maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23162,6 +23709,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a major, maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23199,6 +23747,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a major is natural",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23234,6 +23783,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT raise of a minor",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "competitive_bidding/jordan_2nt",
    "formats": {
@@ -23273,6 +23823,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT raise of a minor, limit or better",
    "kind": "bool",
+   "type": "convention",
    "level": 6,
    "skill": "competitive_bidding/jordan_2nt",
    "formats": {
@@ -23314,6 +23865,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT raise of a minor, limit",
    "kind": "bool",
+   "type": "detail",
    "level": 6,
    "skill": "competitive_bidding/jordan_2nt",
    "formats": {
@@ -23355,6 +23907,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT raise of a minor, weak",
    "kind": "bool",
+   "type": "detail",
    "level": 7,
    "skill": "competitive_bidding/jordan_2nt",
    "formats": {
@@ -23396,6 +23949,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a minor, minimum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23431,6 +23985,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a minor, minimum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23468,6 +24023,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a minor, minimum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23505,6 +24061,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a minor, maximum",
    "kind": "int",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23540,6 +24097,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a minor, maximum has a plus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23577,6 +24135,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a minor, maximum has a minus",
    "kind": "bool",
+   "type": "range",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23614,6 +24173,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double: 2NT over a minor is natural",
    "kind": "bool",
+   "type": "agreement",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23649,6 +24209,7 @@
    "section": "vs_to_double",
    "label": "Vs takeout double notes (card write-in)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -23691,6 +24252,7 @@
    "section": "vs_preempts",
    "label": "Vs preempts: double is takeout",
    "kind": "bool",
+   "type": "detail",
    "level": 3,
    "skill": "competitive_bidding/takeout_doubles",
    "formats": {
@@ -23732,6 +24294,7 @@
    "section": "vs_preempts",
    "label": "Vs preempts: takeout double through",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -23773,6 +24336,7 @@
    "section": "vs_preempts",
    "label": "Vs preempts: double is penalty",
    "kind": "bool",
+   "type": "agreement",
    "level": 5,
    "formats": {
     "bbo": {
@@ -23815,6 +24379,7 @@
    "section": "vs_preempts",
    "label": "Vs preempts: conventional takeout",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -23854,6 +24419,7 @@
    "section": "vs_preempts",
    "label": "Vs preempts: 2NT overcall",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23891,6 +24457,7 @@
    "section": "vs_preempts",
    "label": "Vs preempts: 2NT response to partner's double",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23928,6 +24495,7 @@
    "section": "vs_preempts",
    "label": "Vs preempts: cuebid",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -23965,6 +24533,7 @@
    "section": "vs_preempts",
    "label": "Vs preempts: jump overcalls",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -24002,6 +24571,7 @@
    "section": "vs_preempts",
    "label": "Vs preempts notes (card write-in)",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {
@@ -24044,6 +24614,7 @@
    "section": "leads",
    "label": "Length leads vs suits: fourth best",
    "kind": "bool",
+   "type": "play",
    "level": 2,
    "skill": "defense/opening_leads",
    "formats": {
@@ -24087,6 +24658,7 @@
    "section": "leads",
    "label": "Length leads vs NT: fourth best",
    "kind": "bool",
+   "type": "play",
    "level": 2,
    "skill": "defense/opening_leads",
    "formats": {
@@ -24130,6 +24702,7 @@
    "section": "leads",
    "label": "Lead vs suits from AKx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24171,6 +24744,7 @@
    "section": "leads",
    "label": "Lead vs suits from xx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24212,6 +24786,7 @@
    "section": "leads",
    "label": "Lead vs suits from xxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24253,6 +24828,7 @@
    "section": "leads",
    "label": "Lead vs suits from xxxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24294,6 +24870,7 @@
    "section": "leads",
    "label": "Lead vs suits from xxxxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24335,6 +24912,7 @@
    "section": "leads",
    "label": "Lead vs suits from Hxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "written",
@@ -24372,6 +24950,7 @@
    "section": "leads",
    "label": "Lead vs suits from Hxxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "written",
@@ -24409,6 +24988,7 @@
    "section": "leads",
    "label": "Lead vs suits from Hxxxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "written",
@@ -24446,6 +25026,7 @@
    "section": "leads",
    "label": "Lead vs suits from KQx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24487,6 +25068,7 @@
    "section": "leads",
    "label": "Lead vs suits from QJx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24528,6 +25110,7 @@
    "section": "leads",
    "label": "Lead vs suits from JTx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24569,6 +25152,7 @@
    "section": "leads",
    "label": "Lead vs suits from T9x",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24610,6 +25194,7 @@
    "section": "leads",
    "label": "Lead vs suits from KJTx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24651,6 +25236,7 @@
    "section": "leads",
    "label": "Lead vs suits from KT9x",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24692,6 +25278,7 @@
    "section": "leads",
    "label": "Lead vs suits from QT9x",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24733,6 +25320,7 @@
    "section": "leads",
    "label": "Lead vs suits from KQT9",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24772,6 +25360,7 @@
    "section": "leads",
    "label": "Lead vs suits from AKx: varies",
    "kind": "bool",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "none",
@@ -24807,6 +25396,7 @@
    "section": "leads",
    "label": "Lead vs suits from AKx: how it varies",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -24844,6 +25434,7 @@
    "section": "leads",
    "label": "Lead vs NT from xx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24885,6 +25476,7 @@
    "section": "leads",
    "label": "Lead vs NT from xxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24926,6 +25518,7 @@
    "section": "leads",
    "label": "Lead vs NT from xxxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -24967,6 +25560,7 @@
    "section": "leads",
    "label": "Lead vs NT from xxxxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25008,6 +25602,7 @@
    "section": "leads",
    "label": "Lead vs NT from Hxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "written",
@@ -25045,6 +25640,7 @@
    "section": "leads",
    "label": "Lead vs NT from Hxxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "written",
@@ -25082,6 +25678,7 @@
    "section": "leads",
    "label": "Lead vs NT from Hxxxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "written",
@@ -25119,6 +25716,7 @@
    "section": "leads",
    "label": "Lead vs NT from AKxx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "written",
@@ -25160,6 +25758,7 @@
    "section": "leads",
    "label": "Lead vs NT from KQJx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25201,6 +25800,7 @@
    "section": "leads",
    "label": "Lead vs NT from KQT9",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25242,6 +25842,7 @@
    "section": "leads",
    "label": "Lead vs NT from QJTx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25283,6 +25884,7 @@
    "section": "leads",
    "label": "Lead vs NT from JT9x",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25324,6 +25926,7 @@
    "section": "leads",
    "label": "Lead vs NT from AQJx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25365,6 +25968,7 @@
    "section": "leads",
    "label": "Lead vs NT from AJTx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "written",
@@ -25406,6 +26010,7 @@
    "section": "leads",
    "label": "Lead vs NT from KT9x",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25443,6 +26048,7 @@
    "section": "leads",
    "label": "Lead vs NT from QT9x",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "written",
@@ -25484,6 +26090,7 @@
    "section": "leads",
    "label": "Lead vs NT from AKJx",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25523,6 +26130,7 @@
    "section": "leads",
    "label": "Lead vs NT from AJT9",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25562,6 +26170,7 @@
    "section": "leads",
    "label": "Lead vs NT from AT98",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25601,6 +26210,7 @@
    "section": "leads",
    "label": "Lead vs NT from T98x",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25640,6 +26250,7 @@
    "section": "leads",
    "label": "Lead vs NT from QT98",
    "kind": "int",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -25677,6 +26288,7 @@
    "section": "leads",
    "label": "Lead vs NT from AKxx: varies",
    "kind": "bool",
+   "type": "play",
    "formats": {
     "bbo": {
      "status": "none",
@@ -25712,6 +26324,7 @@
    "section": "leads",
    "label": "Lead vs NT from AKxx: how it varies",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -25749,6 +26362,7 @@
    "section": "leads",
    "label": "Length leads vs suits: 3rd/5th",
    "kind": "bool",
+   "type": "play",
    "level": 4,
    "skill": "defense/opening_leads",
    "formats": {
@@ -25792,6 +26406,7 @@
    "section": "leads",
    "label": "Length leads vs suits: 3rd from even, low from odd",
    "kind": "bool",
+   "type": "play",
    "level": 4,
    "skill": "defense/opening_leads",
    "formats": {
@@ -25831,6 +26446,7 @@
    "section": "leads",
    "label": "Length leads vs suits: attitude",
    "kind": "bool",
+   "type": "play",
    "level": 4,
    "skill": "defense/opening_leads",
    "formats": {
@@ -25870,6 +26486,7 @@
    "section": "leads",
    "label": "Leads vs suits: small from xx",
    "kind": "bool",
+   "type": "play",
    "level": 4,
    "skill": "defense/opening_leads",
    "formats": {
@@ -25909,6 +26526,7 @@
    "section": "leads",
    "label": "Leads vs suits: after the first trick",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -25946,6 +26564,7 @@
    "section": "leads",
    "label": "Leads vs suits: exceptions",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -25983,6 +26602,7 @@
    "section": "leads",
    "label": "Length leads vs NT: 3rd/5th",
    "kind": "bool",
+   "type": "play",
    "level": 4,
    "skill": "defense/opening_leads",
    "formats": {
@@ -26026,6 +26646,7 @@
    "section": "leads",
    "label": "Length leads vs NT: 3rd from even, low from odd",
    "kind": "bool",
+   "type": "play",
    "level": 4,
    "skill": "defense/opening_leads",
    "formats": {
@@ -26065,6 +26686,7 @@
    "section": "leads",
    "label": "Length leads vs NT: 2nd from 4 small",
    "kind": "bool",
+   "type": "play",
    "level": 4,
    "skill": "defense/opening_leads",
    "formats": {
@@ -26104,6 +26726,7 @@
    "section": "leads",
    "label": "Length leads vs NT: attitude",
    "kind": "bool",
+   "type": "play",
    "level": 4,
    "skill": "defense/opening_leads",
    "formats": {
@@ -26147,6 +26770,7 @@
    "section": "leads",
    "label": "Length leads vs NT: attitude notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26182,6 +26806,7 @@
    "section": "leads",
    "label": "Leads vs NT: after the first trick",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26219,6 +26844,7 @@
    "section": "leads",
    "label": "Leads vs NT: exceptions",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26256,6 +26882,7 @@
    "section": "notes",
    "label": "General notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26287,6 +26914,7 @@
    "section": "notes",
    "label": "Partnership understandings",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26318,6 +26946,7 @@
    "section": "notes",
    "label": "Special agreements",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26349,6 +26978,7 @@
    "section": "notes",
    "label": "NT notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -26384,6 +27014,7 @@
    "section": "notes",
    "label": "Major opening notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -26419,6 +27050,7 @@
    "section": "notes",
    "label": "Minor opening notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -26454,6 +27086,7 @@
    "section": "notes",
    "label": "Two-level notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26487,6 +27120,7 @@
    "section": "notes",
    "label": "Slam notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26520,6 +27154,7 @@
    "section": "notes",
    "label": "Preempt notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26553,6 +27188,7 @@
    "section": "notes",
    "label": "Overcall notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26586,6 +27222,7 @@
    "section": "notes",
    "label": "NT overcall notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26619,6 +27256,7 @@
    "section": "notes",
    "label": "Double notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26652,6 +27290,7 @@
    "section": "notes",
    "label": "Competitive notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26685,6 +27324,7 @@
    "section": "notes",
    "label": "Carding notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26718,6 +27358,7 @@
    "section": "notes",
    "label": "Opening lead notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "carried",
@@ -26751,6 +27392,7 @@
    "section": "notes",
    "label": "Other notes",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26784,6 +27426,7 @@
    "section": "notes",
    "label": "Supplementary pages",
    "kind": "text",
+   "type": "text",
    "formats": {
     "bbo": {
      "status": "none",
@@ -26815,6 +27458,7 @@
    "section": "major_openings",
    "label": "Other responses",
    "kind": "text",
+   "type": "text",
    "note": true,
    "formats": {
     "bbo": {

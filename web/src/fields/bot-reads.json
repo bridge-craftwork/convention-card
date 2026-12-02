@@ -1,0 +1,737 @@
+{
+ "bot": "9576dd66c59db7c3a96e12634e7d1cd395f2b76d",
+ "pack": "cd2b2fd6fd0f59d5548b1f7063ce004b8cd0739a",
+ "modules": 107,
+ "fields": {
+  "competitive.bromad.play": [
+   "vs-takeout-double"
+  ],
+  "competitive.cue_bid_raise.play": [
+   "after-interference"
+  ],
+  "competitive.direct_jump_cuebid_major": [
+   "two-suited-overcalls"
+  ],
+  "competitive.direct_jump_cuebid_minor": [
+   "two-suited-overcalls"
+  ],
+  "competitive.dont.play": [
+   "dont"
+  ],
+  "competitive.fit_showing_jumps.play": [
+   "fit-showing-jumps",
+   "after-interference"
+  ],
+  "competitive.ghestem.play": [
+   "ghestem",
+   "two-suited-overcalls"
+  ],
+  "competitive.jordan_2nt.play": [
+   "vs-takeout-double"
+  ],
+  "competitive.jump_shift_after_overcall": [
+   "after-interference"
+  ],
+  "competitive.lead_directing_double.play": [
+   "lead-directing-doubles"
+  ],
+  "competitive.leaping_michaels.play": [
+   "two-suited-overcalls"
+  ],
+  "competitive.lebensohl_weak_twos.play": [
+   "vs-preempts"
+  ],
+  "competitive.michaels.minor_advance": [
+   "two-suited-overcalls"
+  ],
+  "competitive.michaels.play": [
+   "two-suited-overcalls"
+  ],
+  "competitive.michaels.strength": [
+   "two-suited-overcalls"
+  ],
+  "competitive.new_suit_after_overcall_forcing": [
+   "rebids",
+   "after-interference"
+  ],
+  "competitive.non_leaping_michaels.play": [
+   "two-suited-overcalls"
+  ],
+  "competitive.raptor_1nt.play": [
+   "raptor",
+   "overcalls"
+  ],
+  "competitive.rubensohl_after_double.play": [
+   "rubensohl",
+   "vs-preempts"
+  ],
+  "competitive.sandwich_nt.play": [
+   "sandwich-nt",
+   "overcalls",
+   "two-suited-overcalls"
+  ],
+  "competitive.scrambling_2nt.play": [
+   "scrambling-2nt"
+  ],
+  "competitive.snapdragon.play": [
+   "snapdragon"
+  ],
+  "competitive.unusual_1nt.play": [
+   "sandwich-nt",
+   "two-suited-overcalls"
+  ],
+  "competitive.unusual_2nt.play": [
+   "two-suited-overcalls"
+  ],
+  "competitive.unusual_4nt.play": [
+   "two-suited-overcalls"
+  ],
+  "competitive.unusual_vs_unusual.play": [
+   "two-suited-overcalls"
+  ],
+  "competitive.vs_1nt_strong.system": [
+   "dont",
+   "meckwell",
+   "suction",
+   "cappelletti",
+   "multi-landy",
+   "overcalls",
+   "vs-1nt"
+  ],
+  "direct_cuebids.nat_majors_michaels": [
+   "two-suited-overcalls"
+  ],
+  "direct_cuebids.nat_minors_michaels": [
+   "two-suited-overcalls"
+  ],
+  "direct_cuebids.quasi_michaels": [
+   "two-suited-overcalls"
+  ],
+  "doubles.maximal": [
+   "maximal-doubles"
+  ],
+  "doubles.negative.play": [
+   "after-interference"
+  ],
+  "doubles.responsive.play": [
+   "responsive-doubles"
+  ],
+  "doubles.support.play": [
+   "support-doubles",
+   "rebids"
+  ],
+  "doubles.support.rdbl": [
+   "support-doubles"
+  ],
+  "doubles.support.through": [
+   "support-doubles",
+   "rebids"
+  ],
+  "general.forcing_opening_1c": [
+   "base",
+   "strong-openings"
+  ],
+  "general.forcing_opening_2c": [
+   "base",
+   "strong-openings"
+  ],
+  "general.jump_shifts.invitational": [
+   "responses"
+  ],
+  "general.jump_shifts.strong_2": [
+   "responses"
+  ],
+  "general.jump_shifts.weak_2": [
+   "weak-jump-shifts"
+  ],
+  "general.jump_shifts.weak_3": [
+   "rebids",
+   "responses",
+   "weak-jump-shifts"
+  ],
+  "general.min_hcp_open": [
+   "base"
+  ],
+  "general.soloway.play": [
+   "responses",
+   "soloway"
+  ],
+  "general.style": [
+   "gerber",
+   "rkcb-1430",
+   "jacoby-transfers",
+   "smolen",
+   "stayman",
+   "exclusion",
+   "base",
+   "preempts",
+   "rebids",
+   "responder-rebids",
+   "responses",
+   "strong-openings",
+   "weak-two-responses",
+   "notrump-base",
+   "two-nt-responses",
+   "dopi-ropi"
+  ],
+  "general.system": [
+   "gerber",
+   "over-3nt",
+   "jacoby-transfers",
+   "preempts",
+   "responses",
+   "strong-openings",
+   "cappelletti",
+   "overcalls",
+   "vs-takeout-double",
+   "super-accept",
+   "superaccept-doubleton"
+  ],
+  "general.system_category": [],
+  "major_openings.bergen_raises.play": [
+   "responses",
+   "bergen",
+   "jump-raises"
+  ],
+  "major_openings.bergen_raises.reverse": [
+   "responses",
+   "bergen",
+   "jump-raises"
+  ],
+  "major_openings.drury.in_comp": [
+   "vs-takeout-double",
+   "drury"
+  ],
+  "major_openings.drury.play": [
+   "responses",
+   "vs-takeout-double",
+   "bergen",
+   "drury"
+  ],
+  "major_openings.drury.reverse": [
+   "responses",
+   "vs-takeout-double",
+   "bergen",
+   "drury"
+  ],
+  "major_openings.drury.two_d": [
+   "drury"
+  ],
+  "major_openings.gazzilli.play": [
+   "gazzilli"
+  ],
+  "major_openings.impossible_2s.play": [
+   "impossible-2s",
+   "responder-rebids"
+  ],
+  "major_openings.jacoby_2nt.modified": [
+   "modified-jacoby-2nt",
+   "jacoby-2nt"
+  ],
+  "major_openings.jacoby_2nt.play": [
+   "jacoby-2nt"
+  ],
+  "major_openings.jump_raise.inv": [
+   "responses",
+   "jump-raises"
+  ],
+  "major_openings.jump_raise.mixed": [
+   "jump-raises"
+  ],
+  "major_openings.jump_raise.weak": [
+   "jump-raises"
+  ],
+  "major_openings.one_nt_response.forcing": [
+   "responses"
+  ],
+  "major_openings.one_nt_response.semi_forcing": [
+   "rebids",
+   "responses"
+  ],
+  "major_openings.splinters.by_opener": [
+   "splinters"
+  ],
+  "major_openings.splinters.by_responder": [
+   "splinters"
+  ],
+  "major_openings.splinters.play": [
+   "splinters"
+  ],
+  "major_openings.two_over_one.play": [
+   "rebids",
+   "responses"
+  ],
+  "major_openings.two_over_one.rebid_style": [
+   "rebids"
+  ],
+  "minor_openings.inverted_minors.play": [
+   "inverted-minors",
+   "rebids",
+   "responder-rebids",
+   "responses"
+  ],
+  "minor_openings.may_hold_5_card_major": [
+   "base"
+  ],
+  "minor_openings.one_club.transfer_resp": [
+   "splinters",
+   "rebids",
+   "responses",
+   "transfer-walsh"
+  ],
+  "minor_openings.one_club_responses": [
+   "responses"
+  ],
+  "minor_openings.two_nt_response": [
+   "responses"
+  ],
+  "minor_openings.walsh.play": [
+   "rebids"
+  ],
+  "notrump.gambling_3nt.play": [
+   "strong-openings",
+   "gambling-3nt"
+  ],
+  "notrump.jacoby_transfers.over_2c_3nt": [
+   "over-3nt",
+   "texas-transfers"
+  ],
+  "notrump.jacoby_transfers.play": [
+   "jacoby-transfers",
+   "stayman",
+   "notrump-base",
+   "two-nt-responses"
+  ],
+  "notrump.jacoby_transfers.super_accept": [
+   "super-accept"
+  ],
+  "notrump.jacoby_transfers.super_accept_doubleton": [
+   "superaccept-doubleton"
+  ],
+  "notrump.jacoby_transfers.vs_2c": [
+   "jacoby-transfers",
+   "stayman",
+   "minor-transfers",
+   "nt-interference",
+   "notrump-base"
+  ],
+  "notrump.jacoby_transfers.vs_double": [
+   "jacoby-transfers",
+   "stayman",
+   "nt-interference"
+  ],
+  "notrump.lebensohl.play": [
+   "lebensohl",
+   "nt-interference"
+  ],
+  "notrump.minor_suit_stayman.over_2nt": [
+   "two-nt-minors"
+  ],
+  "notrump.minor_suit_stayman.play": [
+   "minor-suit-stayman"
+  ],
+  "notrump.minor_transfers.over_2nt": [
+   "two-nt-minors"
+  ],
+  "notrump.minor_transfers.play": [
+   "stayman",
+   "minor-transfers",
+   "notrump-base"
+  ],
+  "notrump.minor_transfers.style": [
+   "stayman",
+   "minor-transfers",
+   "notrump-base"
+  ],
+  "notrump.minor_transfers.three_c_diamonds": [
+   "notrump-base"
+  ],
+  "notrump.minor_transfers.two_nt_clubs": [],
+  "notrump.minor_transfers.two_nt_diamonds": [],
+  "notrump.minor_transfers.two_s_clubs": [],
+  "notrump.one_nt.allow_4441": [
+   "notrump-base"
+  ],
+  "notrump.one_nt.allow_5422": [
+   "notrump-base"
+  ],
+  "notrump.one_nt.allow_one_less": [
+   "notrump-base"
+  ],
+  "notrump.one_nt.five_card_major": [
+   "notrump-base"
+  ],
+  "notrump.one_nt.range_max": [
+   "notrump-base"
+  ],
+  "notrump.one_nt.range_max_minus": [
+   "notrump-base"
+  ],
+  "notrump.one_nt.range_min": [
+   "notrump-base"
+  ],
+  "notrump.one_nt.range_min_plus": [
+   "notrump-base"
+  ],
+  "notrump.one_nt_alt.range_max": [
+   "notrump-base"
+  ],
+  "notrump.one_nt_alt.range_max_minus": [
+   "notrump-base"
+  ],
+  "notrump.one_nt_alt.range_min": [
+   "notrump-base"
+  ],
+  "notrump.one_nt_alt.range_min_plus": [
+   "notrump-base"
+  ],
+  "notrump.one_nt_alt.seat_vul": [
+   "notrump-base"
+  ],
+  "notrump.rubensohl.play": [
+   "lebensohl",
+   "rubensohl",
+   "nt-interference"
+  ],
+  "notrump.smolen.play": [
+   "smolen",
+   "stayman"
+  ],
+  "notrump.stayman.play": [
+   "stayman",
+   "two-nt-responses"
+  ],
+  "notrump.stayman.puppet_1nt": [
+   "notrump-base",
+   "puppet-1nt"
+  ],
+  "notrump.stayman.puppet_2nt": [
+   "two-nt-responses"
+  ],
+  "notrump.texas.bid_4c": [
+   "gerber"
+  ],
+  "notrump.texas.over_2nt": [
+   "texas-transfers"
+  ],
+  "notrump.texas.play": [
+   "texas-transfers"
+  ],
+  "notrump.texas.two_under": [
+   "gerber",
+   "over-3nt",
+   "texas-transfers",
+   "fit",
+   "two-nt-responses"
+  ],
+  "notrump.three_d_response": [
+   "nt-splinter",
+   "notrump-base"
+  ],
+  "notrump.three_major_splinter": [
+   "nt-splinter"
+  ],
+  "notrump.three_nt.range_max": [
+   "strong-openings"
+  ],
+  "notrump.three_nt.range_min": [
+   "strong-openings"
+  ],
+  "notrump.two_nt.range_max": [
+   "strong-openings"
+  ],
+  "notrump.two_nt.range_min": [
+   "strong-openings"
+  ],
+  "nt_overcalls.balance.range_max": [
+   "balancing"
+  ],
+  "nt_overcalls.balance.range_min": [
+   "balancing"
+  ],
+  "nt_overcalls.direct.range_max": [
+   "overcalls"
+  ],
+  "nt_overcalls.direct.range_min": [
+   "overcalls"
+  ],
+  "nt_overcalls.direct.systems_on": [
+   "jacoby-transfers",
+   "minor-suit-stayman",
+   "stayman",
+   "minor-transfers",
+   "notrump-base"
+  ],
+  "other_conventions.checkback.play": [
+   "checkback",
+   "new-minor-forcing",
+   "responder-rebids"
+  ],
+  "other_conventions.fourth_suit_forcing.game_force": [
+   "fourth-suit-forcing"
+  ],
+  "other_conventions.fourth_suit_forcing.one_round": [
+   "fourth-suit-forcing"
+  ],
+  "other_conventions.fourth_suit_forcing.play": [
+   "fourth-suit-forcing",
+   "responder-rebids"
+  ],
+  "other_conventions.help_suit_game_tries.play": [
+   "game-tries"
+  ],
+  "other_conventions.ingberman_2nt.play": [
+   "ingberman"
+  ],
+  "other_conventions.new_minor_forcing.after_2nt_rebid": [
+   "nmf-after-2nt"
+  ],
+  "other_conventions.new_minor_forcing.play": [
+   "new-minor-forcing",
+   "responder-rebids"
+  ],
+  "other_conventions.roudi.play": [
+   "new-minor-forcing",
+   "roudi",
+   "responder-rebids"
+  ],
+  "other_conventions.sos_redouble.play": [
+   "sos-redouble"
+  ],
+  "other_conventions.two_way_game_tries.play": [
+   "game-tries"
+  ],
+  "other_conventions.two_way_nmf": [
+   "new-minor-forcing",
+   "responder-rebids",
+   "two-way-nmf"
+  ],
+  "other_conventions.weak_jump_shifts_not_in_comp": [
+   "weak-jump-shifts"
+  ],
+  "other_conventions.wolff_signoff.play": [
+   "wolff",
+   "game-force",
+   "nmf-after-2nt"
+  ],
+  "other_conventions.xyz": [
+   "new-minor-forcing",
+   "responder-rebids",
+   "two-way-nmf",
+   "xyz"
+  ],
+  "overcalls.jump": [
+   "overcalls"
+  ],
+  "overcalls.one_level_max": [
+   "balancing",
+   "overcalls",
+   "takeout-double"
+  ],
+  "overcalls.one_level_min": [
+   "balancing",
+   "overcalls"
+  ],
+  "overcalls.responses.jump_cuebid_mixed": [
+   "advances"
+  ],
+  "overcalls.responses.jump_raise": [
+   "advances"
+  ],
+  "overcalls.two_level_max": [
+   "overcalls"
+  ],
+  "overcalls.two_level_min": [
+   "balancing",
+   "overcalls"
+  ],
+  "preempts.namyats.play": [
+   "namyats"
+  ],
+  "slam.blackwood.play": [
+   "blackwood",
+   "slam-entry",
+   "modified-jacoby-2nt",
+   "weak-two-responses",
+   "jacoby-2nt"
+  ],
+  "slam.cue_bids.play": [
+   "serious-3nt",
+   "modified-jacoby-2nt",
+   "splinters",
+   "control-bids"
+  ],
+  "slam.cue_bids.style": [
+   "blackwood",
+   "rkcb-1430",
+   "slam-entry",
+   "splinters",
+   "control-bids"
+  ],
+  "slam.depo": [
+   "dopi-ropi"
+  ],
+  "slam.dopi": [
+   "exclusion",
+   "dopi-ropi"
+  ],
+  "slam.exclusion_blackwood.play": [
+   "exclusion"
+  ],
+  "slam.four_nt_opening.play": [
+   "four-nt-opening"
+  ],
+  "slam.gerber.only_over_nt_openings": [
+   "gerber"
+  ],
+  "slam.gerber.over_nt_seq": [
+   "gerber"
+  ],
+  "slam.gerber.play": [
+   "gerber",
+   "two-nt-minors",
+   "two-nt-responses"
+  ],
+  "slam.kickback.play": [
+   "kickback"
+  ],
+  "slam.kickback.rkcb_0314": [
+   "kickback"
+  ],
+  "slam.kickback.rkcb_1430": [
+   "kickback"
+  ],
+  "slam.king_ask.specific": [
+   "rkcb-1430"
+  ],
+  "slam.king_ask.style": [
+   "blackwood",
+   "minorwood",
+   "rkcb-1430",
+   "kickback"
+  ],
+  "slam.minorwood.play": [
+   "minorwood"
+  ],
+  "slam.non_serious_3nt.play": [
+   "serious-3nt"
+  ],
+  "slam.pick_a_slam_5nt.play": [
+   "pick-a-slam"
+  ],
+  "slam.quantitative_4nt.play": [
+   "over-3nt",
+   "slam-entry",
+   "transfer-walsh"
+  ],
+  "slam.rkcb.minor_0314": [
+   "rkcb-1430",
+   "dopi-ropi"
+  ],
+  "slam.rkcb.play": [
+   "rkcb-1430",
+   "serious-3nt",
+   "slam-entry",
+   "minor-suit-stayman",
+   "modified-jacoby-2nt",
+   "splinters",
+   "rebids",
+   "responder-rebids",
+   "strong-openings",
+   "weak-two-responses",
+   "jacoby-2nt",
+   "two-nt-minors",
+   "dopi-ropi"
+  ],
+  "slam.rkcb.style": [
+   "rkcb-1430",
+   "dopi-ropi"
+  ],
+  "slam.ropi": [
+   "exclusion",
+   "dopi-ropi"
+  ],
+  "slam.spiral_cuebids.play": [
+   "spiral"
+  ],
+  "slam.western_cuebid.play": [
+   "western-cue"
+  ],
+  "two_level.benjamin.play": [
+   "benjamin",
+   "preempts",
+   "strong-openings"
+  ],
+  "two_level.flannery.play": [
+   "flannery",
+   "preempts"
+  ],
+  "two_level.french_2d.play": [
+   "preempts",
+   "strong-openings",
+   "french-2d"
+  ],
+  "two_level.kokish.play": [
+   "kokish",
+   "strong-openings"
+  ],
+  "two_level.mccabe.play": [
+   "mccabe"
+  ],
+  "two_level.mini_roman.play": [
+   "mini-roman",
+   "preempts"
+  ],
+  "two_level.multi.play": [
+   "multi",
+   "preempts"
+  ],
+  "two_level.ogust.play": [],
+  "two_level.parrish_bust.play": [
+   "strong-openings"
+  ],
+  "two_level.polish_two_suiters.play": [
+   "polish-two-suiters",
+   "preempts"
+  ],
+  "two_level.precision_2d.play": [
+   "precision-2d",
+   "preempts"
+  ],
+  "two_level.reverse_flannery.play": [],
+  "two_level.reverse_flannery.two_h": [
+   "reverse-flannery"
+  ],
+  "two_level.reverse_flannery.two_s": [
+   "reverse-flannery"
+  ],
+  "two_level.two_clubs.2d_response": [
+   "strong-openings"
+  ],
+  "two_level.two_clubs.meaning": [
+   "strong-openings",
+   "weak-two-responses"
+  ],
+  "two_level.two_diamonds.meaning": [
+   "preempts"
+  ],
+  "two_level.two_hearts.meaning": [
+   "preempts"
+  ],
+  "two_level.two_spades.meaning": [
+   "preempts"
+  ],
+  "two_level.weak_two_2nt_response": [
+   "weak-two-responses"
+  ],
+  "two_level.wilkosz.play": [
+   "wilkosz",
+   "preempts"
+  ],
+  "vs_to_double.new_suit_forcing_tfr": [
+   "after-interference",
+   "transfers-after-double",
+   "vs-takeout-double"
+  ]
+ }
+}
