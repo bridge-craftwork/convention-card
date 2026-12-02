@@ -1,6 +1,7 @@
 # Field coverage
 
-Where each card field goes on every card we write, and what has no place.
+Where each card field goes on every card we write, what has no place, what
+kind of agreement each field is, and which fields the bot reads.
 
 The page is `bridge-craftwork.com/card/fields.html` (`web/fields.html`,
 `web/src/fields/`). Its data, `web/src/fields/coverage.json`, is generated:
@@ -33,6 +34,41 @@ page** (`notes`).
 The places no field fills are listed too: boxes on the ACBL and Bridgodex
 cards, and BBO's slots (`bbo-slots.toml`). The file formats (Swan, BBA)
 list only the keys the export writes.
+
+## Types of field
+
+Each field has a type (`fieldType` in `js/spec.js`, worked out from the pack
+in `js/pack.js`), so that "how many conventions" and "how many fields" can
+be told apart:
+
+| Type | What it records |
+|---|---|
+| convention | whether the card plays a convention, or which convention fills a part (the defence to 1NT) |
+| detail | a treatment or option of a convention (Stayman forcing) |
+| range | a point range or limit, and its + or − (1NT 15–17) |
+| number | another number (a suit's minimum length) |
+| agreement | a yes/no agreement no convention covers (1NT may hold 5422) |
+| choice | one of a few ways (a major's minimum length) |
+| play | leads and signals that aren't a convention |
+| text | the player's own words |
+
+A convention switch and a detail are the fields the pack's 2-to-3 migration
+moved to a convention's address, plus fields tagged with a convention's
+`skill`.
+
+## What the bot reads
+
+The page also marks the fields rusty-bidding-bot's rules read. The bot
+reports this itself (`rbb bid skills --json`, counted the way `rbb card
+coverage` counts). Its data, `web/src/fields/bot-reads.json`, is generated
+from sibling checkouts of the bot and the pack:
+
+    node scripts/bot-reads.mjs           # builds the bot's CLI the first time
+
+Re-run it after the bot's rules change, and commit the result. A field the
+rules name is listed with the modules that name it; one read only through
+another field (a convention read through one of its treatments, a field
+feeding a derived one) has an empty list.
 
 ## Handling a gap
 

@@ -6,7 +6,7 @@
 // Node all read it the same way.
 
 import PACK_DOC from '../spec/pack.json' with { type: 'json' }
-import { schema2Fields, schema2Alerts, addressMaps, conventionPaths, definitions } from './pack.js'
+import { schema2Fields, schema2Alerts, addressMaps, conventionPaths, definitions, fieldTypes } from './pack.js'
 import BBSA_MAP_DOC from '../spec/formats/bbsa-map.json' with { type: 'json' }
 import BBO_MAP_DOC from '../spec/formats/bbo-map.json' with { type: 'json' }
 import BBO_SLOTS_DOC from '../spec/formats/bbo-slots.json' with { type: 'json' }
@@ -30,6 +30,17 @@ const { schema: _sws, generated_from: _swf, ...SWAN_MAP } = SWAN_MAP_DOC
  * These are card schema 2's paths, rebuilt from the pack (js/pack.js).
  */
 export const FIELDS = schema2Fields(PACK_DOC)
+
+const TYPES = fieldTypes(PACK_DOC)
+
+/**
+ * What kind of agreement the field at `path` (or an alias) records:
+ * 'convention', 'detail', 'range', 'number', 'agreement', 'choice', 'play'
+ * or 'text' (js/pack.js, fieldTypes).
+ */
+export function fieldType(path) {
+  return TYPES[CANONICAL.get(path)]
+}
 
 /** Canonical path for every path and alias. */
 const CANONICAL = new Map(
