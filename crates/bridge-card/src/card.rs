@@ -553,9 +553,10 @@ impl Card {
                 pack.upgrade_to_3(&mut top, &crate::pack::Unset::from_env());
                 report.migrated.get_or_insert(saved);
             }
-            // Settings renamed since schema 3.0
+            // Settings renamed or given another kind since schema 3.0
             if let Some(Json::Object(settings)) = top.get_mut("settings") {
-                if crate::migrate::rename_leaves(settings, &pack.renames) {
+                let renamed = crate::migrate::rename_leaves(settings, &pack.renames);
+                if crate::migrate::retype_leaves(settings, &pack.retypes) || renamed {
                     let saved = top
                         .get("schema_version")
                         .and_then(Json::as_str)

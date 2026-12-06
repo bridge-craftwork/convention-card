@@ -110,3 +110,34 @@ describe('a setting renamed in schema 3.1', () => {
     expect(migrateCardData(card)).toBe(card)
   })
 })
+
+// Schema 3.2 gives the minimum suit lengths the int kind (the pack's
+// migrations/3.1-to-3.2.toml): a length saved as "5" is read as 5.
+describe('a setting given another kind in schema 3.2', () => {
+  const LEN = 'major_openings.min_length_1st_2nd'
+
+  it('is in the pack, onto an int field', () => {
+    expect(PACK.migrations['3.1-to-3.2'].retype[LEN]).toEqual({ kind: 'int', values: { 4: 4, 5: 5 } })
+    expect(field(LEN)?.kind).toBe('int')
+  })
+
+  it('takes the new kind in a card saved in 3.1', () => {
+    const card = { schema_version: '3.1', conventions: {},
+      settings: { major_openings: { min_length_1st_2nd: '4', min_length_3rd_4th: '5' },
+                  minor_openings: { one_diamond: { min_length: '4' } } } }
+    const out = upgradeCardData(card)
+    expect(out.major_openings).toEqual({ min_length_1st_2nd: 4, min_length_3rd_4th: 5 })
+    expect(out.minor_openings.one_diamond.min_length).toBe(4)
+    expect(card.settings.major_openings.min_length_1st_2nd).toBe('4')
+  })
+
+  it('takes the new kind in a card in the working form', () => {
+    const out = migrateCardData({ schema_version: '2.0', minor_openings: { one_club: { min_length: '2' } } })
+    expect(out.minor_openings.one_club.min_length).toBe(2)
+  })
+
+  it('leaves a card already holding numbers as it was', () => {
+    const card = { schema_version: '2.0', major_openings: { min_length_1st_2nd: 5 } }
+    expect(migrateCardData(card)).toBe(card)
+  })
+})

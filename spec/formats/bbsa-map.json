@@ -391,12 +391,12 @@
  "Imposible 2S": "major_openings.impossible_2s.play",
  "1D opening with 4 cards": {
   "set": {
-   "minor_openings.one_diamond.min_length": "4"
+   "minor_openings.one_diamond.min_length": 4
   }
  },
  "1D opening with 5 cards": {
   "set": {
-   "minor_openings.one_diamond.min_length": "5"
+   "minor_openings.one_diamond.min_length": 5
   }
  },
  "1m opening allows 5M": "minor_openings.may_hold_5_card_major",
@@ -674,7 +674,7 @@
     "general.forcing_opening_2c": true,
     "minor_openings.one_club.art_forcing": false,
     "major_openings.five_card_majors": true,
-    "major_openings.min_length_1st_2nd": "5",
+    "major_openings.min_length_1st_2nd": 5,
     "major_openings.two_over_one.play": true
    }
   },
@@ -687,7 +687,7 @@
     "general.forcing_opening_2c": true,
     "minor_openings.one_club.art_forcing": false,
     "major_openings.five_card_majors": true,
-    "major_openings.min_length_1st_2nd": "5",
+    "major_openings.min_length_1st_2nd": 5,
     "major_openings.two_over_one.play": false
    }
   },
@@ -700,8 +700,8 @@
     "general.forcing_opening_2c": true,
     "minor_openings.one_club.art_forcing": false,
     "major_openings.five_card_majors": false,
-    "major_openings.min_length_1st_2nd": "4",
-    "major_openings.min_length_3rd_4th": "4",
+    "major_openings.min_length_1st_2nd": 4,
+    "major_openings.min_length_3rd_4th": 4,
     "major_openings.two_over_one.play": false
    }
   },
@@ -714,7 +714,7 @@
     "general.forcing_opening_2c": false,
     "minor_openings.one_club.art_forcing": true,
     "major_openings.five_card_majors": true,
-    "major_openings.min_length_1st_2nd": "5"
+    "major_openings.min_length_1st_2nd": 5
    }
   }
  ]

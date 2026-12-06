@@ -204,8 +204,9 @@ fn bid_of(s: &str) -> Option<String> {
 
 impl FieldDef {
     /// Check `value` against this field, converting where the meaning is
-    /// unambiguous (an integer for an enum whose options are digits, as the
-    /// editor stores `min_length`).
+    /// unambiguous (an integer for an enum whose options are digits; a
+    /// whole number written as text for an int field, as cards saved before
+    /// schema 3.2 hold the minimum suit lengths).
     pub fn normalize(&self, value: Value) -> Result<Value, String> {
         match (self.kind, value) {
             (FieldKind::Bool, v @ Value::Bool(_)) => Ok(v),
@@ -215,6 +216,9 @@ impl FieldDef {
                 } else {
                     Ok(Value::Int(i))
                 }
+            }
+            (FieldKind::Int, Value::Text(s)) if s.trim().parse::<i64>().is_ok() => {
+                self.normalize(Value::Int(s.trim().parse().expect("checked")))
             }
             (FieldKind::Int, Value::Ints(v)) if self.many => {
                 for &i in &v {
@@ -475,9 +479,18 @@ mod tests {
         let range = r.get("notrump.one_nt.range_min").unwrap();
         assert!(range.normalize(Value::Int(40)).is_err());
         assert!(range.normalize(Value::Bool(true)).is_err());
+        // An int field since card schema 3.2. It reads a whole number
+        // written as text, as cards saved before then hold the lengths.
         let len = r.get("minor_openings.one_diamond.min_length").unwrap();
-        assert_eq!(len.normalize(Value::Int(4)), Ok(Value::Text("4".into())));
+        assert_eq!(len.normalize(Value::Int(4)), Ok(Value::Int(4)));
+        assert_eq!(len.normalize(Value::Text("4".into())), Ok(Value::Int(4)));
         assert!(len.normalize(Value::Text("7".into())).is_err());
+        // Any int field: spaces around the digits, and its bounds, hold.
+        let len = r.get("two_level.two_hearts.min_length").unwrap();
+        assert_eq!(len.normalize(Value::Text("6".into())), Ok(Value::Int(6)));
+        assert_eq!(len.normalize(Value::Text(" 5 ".into())), Ok(Value::Int(5)));
+        assert!(len.normalize(Value::Text("9".into())).is_err());
+        assert!(len.normalize(Value::Text("six".into())).is_err());
     }
 
     #[test]

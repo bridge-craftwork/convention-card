@@ -24,7 +24,7 @@ use crate::registry::{FieldDef, FieldKind, Registry, Value};
 use crate::Error;
 
 /// The card schema a pack's cards are written in.
-pub const CARD_SCHEMA_VERSION: &str = "3.1";
+pub const CARD_SCHEMA_VERSION: &str = "3.2";
 
 /// Keys of a card entry that are not treatments.
 pub const RESERVED: &[&str] = &["play", "text", "from", "for"];
@@ -89,22 +89,44 @@ impl Function {
 }
 
 /// One of schema 3's minor steps (`migrations/3.0-to-3.1.toml` and after):
-/// settings renamed, old name to new.
+/// settings renamed, old name to new (`[rename]`), and settings given
+/// another kind (`[retype]`).
 #[derive(Debug, Clone, Default, Deserialize)]
 pub struct SettingRenames {
     #[serde(default)]
     pub from: String,
     #[serde(default)]
     pub rename: BTreeMap<String, String>,
+    #[serde(default)]
+    pub retype: BTreeMap<String, Retype>,
 }
 
-/// Schema 3's minor steps in order, as (old, new) pairs.
-fn ordered_renames(mut steps: Vec<SettingRenames>) -> Vec<(String, String)> {
+/// `[retype."setting"]`: the setting's new kind, and each value its old kind
+/// allowed with the value it becomes (`"5"` to `5`).
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct Retype {
+    #[serde(default)]
+    pub kind: String,
+    #[serde(default)]
+    pub values: BTreeMap<String, Json>,
+}
+
+/// Schema 3's minor steps in order: the renames as (old, new) pairs, and
+/// the retypes as (setting, old value to new).
+type Steps = (Vec<(String, String)>, Vec<(String, BTreeMap<String, Json>)>);
+
+fn ordered_steps(mut steps: Vec<SettingRenames>) -> Steps {
     let key = |s: &SettingRenames| -> Vec<u64> {
         s.from.split('.').map(|p| p.parse().unwrap_or(0)).collect()
     };
     steps.sort_by_key(key);
-    steps.into_iter().flat_map(|s| s.rename).collect()
+    let mut renames = Vec::new();
+    let mut retypes = Vec::new();
+    for s in steps {
+        renames.extend(s.rename);
+        retypes.extend(s.retype.into_iter().map(|(path, r)| (path, r.values)));
+    }
+    (renames, retypes)
 }
 
 /// `migrations/2-to-3.toml`.
@@ -187,6 +209,11 @@ pub struct Pack {
     pub migration: Migration3,
     /// Settings renamed since schema 3.0, (old, new), in order.
     pub renames: Vec<(String, String)>,
+    /// Settings given another kind since schema 3.0, with each old value's
+    /// new one, in order. Applied after the renames: a retype names the
+    /// setting as its step does, and no setting has been renamed after
+    /// being retyped.
+    pub retypes: Vec<(String, BTreeMap<String, Json>)>,
     targets: HashMap<String, Target>,
     /// Treatments marked `independent`: read whatever the convention's own
     /// switch says (another place the convention is played).
@@ -318,7 +345,7 @@ impl Pack {
             manifest,
             functions_doc,
             migration,
-            ordered_renames(renames),
+            ordered_steps(renames),
             defs,
             settings,
         )
@@ -416,7 +443,7 @@ impl Pack {
             manifest,
             functions_doc,
             migration,
-            ordered_renames(renames),
+            ordered_steps(renames),
             defs,
             settings,
         )
@@ -426,7 +453,7 @@ impl Pack {
         manifest: toml::Table,
         functions_doc: toml::Table,
         migration: Migration3,
-        renames: Vec<(String, String)>,
+        (renames, retypes): Steps,
         mut defs: Vec<(String, toml::Table)>,
         settings: Vec<(String, toml::Table)>,
     ) -> Result<Pack, Error> {
@@ -766,6 +793,7 @@ impl Pack {
             functions,
             migration,
             renames,
+            retypes,
             targets,
             independent,
             option_words,

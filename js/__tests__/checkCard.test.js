@@ -93,8 +93,11 @@ describe('checkCard', () => {
 describe('checkValue', () => {
   it("normalises as the crate's FieldDef::normalize does", () => {
     const len = field('minor_openings.one_diamond.min_length')
-    expect(checkValue(len, 4)).toEqual({ value: '4' })
+    expect(checkValue(len, 4)).toEqual({ value: 4 })
+    // Saved before card schema 3.2, when the lengths were enums of digits.
+    expect(checkValue(len, '4')).toEqual({ value: 4 })
     expect(checkValue(len, '7').problem).toBeTruthy()
+    expect(checkValue(len, 'four').problem).toBeTruthy()
     const vs1nt = field('competitive.vs_1nt_strong.system')
     expect(checkValue(vs1nt, 'Strong - Suction')).toEqual({ value: 'suction' })
     expect(checkValue(vs1nt, 'STRONG - SUCTION')).toEqual({ value: 'suction' })
