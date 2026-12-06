@@ -521,7 +521,7 @@ set = { "notrump.smolen.play" = true }
         assert!(two_over_one.is_on("major_openings.five_card_majors"));
         assert_eq!(
             two_over_one.get("major_openings.min_length_1st_2nd"),
-            Some(&Value::Text("5".into()))
+            Some(&Value::Int(5))
         );
         assert!(two_over_one.is_on("major_openings.two_over_one.play"));
         assert!(!two_over_one.is_on("general.forcing_opening_1c"));
@@ -565,7 +565,7 @@ set = { "notrump.smolen.play" = true }
         for seat in ["min_length_1st_2nd", "min_length_3rd_4th"] {
             assert_eq!(
                 acol.get(&format!("major_openings.{seat}")),
-                Some(&Value::Text("4".into()))
+                Some(&Value::Int(4))
             );
         }
         assert!(acol.is_on("general.forcing_opening_2c"));

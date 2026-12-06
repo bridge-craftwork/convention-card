@@ -210,6 +210,27 @@ pub(crate) fn rename_leaves(top: &mut Map<String, Json>, renames: &[(String, Str
     moved
 }
 
+/// Replace each leaf named in `retypes` whose value its old kind allowed by
+/// the value it becomes (`migrations/3.1-to-3.2.toml`: `"5"` to `5`). A
+/// value already of the new kind is kept. Whether anything changed.
+pub(crate) fn retype_leaves(
+    top: &mut Map<String, Json>,
+    retypes: &[(String, std::collections::BTreeMap<String, Json>)],
+) -> bool {
+    let mut changed = false;
+    for (path, values) in retypes {
+        let Some(Json::String(old)) = leaf(top, path) else {
+            continue;
+        };
+        let Some(new) = values.get(old).cloned() else {
+            continue;
+        };
+        write_new(top, path, new);
+        changed = true;
+    }
+    changed
+}
+
 fn lookup<'a>(top: &'a Map<String, Json>, path: &str) -> Option<&'a Json> {
     let mut parts = path.split('.');
     let mut cur = top.get(parts.next()?)?;

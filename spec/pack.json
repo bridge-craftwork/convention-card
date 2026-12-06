@@ -1,6 +1,6 @@
 {
  "generated_from": "bridge-common-conventions pack.json (do not edit: node scripts/sync_pack.mjs)",
- "source_commit": "d4c1a0213a766bfb699d1d2612f35d356775330f",
+ "source_commit": "254a933d41f96bbd3248867b7d8f7c9009e9964f",
  "schema": "pack/v1",
  "pack": {
   "name": "bridge-common-conventions",
@@ -1566,6 +1566,12 @@
      "label": "New minor forcing",
      "default": true,
      "level": 5
+    },
+    "after_minor_rebid": {
+     "kind": "bool",
+     "label": "NMF after a minor rebid (1m-1M-2m): new minor GF, lower new suit not forcing",
+     "default": true,
+     "level": 6
     },
     "after_2nt_rebid": {
      "kind": "bool",
@@ -5360,6 +5366,15 @@
      "preempt"
     ]
    },
+   "penalty_double_style": {
+    "kind": "enum",
+    "label": "Penalty doubles of their sacrifices and part scores",
+    "options": [
+     "expert",
+     "strict"
+    ],
+    "desc": "expert: double their sacrifices and pushed contracts about as often as expert players do (docs/reviews/2026-11-30-expert-doubling.md on rusty-bidding-bot); strict: the older, stricter doubles, which did better against Brill (2026-11-28 doubling review). The Brill card (general.system brill) plays strict"
+   },
    "notes": {
     "kind": "text",
     "label": "Defense vs 1NT notes (card write-in)",
@@ -5460,9 +5475,10 @@
     "hidden": true,
     "options": [
      "standard",
-     "bba"
+     "bba",
+     "gib"
     ],
-    "desc": "Unset: our default (modern where we have one, else standard). standard: the textbook treatment where the default is modern. bba: what BBA does, as far as probes and the corpus show; for A/B tests"
+    "desc": "Unset: our default (modern where we have one, else standard). standard: the textbook treatment where the default is modern. bba: what BBA does, as far as probes and the corpus show; gib: what GIB does, as its bidding tree shows; bba and gib are for A/B tests and comparisons (settings/styles.md lists what each changes)"
    },
    "min_hcp_open": {
     "kind": "int",
@@ -6006,22 +6022,20 @@
     "default": true
    },
    "min_length_1st_2nd": {
-    "kind": "enum",
+    "kind": "int",
     "label": "Min length 1st/2nd seat",
-    "options": [
-     "4",
-     "5"
-    ],
-    "default": "5"
+    "min": 4,
+    "max": 5,
+    "default": 5,
+    "desc": "The fewest cards a 1♥ or 1♠ opening holds in first or second seat (an enum of \"4\" and \"5\" before card schema 3.2)"
    },
    "min_length_3rd_4th": {
-    "kind": "enum",
+    "kind": "int",
     "label": "Min length 3rd/4th seat",
-    "options": [
-     "4",
-     "5"
-    ],
-    "default": "5"
+    "min": 4,
+    "max": 5,
+    "default": 5,
+    "desc": "The fewest cards a 1♥ or 1♠ opening holds in third or fourth seat (an enum of \"4\" and \"5\" before card schema 3.2)"
    },
    "one_nt_response.forcing": {
     "kind": "bool",
@@ -6151,15 +6165,12 @@
   },
   "minor_openings": {
    "one_club.min_length": {
-    "kind": "enum",
+    "kind": "int",
     "label": "1♣ min length",
-    "options": [
-     "2",
-     "3",
-     "4",
-     "5"
-    ],
-    "default": "3"
+    "min": 2,
+    "max": 5,
+    "default": 3,
+    "desc": "The fewest cards a 1♣ opening holds (an enum of \"2\" to \"5\" before card schema 3.2)"
    },
    "one_club.unbalanced": {
     "kind": "bool",
@@ -6328,15 +6339,12 @@
     "choice": "minor_openings.jump_raise_after_overcall"
    },
    "one_diamond.min_length": {
-    "kind": "enum",
+    "kind": "int",
     "label": "1♦ min length",
-    "options": [
-     "2",
-     "3",
-     "4",
-     "5"
-    ],
-    "default": "3"
+    "min": 2,
+    "max": 5,
+    "default": 3,
+    "desc": "The fewest cards a 1♦ opening holds (an enum of \"2\" to \"5\" before card schema 3.2)"
    },
    "one_diamond.unbalanced": {
     "kind": "bool",
@@ -7271,6 +7279,12 @@
    "four_level_response": {
     "kind": "text",
     "label": "4-level responses"
+   },
+   "vul_one_honour": {
+    "kind": "bool",
+    "label": "Vulnerable preempts: one top honour and 6+ HCP",
+    "default": false,
+    "desc": "Vulnerable, a weak two or a three-level major preempt may hold one of the top three honours with 6+ HCP; off, it needs two of the top three or three of the top five (the textbook good suit). A three-level minor keeps the good suit either way. On for the Brill, BEN and 21GF-GIB cards (Rick, 2026-12-05; rules/base/preempts.notes.md)"
    },
    "notes": {
     "kind": "text",
@@ -13050,6 +13064,44 @@
    "to": "3.1",
    "rename": {
     "major_openings.bergen_raises_notes": "major_openings.other_responses"
+   }
+  },
+  "3.1-to-3.2": {
+   "from": "3.1",
+   "to": "3.2",
+   "retype": {
+    "major_openings.min_length_1st_2nd": {
+     "kind": "int",
+     "values": {
+      "4": 4,
+      "5": 5
+     }
+    },
+    "major_openings.min_length_3rd_4th": {
+     "kind": "int",
+     "values": {
+      "4": 4,
+      "5": 5
+     }
+    },
+    "minor_openings.one_club.min_length": {
+     "kind": "int",
+     "values": {
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5
+     }
+    },
+    "minor_openings.one_diamond.min_length": {
+     "kind": "int",
+     "values": {
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5
+     }
+    }
    }
   },
   "lesson-sets": {

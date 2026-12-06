@@ -42,6 +42,10 @@ export function checkValue(def, value) {
         }
         return { value }
       }
+      // A whole number written as text ("5") is that number: the minimum
+      // suit lengths were enums of digits before card schema 3.2, and saved
+      // cards keep loading.
+      if (typeof value === 'string' && /^\s*-?\d+\s*$/.test(value)) return checkValue(def, Number(value))
       if (!Number.isInteger(value)) return { problem: `expected a whole number, found ${found}` }
       if ((def.min != null && value < def.min) || (def.max != null && value > def.max)) {
         return { problem: `${value} is outside ${def.min ?? ''}..${def.max ?? ''}` }

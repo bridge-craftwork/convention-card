@@ -10,7 +10,9 @@
 //   as played, as it does in schema 3.
 // - A schema 3 card is converted to the working form.
 // - Whatever the version, a setting schema 3 later renamed
-//   (migrations/3.0-to-3.1.toml and after) is moved to its new name.
+//   (migrations/3.0-to-3.1.toml and after) is moved to its new name, and one
+//   given another kind (`[retype]`, 3.1-to-3.2: the minimum suit lengths,
+//   "5" to 5) takes its value in the new kind.
 //
 // The bridge-card crate's migrate.rs and pack.rs follow the same rules.
 
@@ -27,10 +29,11 @@ import { fromSchema3, normalise } from './schema3.js'
 export const CARD_SCHEMA_VERSION = '2.0'
 
 const MIGRATIONS = [MIGRATION_1_TO_2]
-// Schema 3's minor steps, in order: settings renamed (`[rename]`). A
-// setting's name is its working-form path, so they apply to the working form.
+// Schema 3's minor steps, in order: settings renamed (`[rename]`) or given
+// another kind (`[retype]`). A setting's name is its working-form path, so
+// they apply to the working form.
 const SETTING_RENAMES = Object.values(PACK_DOC.migrations)
-  .filter(m => /^3\./.test(m.from || '') && m.rename)
+  .filter(m => /^3\./.test(m.from || '') && (m.rename || m.retype))
   .sort((a, b) => String(a.from).localeCompare(String(b.from), undefined, { numeric: true }))
 
 const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v)
@@ -67,6 +70,12 @@ function takePath(obj, path) {
 function leaf(card, path) {
   const v = readPath(card, path)
   return isObject(v) ? undefined : v
+}
+
+/** The value `values` turns the leaf at `path` into, if it is one of its old values. */
+function retyped(card, path, values) {
+  const v = leaf(card, path)
+  return typeof v === 'string' && Object.hasOwn(values, v) ? values[v] : undefined
 }
 
 /** Apply one migration file's rules to `card` in place; `original` is the card as given. */
@@ -112,6 +121,12 @@ function apply(migration, card, original) {
   for (const [path, value] of writes) {
     if (readPath(card, path) === undefined) writePath(card, path, value)
   }
+  // A value the old kind allowed becomes the new kind's; one already of the
+  // new kind is kept.
+  for (const [path, { values }] of Object.entries(migration.retype || {})) {
+    const v = retyped(card, path, values)
+    if (v !== undefined) writePath(card, path, v)
+  }
 }
 
 const canonical = v =>
@@ -146,7 +161,9 @@ export function migrateCardData(cardData) {
  * copy, unless `own` says the card is already a copy to change in place.
  */
 function renameSettings(card, own = false) {
-  const holds = m => Object.keys(m.rename).some(p => leaf(card, p) !== undefined)
+  const holds = m =>
+    Object.keys(m.rename || {}).some(p => leaf(card, p) !== undefined) ||
+    Object.entries(m.retype || {}).some(([p, r]) => retyped(card, p, r.values) !== undefined)
   if (!SETTING_RENAMES.some(holds)) return card
   const out = own ? card : JSON.parse(JSON.stringify(card))
   for (const m of SETTING_RENAMES) apply(m, out, JSON.parse(JSON.stringify(out)))

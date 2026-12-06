@@ -268,7 +268,7 @@ fn a_schema_2_card_migrates() {
 
     // Written as schema 3, and read back the same.
     let json = card.to_json();
-    assert_eq!(json["schema_version"], "3.1");
+    assert_eq!(json["schema_version"], "3.2");
     assert_eq!(
         json["conventions"]["bidding_conventions/texas"]["two_under"],
         true
@@ -318,7 +318,13 @@ fn every_stock_card_migrates_and_reads_as_schema_2_did() {
                 continue;
             }
             if let Some(got) = card3.get(p) {
-                assert_eq!(got, value, "{}: {p}", path.display());
+                // A digit enum of schema 2 is a number since schema 3.2
+                // (the minimum suit lengths: "5" is 5).
+                let same_number = matches!((got, value), (Value::Int(i), Value::Text(t))
+                    if t.parse::<i64>() == Ok(*i));
+                if !same_number {
+                    assert_eq!(got, value, "{}: {p}", path.display());
+                }
             }
         }
     }
@@ -621,7 +627,7 @@ fn a_setting_renamed_in_3_1_moves() {
             assert!(report.unknown.is_empty(), "{:?}", report.unknown);
             assert_eq!(report.migrated.as_deref(), json["schema_version"].as_str());
             let out = card.to_json();
-            assert_eq!(out["schema_version"], "3.1");
+            assert_eq!(out["schema_version"], "3.2");
             assert_eq!(out["settings"]["major_openings"]["other_responses"], words);
             assert!(out["settings"]["major_openings"]
                 .get("bergen_raises_notes")
@@ -635,5 +641,49 @@ fn a_setting_renamed_in_3_1_moves() {
             card.get("major_openings.other_responses"),
             Some(&Value::Text("new".into()))
         );
+    }
+}
+
+/// Schema 3.2 gives the minimum suit lengths the int kind (the pack's
+/// `migrations/3.1-to-3.2.toml`, `[retype]`): a length saved as "4" reads
+/// as 4. js/__tests__/migrate.test.js checks the same.
+#[test]
+fn a_setting_retyped_in_3_2_takes_the_new_kind() {
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let text = std::fs::read_to_string(root.join("spec/pack.json")).unwrap();
+    let snapshot = Vocabulary::from_snapshot(&text, bridge_card::standard::BBSA_MAP).unwrap();
+    let tree = vocab();
+    for v in std::iter::once(&snapshot).chain(tree.as_ref()) {
+        let retypes = &v.pack().unwrap().retypes;
+        assert!(retypes
+            .iter()
+            .any(|(p, values)| p == "major_openings.min_length_1st_2nd"
+                && values.get("4") == Some(&serde_json::json!(4))));
+        // Saved in 3.1 as text, in schema 2 as text, and in 3.2 as a number
+        for json in [
+            serde_json::json!({"schema_version": "3.1", "conventions": {},
+                "settings": {"major_openings": {"min_length_1st_2nd": "4"},
+                             "minor_openings": {"one_diamond": {"min_length": "4"}}}}),
+            serde_json::json!({"schema_version": "2.0",
+                "major_openings": {"min_length_1st_2nd": "4"},
+                "minor_openings": {"one_diamond": {"min_length": "4"}}}),
+            serde_json::json!({"schema_version": "3.2", "conventions": {},
+                "settings": {"major_openings": {"min_length_1st_2nd": 4},
+                             "minor_openings": {"one_diamond": {"min_length": 4}}}}),
+        ] {
+            let (card, report) = Card::from_json(v, &json.to_string()).unwrap();
+            assert_eq!(
+                card.get("major_openings.min_length_1st_2nd"),
+                Some(&Value::Int(4))
+            );
+            assert_eq!(
+                card.get("minor_openings.one_diamond.min_length"),
+                Some(&Value::Int(4))
+            );
+            assert!(report.invalid.is_empty(), "{:?}", report.invalid);
+            let out = card.to_json();
+            assert_eq!(out["schema_version"], "3.2");
+            assert_eq!(out["settings"]["major_openings"]["min_length_1st_2nd"], 4);
+        }
     }
 }

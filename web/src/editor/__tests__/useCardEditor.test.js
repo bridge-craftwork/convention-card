@@ -65,7 +65,7 @@ describe('a shared card saved while a partner saved too', () => {
     expect(kept(storage).notrump).toMatchObject({ one_nt: { range_min: 14, range_max: 17 }, stayman: { play: true, puppet_2nt: true } })
     expect(ed.currentCard.value.version).toBe(3)
     // What storage was given to keep is card schema 3.
-    expect(storage.versions.at(-1).schema_version).toBe('3.1')
+    expect(storage.versions.at(-1).schema_version).toBe('3.2')
     expect(storage.versions.at(-1).conventions['bidding_conventions/stayman']).toBeDefined()
     expect(ed.pendingMerge.value).toBeNull()
   })

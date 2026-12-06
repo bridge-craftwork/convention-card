@@ -96,7 +96,7 @@ fn default_card_imports_expected_settings() {
     assert!(card.is_on("major_openings.five_card_majors"));
     assert_eq!(
         card.get("major_openings.min_length_1st_2nd"),
-        Some(&Value::Text("5".into()))
+        Some(&Value::Int(5))
     );
     assert!(card.is_on("major_openings.two_over_one.play"));
     assert!(card.is_on("general.forcing_opening_2c"));
@@ -132,7 +132,7 @@ fn sayc_card_opens_five_card_majors() {
     assert!(card.is_on("major_openings.five_card_majors"));
     assert_eq!(
         card.get("major_openings.min_length_1st_2nd"),
-        Some(&Value::Text("5".into()))
+        Some(&Value::Int(5))
     );
     // A 2/1 in SAYC is forcing for one round, not to game.
     assert_eq!(

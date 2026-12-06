@@ -53,8 +53,8 @@ describe('importSwanJson', () => {
   it('reads ticks, choices and text, with suits as symbols', () => {
     expect(c.general.system).toBe('2 over 1')
     expect(c.major_openings.two_over_one.play).toBe(true)
-    expect(c.major_openings.min_length_1st_2nd).toBe('4')
-    expect(c.major_openings.min_length_3rd_4th).toBe('5')
+    expect(c.major_openings.min_length_1st_2nd).toBe(4)
+    expect(c.major_openings.min_length_3rd_4th).toBe(5)
     expect(c.major_openings.drury.reverse).toBe(true)
     expect(c.notrump.one_nt.five_card_major).toBe('sometimes')
     expect(c.notrump.one_nt.sys_on_vs).toBe('X, 2♣')

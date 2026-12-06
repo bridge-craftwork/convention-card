@@ -132,22 +132,22 @@
  "One_of_a_major_opening": {
   "length.first_second.four": {
    "set": {
-    "major_openings.min_length_1st_2nd": "4"
+    "major_openings.min_length_1st_2nd": 4
    }
   },
   "length.first_second.five": {
    "set": {
-    "major_openings.min_length_1st_2nd": "5"
+    "major_openings.min_length_1st_2nd": 5
    }
   },
   "length.third_fourth.four": {
    "set": {
-    "major_openings.min_length_3rd_4th": "4"
+    "major_openings.min_length_3rd_4th": 4
    }
   },
   "length.third_fourth.five": {
    "set": {
-    "major_openings.min_length_3rd_4th": "5"
+    "major_openings.min_length_3rd_4th": 5
    }
   },
   "responses.one_notrump.forcing": "major_openings.one_nt_response.forcing",
@@ -189,24 +189,24 @@
  "Minor_opening": {
   "one_club.four": {
    "set": {
-    "minor_openings.one_club.min_length": "4"
+    "minor_openings.one_club.min_length": 4
    }
   },
   "one_club.three": {
    "set": {
-    "minor_openings.one_club.min_length": "3"
+    "minor_openings.one_club.min_length": 3
    }
   },
   "one_club.two": "minor_openings.one_club.nf2",
   "one_club.conventional": "minor_openings.one_club.art_forcing",
   "one_diamond.four": {
    "set": {
-    "minor_openings.one_diamond.min_length": "4"
+    "minor_openings.one_diamond.min_length": 4
    }
   },
   "one_diamond.three": {
    "set": {
-    "minor_openings.one_diamond.min_length": "3"
+    "minor_openings.one_diamond.min_length": 3
    }
   },
   "one_diamond.two": "minor_openings.one_diamond.nf2_4432_only",

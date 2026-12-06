@@ -269,10 +269,10 @@ const FIELD_MAP_CLASSIC = [
   { pdf: 'undefined_8',  card: 'three_nt.range_max', kind: 'text' },
 
   // ─── MAJOR OPENING ───
-  { pdf: '1st/2nd 4', card: 'major_openings.min_length_1st_2nd', kind: 'check', value: '4' },
-  { pdf: '1st/2nd 5', card: 'major_openings.min_length_1st_2nd', kind: 'check', value: '5' },
-  { pdf: '3rd/rth 4', card: 'major_openings.min_length_3rd_4th', kind: 'check', value: '4' },
-  { pdf: '3rd/rth 5', card: 'major_openings.min_length_3rd_4th', kind: 'check', value: '5' },
+  { pdf: '1st/2nd 4', card: 'major_openings.min_length_1st_2nd', kind: 'check', value: 4 },
+  { pdf: '1st/2nd 5', card: 'major_openings.min_length_1st_2nd', kind: 'check', value: 5 },
+  { pdf: '3rd/rth 4', card: 'major_openings.min_length_3rd_4th', kind: 'check', value: 4 },
+  { pdf: '3rd/rth 5', card: 'major_openings.min_length_3rd_4th', kind: 'check', value: 5 },
   // Double Raise = jump raise (e.g. 1♥-3♥). Our card_data has
   // weak/mixed/inv as three separate booleans; ACBL has Force/Inv/Weak.
   // "Force" has no card_data equivalent and "Mixed" has no ACBL Classic
@@ -307,13 +307,13 @@ const FIELD_MAP_CLASSIC = [
   { pdf: 'undefined_16',      card: 'major_openings.notes',           kind: 'text' },
 
   // ─── MINOR OPENING ───
-  { pdf: '1c 3',    card: 'minor_openings.one_club.min_length', kind: 'check', value: '3' },
-  { pdf: '1c 4',    card: 'minor_openings.one_club.min_length', kind: 'check', value: '4' },
+  { pdf: '1c 3',    card: 'minor_openings.one_club.min_length', kind: 'check', value: 3 },
+  { pdf: '1c 4',    card: 'minor_openings.one_club.min_length', kind: 'check', value: 4 },
   { pdf: '1c NF',   card: 'minor_openings.one_club.nf0', kind: 'check',
     any: ['minor_openings.one_club.nf1', 'minor_openings.one_club.nf2', 'minor_openings.one_club.nf2_4432_only'] },
   { pdf: '1c conv', card: 'minor_openings.one_club.art_forcing', kind: 'check' },
-  { pdf: '1d 3',    card: 'minor_openings.one_diamond.min_length', kind: 'check', value: '3' },
-  { pdf: '1d 4',    card: 'minor_openings.one_diamond.min_length', kind: 'check', value: '4' },
+  { pdf: '1d 3',    card: 'minor_openings.one_diamond.min_length', kind: 'check', value: 3 },
+  { pdf: '1d 4',    card: 'minor_openings.one_diamond.min_length', kind: 'check', value: 4 },
   { pdf: '1d NF',   card: 'minor_openings.one_diamond.nf2_4432_only', kind: 'check',
     any: ['minor_openings.one_diamond.nf0', 'minor_openings.one_diamond.nf1'] },
   { pdf: '1d conv', card: 'minor_openings.one_diamond.art_forcing', kind: 'check' },
@@ -694,10 +694,10 @@ const FIELD_MAP_NEW = [
   { pdf: '3NT.t.4', card: 'notrump.gambling_3nt.description', kind: 'text' },
 
   // ─── Major opening (1H1S) ───
-  { pdf: '1H1S.c.1',  card: 'major_openings.min_length_1st_2nd', kind: 'check', value: '4' },
-  { pdf: '1H1S.c.2',  card: 'major_openings.min_length_1st_2nd', kind: 'check', value: '5' },
-  { pdf: '1H1S.c.3',  card: 'major_openings.min_length_3rd_4th', kind: 'check', value: '4' },
-  { pdf: '1H1S.c.4',  card: 'major_openings.min_length_3rd_4th', kind: 'check', value: '5' },
+  { pdf: '1H1S.c.1',  card: 'major_openings.min_length_1st_2nd', kind: 'check', value: 4 },
+  { pdf: '1H1S.c.2',  card: 'major_openings.min_length_1st_2nd', kind: 'check', value: 5 },
+  { pdf: '1H1S.c.3',  card: 'major_openings.min_length_3rd_4th', kind: 'check', value: 4 },
+  { pdf: '1H1S.c.4',  card: 'major_openings.min_length_3rd_4th', kind: 'check', value: 5 },
   { pdf: '1H1S.c.5',  card: 'major_openings.one_nt_response.forcing',      kind: 'check' },
   { pdf: '1H1S.c.6',  card: 'major_openings.one_nt_response.semi_forcing', kind: 'check' },
   { pdf: '1H1S.c.7',  card: 'major_openings.one_nt_response.bypass_1s',    kind: 'check' },
@@ -718,9 +718,9 @@ const FIELD_MAP_NEW = [
   { pdf: '1H1S.t.16b', card: 'major_openings.other_responses', kind: 'text' },
 
   // ─── 1♣ opening (1C) ───
-  { pdf: '1C.c.1', card: 'minor_openings.one_club.min_length', kind: 'check', value: '5' },
-  { pdf: '1C.c.2', card: 'minor_openings.one_club.min_length', kind: 'check', value: '4' },
-  { pdf: '1C.c.3', card: 'minor_openings.one_club.min_length', kind: 'check', value: '3' },
+  { pdf: '1C.c.1', card: 'minor_openings.one_club.min_length', kind: 'check', value: 5 },
+  { pdf: '1C.c.2', card: 'minor_openings.one_club.min_length', kind: 'check', value: 4 },
+  { pdf: '1C.c.3', card: 'minor_openings.one_club.min_length', kind: 'check', value: 3 },
   { pdf: '1C.c.4', card: 'minor_openings.one_club.nf2', kind: 'check' },
   { pdf: '1C.c.5', card: 'minor_openings.one_club.nf2_4432_only', kind: 'check' },
   { pdf: '1C.c.6', card: 'minor_openings.one_club.nf1', kind: 'check' },
@@ -746,9 +746,9 @@ const FIELD_MAP_NEW = [
   { pdf: '1C.c.26', card: 'minor_openings.one_club.jump_raise_after_overcall.inv', kind: 'check' },
 
   // ─── 1♦ opening (1D) ───
-  { pdf: '1D.c.1', card: 'minor_openings.one_diamond.min_length', kind: 'check', value: '5' },
-  { pdf: '1D.c.2', card: 'minor_openings.one_diamond.min_length', kind: 'check', value: '4' },
-  { pdf: '1D.c.3', card: 'minor_openings.one_diamond.min_length', kind: 'check', value: '3' },
+  { pdf: '1D.c.1', card: 'minor_openings.one_diamond.min_length', kind: 'check', value: 5 },
+  { pdf: '1D.c.2', card: 'minor_openings.one_diamond.min_length', kind: 'check', value: 4 },
+  { pdf: '1D.c.3', card: 'minor_openings.one_diamond.min_length', kind: 'check', value: 3 },
   { pdf: '1D.c.4', card: 'minor_openings.one_diamond.unbalanced', kind: 'check' },
   { pdf: '1D.c.5', card: 'minor_openings.one_diamond.nf2_4432_only', kind: 'check' },
   { pdf: '1D.c.6', card: 'minor_openings.one_diamond.nf1', kind: 'check' },

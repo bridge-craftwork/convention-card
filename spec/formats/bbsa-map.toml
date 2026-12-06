@@ -109,8 +109,8 @@
 "Imposible 2S"              = "major_openings.impossible_2s.play"
 
 # ── Minor openings ─────────────────────────────────────────────────
-"1D opening with 4 cards"   = { set = { "minor_openings.one_diamond.min_length" = "4" } }
-"1D opening with 5 cards"   = { set = { "minor_openings.one_diamond.min_length" = "5" } }
+"1D opening with 4 cards"   = { set = { "minor_openings.one_diamond.min_length" = 4 } }
+"1D opening with 5 cards"   = { set = { "minor_openings.one_diamond.min_length" = 5 } }
 "1m opening allows 5M"      = "minor_openings.may_hold_5_card_major"
 "Inverted minors"           = "minor_openings.inverted_minors.play"
 "Walsh style"               = "minor_openings.walsh.play"
@@ -299,7 +299,7 @@ when = { "general.system_category" = "two_over_one" }
 "general.forcing_opening_2c"             = true
 "minor_openings.one_club.art_forcing"    = false
 "major_openings.five_card_majors"        = true
-"major_openings.min_length_1st_2nd"      = "5"
+"major_openings.min_length_1st_2nd"      = 5
 "major_openings.two_over_one.play" = true
 
 # SAYC: five-card majors too, but a 2/1 response is forcing for one round
@@ -311,7 +311,7 @@ when = { "general.system_category" = "sayc" }
 "general.forcing_opening_2c"             = true
 "minor_openings.one_club.art_forcing"    = false
 "major_openings.five_card_majors"        = true
-"major_openings.min_length_1st_2nd"      = "5"
+"major_openings.min_length_1st_2nd"      = 5
 "major_openings.two_over_one.play" = false
 
 # Acol: four-card majors in every seat; the strong opening is still 2C.
@@ -322,8 +322,8 @@ when = { "general.system_category" = "acol" }
 "general.forcing_opening_2c"             = true
 "minor_openings.one_club.art_forcing"    = false
 "major_openings.five_card_majors"        = false
-"major_openings.min_length_1st_2nd"      = "4"
-"major_openings.min_length_3rd_4th"      = "4"
+"major_openings.min_length_1st_2nd"      = 4
+"major_openings.min_length_3rd_4th"      = 4
 "major_openings.two_over_one.play" = false
 
 # Precision: the strong, artificial and forcing opening is 1C, which leaves
@@ -335,4 +335,4 @@ when = { "general.system_category" = "precision" }
 "general.forcing_opening_2c"          = false
 "minor_openings.one_club.art_forcing" = true
 "major_openings.five_card_majors"     = true
-"major_openings.min_length_1st_2nd"   = "5"
+"major_openings.min_length_1st_2nd"   = 5
