@@ -589,7 +589,7 @@
    },
    "set": {
     "notrump.minor_transfers.play": true,
-    "notrump.minor_transfers.style": "bba"
+    "notrump.minor_transfers.style": "two_s_three_c"
    }
   },
   {

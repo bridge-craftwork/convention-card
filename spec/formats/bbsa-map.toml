@@ -228,7 +228,7 @@
 # 21GF-MSTandMSS); the others are not modelled.
 [[derived]]
 when = { "notrump.minor_transfers.two_s_clubs" = true, "notrump.minor_transfers.three_c_diamonds" = true, "notrump.minor_suit_stayman.play" = false, "notrump.minor_transfers.two_nt_clubs" = false, "notrump.minor_transfers.two_nt_diamonds" = false }
-set  = { "notrump.minor_transfers.play" = true, "notrump.minor_transfers.style" = "bba" }
+set  = { "notrump.minor_transfers.play" = true, "notrump.minor_transfers.style" = "two_s_three_c" }
 
 # 2NT clubs, 3C diamonds (21GF-MSTandMSS): 2S stays free, for minor-suit
 # Stayman when that is on.
