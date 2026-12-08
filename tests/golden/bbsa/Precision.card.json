@@ -152,7 +152,7 @@
     "minor_transfers": {
       "over_2nt": true,
       "play": true,
-      "style": "bba",
+      "style": "two_s_three_c",
       "three_c_diamonds": true,
       "two_nt_clubs": false,
       "two_nt_diamonds": false,
