@@ -1,13 +1,13 @@
 {
  "generated_from": "bridge-common-conventions pack.json (do not edit: node scripts/sync_pack.mjs)",
- "source_commit": "254a933d41f96bbd3248867b7d8f7c9009e9964f",
+ "source_commit": "e37967b947a2f263fb3fb7de23c014466525b65b",
  "schema": "pack/v1",
  "pack": {
   "name": "bridge-common-conventions",
   "description": "bridge-craftwork's conventions, card settings and bidding rules",
   "pack_format_version": 1,
   "card_schema_version": 3,
-  "rule_language_version": 2
+  "rule_language_version": 4
  },
  "categories": {
   "basic_bidding": "Basic Bidding",
@@ -253,10 +253,11 @@
     "style": {
      "kind": "enum",
      "label": "Control bids show",
-     "desc": "first_round: the ace or a void only, the historical style. first_or_second_round: king and singleton too, as Italian champion teams showed to be more effective; the most prevalent treatment today",
+     "desc": "first_round: the ace or a void only, the historical style. first_or_second_round: king and singleton too, as Italian champion teams showed to be more effective; the most prevalent treatment today. traditional: the first control bid in a suit shows first-round control (ace or void), a second control bid in the same suit second-round control (king or singleton)",
      "options": [
       "first_round",
-      "first_or_second_round"
+      "first_or_second_round",
+      "traditional"
      ],
      "default": "first_or_second_round",
      "skill": false
@@ -1290,22 +1291,25 @@
     "style": {
      "kind": "enum",
      "label": "Minor-suit transfers: style",
-     "desc": "relay: 2♠ relays to 3♣, pass or correct to 3♦. four_way: 2♠ clubs, 2NT diamonds; the step below the suit shows good support. four_way_reversed: the suit itself shows good support. bba: 2♠ clubs, 3♣ diamonds, always completed (BBA). two_nt_three_c: 2NT clubs, 3♣ diamonds, leaving 2♠ free (for minor-suit Stayman); BBA's 21GF-MSTandMSS.",
+     "desc": "relay: 2♠ relays to 3♣, pass or correct to 3♦. four_way: 2♠ clubs, 2NT diamonds; the step below the suit shows good support. four_way_reversed: the suit itself shows good support. two_s_three_c: 2♠ clubs, 3♣ diamonds, always completed (BBA's 21GF-DEFAULT; was `bba`). two_nt_three_c: 2NT clubs, 3♣ diamonds, leaving 2♠ free (for minor-suit Stayman); BBA's 21GF-MSTandMSS.",
      "options": [
       "relay",
       "four_way",
       "four_way_reversed",
-      "bba",
+      "two_s_three_c",
       "two_nt_three_c"
      ],
      "option_labels": {
       "relay": "2♠ relay to 3♣",
       "four_way": "Four-way: 2♠ → ♣, 2NT → ♦",
       "four_way_reversed": "Four-way, reversed",
-      "bba": "2♠ → ♣, 3♣ → ♦",
+      "two_s_three_c": "2♠ → ♣, 3♣ → ♦",
       "two_nt_three_c": "2NT → ♣, 3♣ → ♦"
      },
      "default": "relay",
+     "value_aliases": {
+      "bba": "two_s_three_c"
+     },
      "level": 5
     },
     "two_s": {
@@ -2077,6 +2081,26 @@
      "label": "King ask: specific kings",
      "desc": "The king ask is answered by the cheapest side king below six of trumps (six of trumps with none) instead of the number of kings. A new suit below trumps then asks for that king: seven of trumps with it, six of a higher suit below trumps with that king instead, six of trumps with neither. The asker places the grand",
      "level": 7
+    },
+    "self_correct": {
+     "kind": "enum",
+     "label": "RKCB: the teller corrects an ambiguous answer",
+     "desc": "After an answer that is one of two counts (1 or 4, 0 or 3) the asker signs off in five and the teller corrects to six holding the higher count. always: he does; unless_strong: he does unless the strength he has shown already promises it (an HCP floor of self_correct_floor or more: a jump to game, a notrump opening, 2C); never: he passes, so the asker settles it himself by the odds",
+     "options": [
+      "always",
+      "unless_strong",
+      "never"
+     ],
+     "default": "always",
+     "level": 6
+    },
+    "self_correct_floor": {
+     "kind": "int",
+     "label": "RKCB: the shown HCP floor from which an unless_strong teller does not correct",
+     "min": 10,
+     "max": 25,
+     "default": 15,
+     "level": 7
     }
    }
   },
@@ -2379,6 +2403,40 @@
      "label": "2NT–3♣–3NT shows both majors",
      "desc": "Stayman-style 3♣ over 2NT; opener's 3NT shows 4-4 in the majors",
      "level": 4
+    },
+    "slam_tries": {
+     "kind": "enum",
+     "label": "Stayman: slam tries after a major answer",
+     "desc": "Responder's 3-of-the-other-major and 4♣/4♦ after 1NT–2♣–2♥/2♠ (and 4♣/4♦ after 2♦). standard: three of the other major is a forcing raise of opener's major with slam interest, 4♣/4♦ splinters. bba: 4♣/4♦ are natural slam tries with six of the minor (after 2♦ too), as BBA plays them. reverse_baze (over 1NT): three of the other major a forcing raise with a short side suit (the next step asks), 4♣ a slam try with the fit and no shortness, 4♦ keycard in opener's major.",
+     "options": [
+      "standard",
+      "bba",
+      "reverse_baze"
+     ],
+     "option_labels": {
+      "standard": "3 of the other major: slam raise; 4♣/4♦ splinters",
+      "bba": "4♣/4♦: natural six-card-minor slam tries (BBA)",
+      "reverse_baze": "Reverse Baze: 3oM short-suit raise, 4♣ slam try, 4♦ keycard"
+     },
+     "default": "standard",
+     "level": 4
+    },
+    "invite_five_major": {
+     "kind": "enum",
+     "label": "Stayman: invitational hand with a five-card major, no transfers",
+     "desc": "Without Jacoby transfers, responder's invitation (8-9) with a five-card major. standard: Stayman, then two of the major over 2♦ or the other major (ABS 1, lesson 9; ABS 4, lesson 1). two_nt: 2NT, the major not shown (ABS 1, lesson 3, before Stayman is taught). none: no agreement, the other rules decide (what the bba style's rules did; stayman.notes.md).",
+     "options": [
+      "standard",
+      "two_nt",
+      "none"
+     ],
+     "option_labels": {
+      "standard": "Stayman, then two of the major",
+      "two_nt": "2NT, the major not shown",
+      "none": "No agreement"
+     },
+     "default": "standard",
+     "level": 3
     }
    }
   },
@@ -2895,7 +2953,15 @@
      "site": "Adventures in Bridge",
      "url": "https://www.advinbridge.com/this-week-in-bridge/511"
     }
-   ]
+   ],
+   "treatments": {
+    "one_nt_hides_spades": {
+     "kind": "bool",
+     "label": "1♣/1♦–1♥–1NT may hold four spades",
+     "desc": "Walsh style: opener's balanced 12-14 rebids 1NT over 1♥ even with four spades, and responder looks for a 4-4 spade fit through New Minor Forcing. Off (the default): four spades bid 1♠ first",
+     "level": 5
+    }
+   }
   },
   "bidding_conventions/weak_2s": {
    "id": "bidding_conventions/weak_2s",
@@ -3635,6 +3701,13 @@
      "label": "Lebensohl after doubling a weak two",
      "level": 7,
      "context": "vs_openings"
+    },
+    "after_1m": {
+     "kind": "bool",
+     "brief": "2NT relay after their two-level overcall of our 1m",
+     "label": "Lebensohl after our 1m is overcalled",
+     "default": true,
+     "level": 5
     }
    }
   },
@@ -4462,7 +4535,16 @@
      "site": "Adventures in Bridge",
      "url": "https://www.advinbridge.com/this-week-in-bridge/352"
     }
-   ]
+   ],
+   "treatments": {
+    "two_suit": {
+     "kind": "bool",
+     "brief": "Double of their second suit shows the other two suits",
+     "label": "Two-suit takeout double",
+     "default": true,
+     "level": 4
+    }
+   }
   },
   "competitive_bidding/thrump_double": {
    "id": "competitive_bidding/thrump_double",
@@ -7206,6 +7288,13 @@
     "min": 0,
     "max": 25
    },
+   "advance_min": {
+    "kind": "int",
+    "label": "Advance (partner of the overcaller or doubler): minimum",
+    "min": 0,
+    "max": 20,
+    "default": 7
+   },
    "often_4_cards": {
     "kind": "bool",
     "label": "Often 4-card suits at 1-level"
@@ -8156,6 +8245,78 @@
     "rule": "none",
     "ebu": "alert",
     "note": "Natural notrump rebid. The EBU alerts it when the 2♣ did not promise a major; the ACBL and WBF do not mention it and it reads as natural."
+   },
+   {
+    "fields": [
+     "bidding_conventions/stayman:slam_tries"
+    ],
+    "call": "3♥/3♠",
+    "after": "1NT–2♣–2♠/2♥",
+    "by": "responder",
+    "rule": "alert",
+    "when": "slam_tries = standard: three of the other major raises opener's major",
+    "note": "Three of the other major after a major answer: a forcing raise of opener's major with slam interest. Artificial, below 3NT: alerted."
+   },
+   {
+    "fields": [
+     "bidding_conventions/stayman:slam_tries"
+    ],
+    "call": "4♣/4♦",
+    "after": "1NT–2♣–2♥/2♠",
+    "by": "responder",
+    "rule": "delayed",
+    "ebu": "none",
+    "wbf": "alert",
+    "when": "slam_tries = standard: splinters",
+    "note": "A splinter raise of opener's major above 3NT. The ACBL delays the alert; the EBU does not alert it after the first round; the WBF alerts it. With slam_tries = bba the call is natural (six of the minor) and not alerted."
+   },
+   {
+    "fields": [
+     "bidding_conventions/stayman:slam_tries"
+    ],
+    "call": "3♥/3♠",
+    "after": "1NT–2♣–2♠/2♥",
+    "by": "responder",
+    "rule": "alert",
+    "when": "slam_tries = reverse_baze: a forcing raise with a short side suit",
+    "note": "Reverse Baze: three of the other major raises opener's major and shows an unnamed short side suit. Artificial, below 3NT: alerted."
+   },
+   {
+    "fields": [
+     "bidding_conventions/stayman:slam_tries"
+    ],
+    "call": "3♠",
+    "after": "1NT–2♣–2♠–3♥",
+    "by": "opener",
+    "rule": "alert",
+    "when": "slam_tries = reverse_baze: the relay asks for the short suit",
+    "note": "Reverse Baze: the next step asks for responder's short suit. Artificial, below 3NT: alerted."
+   },
+   {
+    "fields": [
+     "bidding_conventions/stayman:slam_tries"
+    ],
+    "call": "3NT and the step answers",
+    "after": "1NT–2♣–2M–3oM",
+    "by": "either",
+    "rule": "delayed",
+    "ebu": "none",
+    "wbf": "alert",
+    "when": "slam_tries = reverse_baze: 3NT asks (after 2♥–3♠); the steps name the short suit",
+    "note": "Reverse Baze's ask at 3NT and the step answers at the four level: conventional calls at 3NT or higher after the opening round. The ACBL delays the alert; the EBU does not alert them; the WBF alerts them."
+   },
+   {
+    "fields": [
+     "bidding_conventions/stayman:slam_tries"
+    ],
+    "call": "4♣/4♦",
+    "after": "1NT–2♣–2♥/2♠",
+    "by": "responder",
+    "rule": "delayed",
+    "ebu": "none",
+    "wbf": "alert",
+    "when": "slam_tries = reverse_baze: 4♣ a slam try with the fit and no shortness, 4♦ keycard",
+    "note": "Reverse Baze: 4♣ a slam try in opener's major with no short suit, 4♦ keycard ask in it; opener's cooperative answers to 4♣ are artificial too. Above 3NT after the opening round: the ACBL delays the alert, the EBU does not alert, the WBF alerts."
    },
    {
     "fields": [
@@ -10160,14 +10321,15 @@
    },
    {
     "fields": [
-     "minor_openings.one_club.min_length"
+     "minor_openings.one_club.min_length",
+     "minor_openings.one_diamond.min_length"
     ],
     "call": "1♣",
     "after": "opening",
     "by": "opener",
     "rule": "announce",
     "wbf": "alert",
-    "note": "Partner announces the minimum length (\"Could be two\"). The WBF has no rule for it but alerts a 1♣ that may be short (uncertain)."
+    "note": "Partner announces it (\"Could be short\", or the minimum: \"May be as short as two\"), as when 1♦ promises four cards; the ACBL also wants it pre-alerted face to face. The WBF has no rule for it but alerts a 1♣ that may be short (uncertain)."
    },
    {
     "fields": [
@@ -11928,6 +12090,7 @@
     "other_conventions.blackwood.standard": "slam.blackwood.play",
     "slam.blackwood.minor_0314": "slam.rkcb.minor_0314",
     "slam.blackwood.queen_ask": "slam.rkcb.queen_ask",
+    "slam.blackwood.self_correct": "slam.rkcb.self_correct",
     "other_conventions.blackwood.queen_ask": "slam.rkcb.queen_ask",
     "general.jump_shifts.soloway": "general.soloway.play",
     "general.jump_shifts.soloway_extended": "general.soloway.extended"
@@ -12343,6 +12506,7 @@
     "slam.rkcb.style",
     "slam.rkcb.minor_0314",
     "slam.rkcb.queen_ask",
+    "slam.rkcb.self_correct",
     "slam.king_ask.style",
     "slam.king_ask.specific",
     "slam.quantitative_4nt.play",
@@ -12856,6 +13020,7 @@
     "slam.kickback.rkcb_1430": "bidding_conventions/kickback:rkcb_1430",
     "slam.rkcb.minor_0314": "bidding_conventions/roman_keycard:minor_0314",
     "slam.rkcb.queen_ask": "bidding_conventions/roman_keycard:queen_ask",
+    "slam.rkcb.self_correct": "bidding_conventions/roman_keycard:self_correct",
     "slam.rkcb.style": "bidding_conventions/roman_keycard:style",
     "two_level.mini_roman.maxi": "bidding_conventions/mini_roman_2d:maxi",
     "two_level.multi.strong_option": "bidding_conventions/multi_2d:strong_option",
@@ -12873,7 +13038,14 @@
      "convention": "competitive_bidding/lebensohl",
      "switches": {
       "notrump.lebensohl.play": "over_1nt_interference",
-      "competitive.lebensohl_weak_twos.play": "after_weak_two_double"
+      "competitive.lebensohl_weak_twos.play": "after_weak_two_double",
+      "competitive.lebensohl_after_1m.play": "after_1m"
+     }
+    },
+    {
+     "convention": "competitive_bidding/takeout_doubles",
+     "switches": {
+      "doubles.two_suit_takeout.play": "two_suit"
      }
     },
     {
@@ -13263,6 +13435,5388 @@
      "covers": [
       "bidding_conventions/precision_1c"
      ]
+    }
+   }
+  }
+ },
+ "tuning": {
+  "common": {
+   "valuation": {
+    "nt_length_points": {
+     "value": 4,
+     "min": 0,
+     "max": 5,
+     "kind": "judgment",
+     "desc": "Engine: total points in notrump count length from this length (0: none)"
+    },
+    "game_points.mp": {
+     "value": 25,
+     "min": 22,
+     "max": 27,
+     "kind": "judgment",
+     "desc": "Engine: the combined total points of game in the strength bands (strength=invite/game), matchpoints"
+    },
+    "game_points.imps_nonvul": {
+     "value": 25,
+     "min": 22,
+     "max": 27,
+     "kind": "judgment",
+     "desc": "Engine: the combined total points of game in the strength bands, IMPs, our side not vulnerable"
+    },
+    "game_points.imps_vul": {
+     "value": 24,
+     "min": 22,
+     "max": 27,
+     "kind": "judgment",
+     "desc": "Engine: the combined total points of game in the strength bands, IMPs, our side vulnerable"
+    },
+    "invite_points.mp": {
+     "value": 25,
+     "min": 22,
+     "max": 27,
+     "kind": "judgment",
+     "desc": "Engine: the combined total points from which a hand invites rather than signs off (the bottom of strength=invite), matchpoints"
+    },
+    "invite_points.imps_nonvul": {
+     "value": 25,
+     "min": 22,
+     "max": 27,
+     "kind": "judgment",
+     "desc": "Engine: the combined total points from which a hand invites rather than signs off, IMPs, our side not vulnerable"
+    },
+    "invite_points.imps_vul": {
+     "value": 25,
+     "min": 22,
+     "max": 27,
+     "kind": "judgment",
+     "desc": "Engine: the combined total points from which a hand invites rather than signs off, IMPs, our side vulnerable"
+    },
+    "slam_points": {
+     "value": 33,
+     "min": 30,
+     "max": 35,
+     "kind": "judgment",
+     "desc": "Engine: the combined total points of a small slam in the strength bands (strength=slam, the top of slam_invite; strength(mine, his) >= slam), one slam value for engine and rules (Rick 2026-12-09, ruling c)"
+    },
+    "hand_quality.ace": {
+     "value": 0,
+     "min": -100,
+     "max": 100,
+     "kind": "judgment",
+     "desc": "Engine: an ace's worth beyond 4 HCP, hundredths of a point"
+    },
+    "hand_quality.king": {
+     "value": 0,
+     "min": -100,
+     "max": 100,
+     "kind": "judgment",
+     "desc": "Engine: a king's worth beyond 3 HCP, hundredths"
+    },
+    "hand_quality.queen": {
+     "value": 0,
+     "min": -100,
+     "max": 100,
+     "kind": "judgment",
+     "desc": "Engine: a queen's worth beyond 2 HCP, hundredths"
+    },
+    "hand_quality.jack": {
+     "value": 0,
+     "min": -100,
+     "max": 100,
+     "kind": "judgment",
+     "desc": "Engine: a jack's worth beyond 1 HCP, hundredths"
+    },
+    "hand_quality.ten": {
+     "value": 33,
+     "min": 0,
+     "max": 100,
+     "kind": "judgment",
+     "desc": "Engine: a ten in a suit with an honour or four cards, hundredths"
+    },
+    "hand_quality.nine": {
+     "value": 15,
+     "min": 0,
+     "max": 100,
+     "kind": "judgment",
+     "desc": "Engine: a nine in a suit with an honour or four cards, hundredths"
+    },
+    "hand_quality.length": {
+     "value": 0,
+     "min": 0,
+     "max": 100,
+     "kind": "judgment",
+     "desc": "Engine: a card beyond four in a suit, hundredths"
+    },
+    "hand_quality.length_honours": {
+     "value": 40,
+     "min": 0,
+     "max": 100,
+     "kind": "judgment",
+     "desc": "Engine: more for a card beyond four in a suit with two of A, K, Q, hundredths"
+    },
+    "hand_quality.unguarded": {
+     "value": 0,
+     "min": -100,
+     "max": 0,
+     "kind": "judgment",
+     "desc": "Engine: an unguarded honour (a singleton K, Q or J; Qx, QJ, Jx), hundredths"
+    },
+    "good_hand.mp": {
+     "value": 33,
+     "min": -200,
+     "max": 200,
+     "kind": "judgment",
+     "desc": "Engine: good_hand from this hand quality, matchpoints (the invite x accept grid, ruling d: 60, the DD break-even, lost at MP)"
+    },
+    "good_hand.imps_nonvul": {
+     "value": 33,
+     "min": -200,
+     "max": 200,
+     "kind": "judgment",
+     "desc": "Engine: good_hand from this hand quality, IMPs not vulnerable (break-even 45%)"
+    },
+    "good_hand.imps_vul": {
+     "value": -8,
+     "min": -200,
+     "max": 200,
+     "kind": "judgment",
+     "desc": "Engine: good_hand from this hand quality, IMPs vulnerable (break-even 37.5%)"
+    },
+    "hand_quality.fitted.nt_invite_mp": {
+     "value": {
+      "any": [
+       800,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(nt_invite_mp) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count opposite a 15-17 1NT: invite (2NT) rather than pass, matchpoints. Default: HCP + 1/2 a ten from 8"
+    },
+    "hand_quality.fitted.nt_game_mp": {
+     "value": {
+      "any": [
+       1000,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(nt_game_mp) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count opposite a 15-17 1NT: game (3NT) rather than invite, matchpoints. Default: HCP + 1/2 a ten from 10"
+    },
+    "hand_quality.fitted.nt_invite_imps": {
+     "value": {
+      "any": [
+       800,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(nt_invite_imps) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count opposite a 15-17 1NT: invite rather than pass, IMPs. Default: HCP + 1/2 a ten from 8"
+    },
+    "hand_quality.fitted.nt_game_imps": {
+     "value": {
+      "any": [
+       1000,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(nt_game_imps) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count opposite a 15-17 1NT: game rather than invite, IMPs. Default: HCP + 1/2 a ten from 10"
+    },
+    "hand_quality.fitted.stay_nt_mp": {
+     "value": {
+      "any": [
+       1000,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(stay_nt_mp) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, no major fit: 3NT rather than 2NT, matchpoints. Default: HCP + 1/2 a ten from 10"
+    },
+    "hand_quality.fitted.stay_nt_imps": {
+     "value": {
+      "any": [
+       1000,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(stay_nt_imps) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, no major fit: 3NT rather than 2NT, IMPs. Default: HCP + 1/2 a ten from 10"
+    },
+    "hand_quality.fitted.stay_raise_h_mp": {
+     "value": {
+      "any": [
+       800,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(stay_raise_h_mp) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, heart fit: invite rather than pass, matchpoints. Default: HCP + 1/2 a ten from 8"
+    },
+    "hand_quality.fitted.stay_raise_h_imps": {
+     "value": {
+      "any": [
+       800,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(stay_raise_h_imps) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, heart fit: invite rather than pass, IMPs. Default: HCP + 1/2 a ten from 8"
+    },
+    "hand_quality.fitted.stay_game_h_mp": {
+     "value": {
+      "any": [
+       1000,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(stay_game_h_mp) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, heart fit: game rather than invite, matchpoints. Default: HCP + 1/2 a ten from 10"
+    },
+    "hand_quality.fitted.stay_game_h_imps": {
+     "value": {
+      "any": [
+       1000,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(stay_game_h_imps) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, heart fit: game rather than invite, IMPs. Default: HCP + 1/2 a ten from 10"
+    },
+    "hand_quality.fitted.stay_raise_s_mp": {
+     "value": {
+      "any": [
+       800,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(stay_raise_s_mp) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, spade fit: invite rather than pass, matchpoints. Default: HCP + 1/2 a ten from 8"
+    },
+    "hand_quality.fitted.stay_raise_s_imps": {
+     "value": {
+      "any": [
+       800,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(stay_raise_s_imps) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, spade fit: invite rather than pass, IMPs. Default: HCP + 1/2 a ten from 8"
+    },
+    "hand_quality.fitted.stay_game_s_mp": {
+     "value": {
+      "any": [
+       1000,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(stay_game_s_mp) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, spade fit: game rather than invite, matchpoints. Default: HCP + 1/2 a ten from 10"
+    },
+    "hand_quality.fitted.stay_game_s_imps": {
+     "value": {
+      "any": [
+       1000,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "kind": "judgment",
+     "desc": "Engine: a fitted count, hand_quality(stay_game_s_imps) >= 0 (rows by shape: threshold, then weights; tuning/bba.toml). BBA's count after Stayman, spade fit: game rather than invite, IMPs. Default: HCP + 1/2 a ten from 10"
+    }
+   },
+   "preempts": {
+    "weak_two.treatment": {
+     "value": "modern",
+     "options": [
+      "modern",
+      "textbook",
+      "no_side_four",
+      "side_major_four"
+     ],
+     "kind": "switch",
+     "desc": "Weak two, 1st/2nd seat: modern (to 10, a side major only without the jack, the ace clause; read 1-4 in each side suit), textbook (4-9 a minor, no side four-card major, a good suit vulnerable), no_side_four (no side four-card suit but clubs; read 1-3), side_major_four (5+, a four-card side major allowed, never five)"
+    },
+    "weak_two.textbook_responses": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Responses to a weak two: textbook (2NT asks from 15, raise with four, no new-suit structure) instead of the probed modern ones"
+    },
+    "weak_two.feature_answers": {
+     "value": "ace_king",
+     "options": [
+      "ace_king",
+      "any_honour"
+     ],
+     "kind": "switch",
+     "desc": "Feature answers to 2NT: ace_king (an ace or king, else a queen; 3NT AKQ), any_honour (8-10 with A, Kx or Qxx; 3NT a maximum without one; responder then places the game)"
+    },
+    "three_level.side_major_four": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Three-level preempts: a side major may be four cards (never five); off, three at most"
+    },
+    "three_level.six_four_minors": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Not vulnerable, 1st/2nd seat: six-four in the minors opens 3m"
+    },
+    "three_level.hcp_min": {
+     "value": 4,
+     "min": 0,
+     "max": 8,
+     "kind": "agreement",
+     "desc": "Three-level preempt (and the 6-4 3m): HCP from"
+    },
+    "three_level.hcp_max": {
+     "value": 9,
+     "min": 6,
+     "max": 12,
+     "kind": "agreement",
+     "desc": "Three-level preempt: HCP up to"
+    },
+    "three_level.six_four_hcp_max": {
+     "value": 8,
+     "min": 6,
+     "max": 12,
+     "kind": "agreement",
+     "desc": "The 6-4 3m preempt: HCP up to"
+    },
+    "four_level.natural_minor": {
+     "value": false,
+     "kind": "switch",
+     "desc": "4C/4D natural with eight (or seven and a void), 5C/5D with nine, a side major up to four; off, 5m with eight and side majors up to three"
+    },
+    "four_level.hcp_min": {
+     "value": 4,
+     "min": 0,
+     "max": 8,
+     "kind": "agreement",
+     "desc": "Four- and five-level preempts: HCP from"
+    },
+    "four_level.hcp_max": {
+     "value": 10,
+     "min": 6,
+     "max": 12,
+     "kind": "agreement",
+     "desc": "Four- and five-level preempts: HCP up to"
+    },
+    "mccabe.second_call.asks_how_good.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3y: McCabe: a raise, lead {y}"
+    },
+    "open_2d.length_max": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2D: Weak two: five or six diamonds, {d_min}-{d_max3}"
+    },
+    "open_2d.total_points_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2D: Fourth seat: six diamonds, 12-15"
+    },
+    "open_2d.total_points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2D: Fourth seat: six diamonds, 12-15"
+    },
+    "open_2h.length_max": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2H: Weak two: five or six hearts, {h_min}-{h_max3}"
+    },
+    "open_2h.total_points_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2H: Fourth seat: six hearts, 12-15"
+    },
+    "open_2h.total_points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2H: Fourth seat: six hearts, 12-15"
+    },
+    "open_2s.length_max": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2S: Weak two: five or six spades, {s_min}-{s_max3}"
+    },
+    "open_2s.total_points_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2S: Fourth seat: six spades, 12-15"
+    },
+    "open_2s.total_points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2S: Fourth seat: six spades, 12-15"
+    },
+    "open_3c.length_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "3C: Preempt: six clubs and four diamonds, {p3_min}-{p64_max}"
+    },
+    "open_3c_7.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3C: Preempt: seven clubs, {p3_min}-{p3_max}"
+    },
+    "open_3d.length_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "3D: Preempt: six diamonds and four clubs, {p3_min}-{p64_max}"
+    },
+    "open_3d_7.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3D: Preempt: seven diamonds, {p3_min}-{p3_max}"
+    },
+    "open_3h.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3H: Preempt: seven hearts, {p3_min}-{p3_max}"
+    },
+    "open_3s.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3S: Preempt: seven spades, {p3_min}-{p3_max}"
+    },
+    "open_4c.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "4C: Preempt: seven or eight clubs, no five-card major"
+    },
+    "open_4c_8.length_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "4C: Preempt: seven or eight clubs, no five-card major"
+    },
+    "open_4d.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "4D: Preempt: seven or eight diamonds, no five-card major"
+    },
+    "open_4d_8.length_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "4D: Preempt: seven or eight diamonds, no five-card major"
+    },
+    "open_4h.length_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "4H: Preempt: eight hearts"
+    },
+    "open_4s.length_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "4S: Preempt: eight spades"
+    },
+    "open_5c.length_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "5C: Preempt: eight clubs"
+    },
+    "open_5c_9.length_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "5C: Preempt: nine or more clubs"
+    },
+    "open_5d.length_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "5D: Preempt: eight diamonds"
+    },
+    "open_5d_9.length_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "5D: Preempt: nine or more diamonds"
+    },
+    "second_call.invitational_raise.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "4C: Invitational raise"
+    },
+    "second_call.natural.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "4C: Invitational raise"
+    },
+    "second_call.natural_17.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "4C: Natural, forcing: 6+ clubs, 17+"
+    },
+    "second_call.natural_19.hcp_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "4D: Natural, forcing: 6+ diamonds, 19+"
+    },
+    "second_call.preemptive_raise.hcp_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "4C: Preemptive raise"
+    },
+    "weak_two_responses.later.suit_asks_doubleton.hcp_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "3y: Six-card suit, 19+: forcing, asks for a doubleton"
+    },
+    "weak_two_responses.maximum_ak_suit.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "3C: Feature: the club ace or king, maximum"
+    },
+    "weak_two_responses.minimum_nothing_outside.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3t: Minimum, or nothing outside the suit"
+    },
+    "weak_two_responses.second_call.asks_how_good.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2N: Asks: how good is the weak two?"
+    },
+    "weak_two_responses.second_call.asks_how_good_18.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "5x: Game in diamonds: three-card support, 18-20"
+    },
+    "weak_two_responses.second_call.cue_bid_help.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "cheapest(y): Cue bid: 17+, help in diamonds, asks for a stopper in {y}"
+    },
+    "weak_two_responses.second_call.natural.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2N: Asks: how good is the weak two?"
+    },
+    "weak_two_responses.second_call.natural_14.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2N: Asks: how good is the weak two?"
+    },
+    "weak_two_responses.second_call.natural_16.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3C: Natural, forcing: 5+ clubs, 16+"
+    },
+    "weak_two_responses.second_call.game_over_double.hcp_min": {
+     "value": 15,
+     "min": 14,
+     "max": 17,
+     "kind": "agreement",
+     "desc": "4M over 2M (X): game with three or more trumps, 15+ HCP (Rick 2026-12-08)"
+    },
+    "weak_two_responses.second_call.game_over_double.ask_hcp_min": {
+     "value": 17,
+     "min": 16,
+     "max": 20,
+     "kind": "agreement",
+     "desc": "4M over 2M (X): from here the 2NT ask instead, unless a five-card side major rules it out"
+    },
+    "weak_two_responses.second_call.natural_20.hcp_min": {
+     "value": 20,
+     "kind": "agreement",
+     "desc": "4x: Game in the fit"
+    },
+    "weak_two_responses.second_call.preemptive_raise_support.hcp_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3x: Preemptive raise: four-card support"
+    },
+    "weak_two_responses.second_call.preemptive_raise_support.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "3x: Preemptive raise: four-card support"
+    },
+    "weak_two_responses.second_call.preemptive_raise_trumps.hcp_max": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "4x: Preemptive game raise: four trumps and a singleton"
+    },
+    "weak_two_responses.second_call.support.hcp_max": {
+     "value": 20,
+     "kind": "agreement",
+     "desc": "5x: Game in diamonds: three-card support, 18-20"
+    },
+    "weak_two_responses.weak_suit.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "4t: Doubt about 3NT: 15-16"
+    }
+   },
+   "rebids": {
+    "raise_on_hcp": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Opener's raise of a one-level response on HCP plus length (2y to 14, 3M 15-17, 4M 18, or 17 and 19 support points) instead of support points"
+    },
+    "jump_rebid_on_hcp": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Opener's jump rebid of his suit: 15-18 HCP instead of 16-18 suit points"
+    },
+    "after_1c_1d": {
+     "value": "walsh",
+     "options": [
+      "walsh",
+      "up_the_line",
+      "walsh_12_17"
+     ],
+     "kind": "switch",
+     "desc": "1C-1D rebids with Walsh on: walsh (1NT 12-14 may hold a four-card major), up_the_line (a four-card major first), walsh_12_17 (1NT 12-17 without both majors, 1H with both, a jump shift from 18 HCP)"
+    },
+    "after_1d_1m.nt_12_13": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1D-1M: balanced 1NT is 12-13 with four clubs (14 rebids 2C) instead of 12-14"
+    },
+    "major_game.seven_13": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Opener's 4M rebid with a six-card major: seven and 13+, or six and 19+ HCP, instead of 19+ total points"
+    },
+    "after_major_raise.on_hcp": {
+     "value": false,
+     "kind": "switch",
+     "desc": "After 1M-2M: opener's pass, try and game, and responder's answer to the try, on HCP and shape instead of total and support points"
+    },
+    "after_overcall.spades_before_nt": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1x (overcall) 1H: four spades bid 1S before a 12-14 notrump rebid"
+    },
+    "after_1s_1nt.jump_shift_hearts_min": {
+     "value": 19,
+     "min": 15,
+     "max": 22,
+     "kind": "agreement",
+     "desc": "1S-1NT-3H jump shift: suit points from"
+    },
+    "after_1m_1nt.jump_shift_minor_min": {
+     "value": 19,
+     "min": 15,
+     "max": 22,
+     "kind": "agreement",
+     "desc": "1M-1NT-3m jump shift: suit points from"
+    },
+    "after_1m_1nt.jump_shift_priority": {
+     "value": 0,
+     "min": -5,
+     "max": 5,
+     "kind": "switch",
+     "desc": "1M-1NT jump shifts: rank against the other rebids (1: ahead of a two-level rebid)"
+    },
+    "after_1s_1nt.majors_55_game": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1S-1NT-4H: five-five in the majors with 16+ HCP"
+    },
+    "two_over_one.new_suit_extras_min": {
+     "value": 16,
+     "min": 12,
+     "max": 18,
+     "kind": "agreement",
+     "desc": "1M-2x: a new suit at the three level (1S-2D-3C, 1S-2H-3m) in the styles where it shows extras (Lawrence, Schuler): suit points from"
+    },
+    "responder.raise_minor_on_7": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Responder raises opener's rebid six-card minor to three with 7-9 and three trumps"
+    },
+    "responder.nt_game_after_own_bid": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Responder's 3NT by the 25-point count opposite a notrump rebid only after a bid of his own"
+    },
+    "after_1m_1nt_2nt.club_stop": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1M-1NT-2NT-3C is not game forcing (it may stop in 3D)"
+    },
+    "impossible_2s.five_card_minor": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1H-1NT-2m-2S (Impossible 2S): five or more of the minor"
+    },
+    "nmf.off_after_minor_rebid": {
+     "value": false,
+     "kind": "switch",
+     "desc": "New Minor Forcing after opener's minor rebid (1m-1M-2m) is off: the new suit is natural"
+    },
+    "after_1c_1d.no_walsh_1nt": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1C-1D with Walsh on and a strong notrump: a four-card major up the line instead of the 1NT that may hold one"
+    },
+    "after_1m_1nt.two_nt_17_18": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1M-1NT-2NT: 17-18 with exactly five of the major, semi-balanced (and responder's answers), instead of 18-19 balanced"
+    },
+    "jump_shift.suit_points_min": {
+     "value": 19,
+     "min": 16,
+     "max": 22,
+     "kind": "agreement",
+     "desc": "Opener's jump shift after a one-level response: suit points from"
+    },
+    "reverse.suit_points_min": {
+     "value": 17,
+     "min": 15,
+     "max": 19,
+     "kind": "agreement",
+     "desc": "Opener's reverse: suit points from"
+    },
+    "new_suit.suit_points_max": {
+     "value": 18,
+     "min": 15,
+     "max": 21,
+     "kind": "agreement",
+     "desc": "Opener's non-jump new suit (not a reverse): suit points up to"
+    },
+    "jump_rebid.suit_points_min": {
+     "value": 16,
+     "min": 14,
+     "max": 18,
+     "kind": "agreement",
+     "desc": "Opener's jump rebid of his suit: suit points from"
+    },
+    "jump_rebid.suit_points_max": {
+     "value": 18,
+     "min": 16,
+     "max": 21,
+     "kind": "agreement",
+     "desc": "Opener's jump rebid of his suit: suit points up to"
+    },
+    "opener.invitation.suit_points_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3x: Invitation: six or more {x}, 16-18"
+    },
+    "opener.invitation.suit_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3x: Invitation: six or more {x}, 16-18"
+    },
+    "opener.later.band.suit_points_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2x: Six or more {x}"
+    },
+    "opener.later.fit.hcp_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "2N: 16-18, no fit for {M}"
+    },
+    "opener.later.fit.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "1N: Minimum, no fit for {M}"
+    },
+    "opener.later.fit_minimum.total_points_max": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2N: No fit, minimum, balanced"
+    },
+    "opener.later.jump_raise.support_points_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3M: Jump raise: 4+ {M}, 16-18"
+    },
+    "opener.later.jump_raise.support_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2M: Raise: 4+ {M}, minimum"
+    },
+    "opener.later.stopper.hcp_max": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "cheapest(N): 18-19 balanced with a stopper in {y}"
+    },
+    "opener.later.stopper_invites.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "2N: 17-18 with a stopper in {y}: invites"
+    },
+    "opener.later.top_rebid_slam.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3H: Minimum: three-card fit agreed"
+    },
+    "opener.rebid.band.hcp_max": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "2N: 18-19 HCP, balanced"
+    },
+    "opener.rebid.band.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "1N: 12-14 HCP, balanced"
+    },
+    "opener.rebid.band.total_points_max": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "3C: Four or more clubs, five or more diamonds, 13-19"
+    },
+    "opener.rebid.band.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2C: Five or more clubs and diamonds, 13-17"
+    },
+    "opener.rebid.band_14.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "1N: 12-13 HCP, balanced"
+    },
+    "opener.rebid.band_15.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3x: Jump rebid: 6+ {x}, 15-18"
+    },
+    "opener.rebid.band_17.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "3y: Jump raise: 4+ {y}, 15-17"
+    },
+    "opener.rebid.band_18.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3y: Jump raise: 4+ {y}, 15-17"
+    },
+    "opener.rebid.cue_bid.suit_points_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "cheapest(y): Cue bid: 18+, forcing to game"
+    },
+    "opener.rebid.cue_bid_19.suit_points_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "2x: Rebids {x}: 5+"
+    },
+    "opener.rebid.invitation_try.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3M: Invitation: game try in {M}"
+    },
+    "opener.rebid.invitation_try.support_points_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "3x: Invitation: game try in {x}"
+    },
+    "opener.rebid.invitation_try_fit.points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "cheapest(x): Invitation: game try with the fit"
+    },
+    "opener.rebid.jump.total_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "1S: Four spades, 11-15"
+    },
+    "opener.rebid.jump_raise.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2y: Raise: 4+ {y}, minimum"
+    },
+    "opener.rebid.jump_raise.support_points_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3y: Jump raise: 4+ {y}, 16-18"
+    },
+    "opener.rebid.jump_raise.support_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2y: Raise: 4+ {y}, minimum"
+    },
+    "opener.rebid.jump_rebid.suit_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2x: Rebids {x}: 6+, minimum"
+    },
+    "opener.rebid.raise_extras.support_points_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "cheapest(z): Raise: three or more {z}"
+    },
+    "opener.rebid.reverse_longer.hcp_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "3x: Jump rebid: 6+ {x}, 15-18"
+    },
+    "opener.rebid.reverse_longer.suit_points_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "2S: Reverse: 4+ spades, longer hearts, 17+"
+    },
+    "opener.rebid.reverse_longer.total_points_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "2H: Reverse: four or more hearts, longer {m}, 19+, forcing to game"
+    },
+    "opener.rebid.stopper.hcp_max": {
+     "value": 21,
+     "kind": "agreement",
+     "desc": "3N: 19-21 with a stopper in {y}"
+    },
+    "opener.rebid.stopper.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "cheapest(N): 13-16 balanced with a stopper in {y}"
+    },
+    "opener.rebid.strong_longer.total_points_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3D: Strong: four or more diamonds, longer clubs, 18+, forcing to game"
+    },
+    "opener.second_call.band.suit_points_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "cheapest(S): Five or more spades, 14+"
+    },
+    "opener.second_call.rebids.suit_points_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "cheapest(x): Rebids {x}: six or more, 17+"
+    },
+    "opener.second_call.rebids_extras.suit_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "cheapest(x): Rebids {x}: six or more, extras"
+    },
+    "opener.second_call.rebids_extras_15.suit_points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "cheapest(x): Rebids {x}: six or more, extras"
+    },
+    "opener.second_call.reopening_double_short.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "X: Reopening double: short in {y}, support for the other suits"
+    },
+    "opener.second_call.reopening_double_short_16.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "X: Reopening double: short in {y}, support for the other suits"
+    },
+    "opener.second_call.stopper.hcp_max": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "cheapest(N): 18-19 balanced with a stopper in {y}"
+    },
+    "opener.second_call.stopper.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "cheapest(N): 18-19 balanced with a stopper in {y}"
+    },
+    "checkback.heart_fit.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "4H: Game in the heart fit"
+    },
+    "checkback.invitational_heart_fit.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3H: Invitational, heart fit"
+    },
+    "checkback.later.checkback_invitational_better.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2C: Checkback: invitational or better, asks about the majors"
+    },
+    "gazzilli.band.hcp_min": {
+     "value": 21,
+     "kind": "agreement",
+     "desc": "3M: Invites with six or more {M}: 19-20"
+    },
+    "gazzilli.define_gazzilli_strong.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "2N: Gazzilli: 16-17, balanced"
+    },
+    "gazzilli.gazzilli.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2M: Gazzilli: the natural minimum, four or more clubs"
+    },
+    "gazzilli.gazzilli_20.hcp_min": {
+     "value": 20,
+     "kind": "agreement",
+     "desc": "3N: Gazzilli: 20-21, balanced"
+    },
+    "gazzilli.gazzilli_asks.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2D: Gazzilli: 8+, asks"
+    },
+    "gazzilli.invites.hcp_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "3M: Invites with six or more {M}: 19-20"
+    },
+    "gazzilli.later.band.total_points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "4M: Game in {M}: two or more and 9+"
+    },
+    "gazzilli.later.fit.total_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3N: No fit for {M}, 10+"
+    },
+    "gazzilli.later.fit_11.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2N: No fit for {M}, 8-10"
+    },
+    "gazzilli.later.gazzilli.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2S: Gazzilli: 16+, four or more spades"
+    },
+    "gazzilli.later.opposite_minimum.total_points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "4M: Game opposite a minimum: 12+ with two or more {M}"
+    },
+    "gazzilli.rebid.band.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3x: Five-five, 13-15: {M} and {x}"
+    },
+    "gazzilli.rebid.gazzilli.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2C: Gazzilli: 11-15 with four or more clubs, or any 16+"
+    },
+    "ingberman.later.band.total_points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "4y: Game"
+    },
+    "ingberman.later.band_9.total_points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "2N: Ingberman: weak, relay to 3♣"
+    },
+    "ingberman.later.fit.hcp_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "3N: 19+, no fit"
+    },
+    "ingberman.later.round.total_points_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2y: Five or more {y}, forcing one round"
+    },
+    "new_minor_forcing.later.maximum_invites.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "3H: Four hearts, a maximum: invites"
+    },
+    "new_minor_forcing.later.natural.total_points_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2H: Natural: 4+ hearts, 5+ spades, not forcing"
+    },
+    "new_minor_forcing.later.new_minor_asks.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3C: New Minor Forcing: game forcing, asks for three-card support"
+    },
+    "xyz.later.invitational.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2y: Invitational: five {y}"
+    },
+    "xyz.later.invitational_raise.support_points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3z: Invitational raise: four {z}"
+    },
+    "xyz.later.invitational_raise.support_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3z: Invitational raise: four {z}"
+    },
+    "xyz.later.xyz_artificial_force.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2D: XYZ: artificial game force"
+    },
+    "fourth_suit_forcing.later.fourth_suit.total_points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "cheapest(w): Fourth suit forcing: 12+"
+    },
+    "fourth_suit_forcing.later.fourth_suit_level.total_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "cheapest(w): Fourth suit forcing at the three level: game values"
+    },
+    "fourth_suit_forcing.later.fourth_suit_values.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "cheapest(w): Fourth suit forcing: game values"
+    },
+    "nmf_after_2nt.later.new_minor_other.total_points_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3D: New Minor Forcing: three {M}? four of the other major?"
+    },
+    "responder.band.hcp_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "cheapest(M): Four or more {M}, up to 11"
+    },
+    "responder.cue_bid_stopper.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "cheapest(y): Cue bid: 10+, no stopper in {y}, forcing to game"
+    },
+    "responder.invitational_stopper.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2N: Invitational: 8-9 with a stopper in {y}"
+    },
+    "responder.later.band.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "cheapest(z): Six or more {z}, 9+"
+    },
+    "responder.later.band.total_points_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "3H: Four hearts, five or more diamonds, forcing"
+    },
+    "responder.later.band_8.total_points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2C: 5+ clubs, 8-10"
+    },
+    "responder.later.choose.total_points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "3M: Five {M}, forcing: choose 3NT or 4{M}"
+    },
+    "responder.later.cue_bid_heart.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3H: Invitational: six or more hearts, 10-12"
+    },
+    "responder.later.cue_bid_stopper.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "cheapest(y): Cue bid: 12+, no stopper in {y}, forcing to game"
+    },
+    "responder.later.cue_bid_stopper.points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "cheapest(z): Raise: an eight-card fit in {z}, 11-12"
+    },
+    "responder.later.cue_bid_stopper.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3x: Raise: 2+ {x}, 10-12"
+    },
+    "responder.later.fit.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "2N: Game forcing, no fit: 12-14 or 18+"
+    },
+    "responder.later.invitational.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3H: Invitational: six or more hearts, 10-12"
+    },
+    "responder.later.invitational.suit_points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3x: Invitational: 6+ {x}, 11-12"
+    },
+    "responder.later.invitational.suit_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3x: Invitational: 6+ {x}, 11-12"
+    },
+    "responder.later.invitational.support_points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3M: Invitational: 11-12"
+    },
+    "responder.later.invitational.support_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3M: Invitational: 11-12"
+    },
+    "responder.later.invitational.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1N: 6-10, no fit"
+    },
+    "responder.later.invitational_11.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2x: Preference: two {x}, or three with a weak raise (5-7 support points)"
+    },
+    "responder.later.invitational_raise.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "3x: Invitational raise: 2+ {x}, 8-10"
+    },
+    "responder.later.limit_raise_support.support_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3M: Limit raise: three-card support, 10-12"
+    },
+    "responder.later.natural.total_points_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3x: Raise: 3+ {x}, 7-9"
+    },
+    "responder.later.new_suit.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "cheapest(z): New suit: 4+ {z}, game forcing"
+    },
+    "responder.later.preference_weak_raise.support_points_max": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3S: Four spades, a minimum"
+    },
+    "responder.later.quantitative_invites.hcp_max": {
+     "value": 20,
+     "kind": "agreement",
+     "desc": "4N: Quantitative: 18-20, invites 6NT"
+    },
+    "responder.later.raise.total_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3x: Raise: 2+ {x}, 10-12"
+    },
+    "responder.later.raise_fit.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "cheapest(z): Raise: an eight-card fit in {z}, 11-12"
+    },
+    "responder.later.raise_slam_interest.total_points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "4z: Raise: 4+ {z}, no slam interest"
+    },
+    "responder.later.stopper_looking.total_points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3M: Six or more {M}, slam interest"
+    },
+    "responder.later.support_slam_interest.support_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3M: Support for {M}, slam interest: forcing"
+    },
+    "responder.rebid.cue_bid_stopper.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "cheapest(x): Back to partner's suit: three or more, 10-11"
+    },
+    "responder.rebid.preference_partner_s.total_points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "cheapest(x): Preference to partner's suit with 11-12"
+    },
+    "responder.rebid.preference_partner_s.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "cheapest(x): Preference to partner's suit with 11-12"
+    },
+    "responder.slam_interest.hcp_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "2N: A stopper in {y}, a minimum"
+    }
+   },
+   "responses": {
+    "two_over_one.hcp_only": {
+     "value": false,
+     "kind": "switch",
+     "desc": "A 2/1 game-force response: 13+ HCP instead of 12 HCP and 13 points"
+    },
+    "raises_on_hcp": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Responder's major raises (2M, 4M, the fit-showing new suit, raising before a 2/1) on HCP and shape, tens counting nothing, instead of support points"
+    },
+    "limit_raise": {
+     "value": "support_points",
+     "options": [
+      "support_points",
+      "four_trumps",
+      "hcp_shape"
+     ],
+     "kind": "switch",
+     "desc": "1M-3M limit raise: support_points (11-12, or 10 with four and shortness), four_trumps (10-12 with four; three-card limit raises bid 1NT first), hcp_shape (three trumps 11-12 flat or 9-11 short, four trumps 9-10)"
+    },
+    "one_nt.weak_three_card_raise": {
+     "value": true,
+     "kind": "switch",
+     "desc": "1M-1NT may hold a weak three-card raise (up to 7 support points, not by a passed hand)"
+    },
+    "single_raise.constructive_2_1": {
+     "value": true,
+     "kind": "switch",
+     "desc": "On a 2/1 card the single raise with three trumps is constructive (8+ support points)"
+    },
+    "over_1s.two_hearts_on_10": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1S-2H outside a 2/1 game force: five hearts and 10 HCP are enough"
+    },
+    "soloway.hcp_16": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Soloway jump shifts: every type has 16+ HCP"
+    },
+    "inverted_minors.later.band.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3N: Game values"
+    },
+    "inverted_minors.later.band_15.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3N: Game"
+    },
+    "inverted_minors.later.heart_stopper.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3N: A heart stopper"
+    },
+    "inverted_minors.later.values.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3N: Game values"
+    },
+    "inverted_minors.later.values_13.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "5C: Game values"
+    },
+    "inverted_minors.rebid.extras_shape_heart.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2N: 12-14 balanced"
+    },
+    "inverted_minors.rebid.opposite_weak_raise.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3N: Game opposite the weak raise: 18+, balanced"
+    },
+    "inverted_minors.rebid.slam_try_extras.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "4C: Slam try, extras and a fit"
+    },
+    "inverted_minors.rebid.splinter_heart_shortness.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3H: Splinter: heart shortness, four clubs"
+    },
+    "inverted_minors.second_call.inverted_raise_major.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2m: Inverted raise: 10+, 4+ {m}, no 4-card major, forcing"
+    },
+    "inverted_minors.second_call.weak_raise_major.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "3m: Weak raise: 5-9, 5+ {m}, no 4-card major"
+    },
+    "second_call.band.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2H: 11+ points, 5+ hearts"
+    },
+    "second_call.band.suit_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2C: 11+ points, 4+ clubs"
+    },
+    "second_call.band.support_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2C: 11+ points, 4+ clubs"
+    },
+    "second_call.band.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2C: 11+ points, 4+ clubs"
+    },
+    "second_call.band_11.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1M-1NT up to 10 HCP and the 1M-3M (hcp_shape) three-card limit raise from 11 (responses.bid)"
+    },
+    "second_call.band_13.support_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3H: Limit raise: 11-12 support points, 3+ hearts"
+    },
+    "second_call.heart_fit_weak.points_max": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "1N: Forcing 1NT: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades"
+    },
+    "second_call.invitational_jump_shift.total_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3C: Invitational jump shift: 10-12 points, 6+ clubs"
+    },
+    "second_call.limit_raise_invitational.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "2M: Raise: 3+ {M}"
+    },
+    "second_call.limit_raise_invitational.support_points_max": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3M: Limit raise: 3+ {M}, invitational"
+    },
+    "second_call.limit_raise_spades_first.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "1H-3H limit raise (hcp_shape) with four spades: up to this minus one; from it, 1S first (responses.bid)"
+    },
+    "second_call.limit_raise_major.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3m: Limit raise: 10-12 HCP, 5+ {m}, no 4-card major"
+    },
+    "second_call.limit_raise_support.support_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "1N: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades"
+    },
+    "second_call.major.total_points_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "3N: 16-17, balanced, no 4-card major"
+    },
+    "second_call.major.total_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3N: 13-15, balanced, no 4-card major"
+    },
+    "second_call.over.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "1D: Walsh: 4+ diamonds, no 4-card major unless 12+ HCP"
+    },
+    "second_call.over.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2C: Two over one, game forcing: 4+ clubs"
+    },
+    "second_call.over_13.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2C: Two over one, game forcing: 4+ clubs"
+    },
+    "second_call.preemptive_raise_weak.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "4M: Preemptive raise: 5+ {M}, weak"
+    },
+    "second_call.raise.support_points_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2M: Raise: 3+ {M}"
+    },
+    "second_call.raise.support_points_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2M: Raise: 3+ {M}"
+    },
+    "second_call.raise.tp_m_max": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2M: Raise: 3+ {M}"
+    },
+    "second_call.raise_8.support_points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "1N: Forcing 1NT: {resp_min}-12 HCP, no heart fit or a weak three-card raise, no 4 spades"
+    },
+    "second_call.strong_jump_shift.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2D: Strong jump shift: 15+, 5+ diamonds"
+    },
+    "second_call.weak_jump_shift.hcp_max": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "3C: Weak jump shift: 7+ clubs, 2-6 HCP"
+    },
+    "second_call.weak_jump_shift.hcp_min": {
+     "value": 2,
+     "kind": "agreement",
+     "desc": "3C: Weak jump shift: 7+ clubs, 2-6 HCP"
+    },
+    "second_call.weak_jump_shift.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3C: Weak jump shift: 7+ clubs, 2-6 HCP"
+    },
+    "transfer_walsh.band.hcp_max": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "1N: 12-14 HCP, balanced, not three {M}"
+    },
+    "transfer_walsh.band.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "1N: 12-14 HCP, balanced, not three {M}"
+    },
+    "transfer_walsh.band.suit_points_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "1S: 4+ spades, not three hearts"
+    },
+    "transfer_walsh.band.suit_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2C: 6+ clubs, minimum, not three {M}"
+    },
+    "transfer_walsh.band_18.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "2N: 18-19 HCP, balanced, not three {M}"
+    },
+    "transfer_walsh.band_19.hcp_max": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "2N: 18-19 HCP, balanced, not three {M}"
+    },
+    "transfer_walsh.band_21.hcp_max": {
+     "value": 21,
+     "kind": "agreement",
+     "desc": "3N: 18-21 with six or more clubs, not three {M}"
+    },
+    "transfer_walsh.later.band.hcp_max": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "2N: 18-19, balanced"
+    },
+    "transfer_walsh.later.band.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "2N: 18-19, balanced"
+    },
+    "transfer_walsh.later.band.support_points_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3S: Four spades, 16-18"
+    },
+    "transfer_walsh.later.band.support_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2S: Four spades, minimum"
+    },
+    "transfer_walsh.later.band.total_points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2H: Four or more hearts as well, 8-10"
+    },
+    "transfer_walsh.later.fit_minimum_reverse.hcp_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "2N: No fit, minimum reverse"
+    },
+    "transfer_walsh.later.force_longer.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2N: Invitational: 11-12"
+    },
+    "transfer_walsh.later.invitational.points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3H: Invitational: five or more hearts, 11-12"
+    },
+    "transfer_walsh.later.invitational.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3H: Invitational: five or more hearts, 11-12"
+    },
+    "transfer_walsh.later.invitational.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2N: Invitational: 11-12"
+    },
+    "transfer_walsh.later.invitational_raise.support_points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3S: Invitational raise: four spades"
+    },
+    "transfer_walsh.later.invitational_raise.support_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3S: Invitational raise: four spades"
+    },
+    "transfer_walsh.later.minimum.hcp_max": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "1N: Minimum, no four spades"
+    },
+    "transfer_walsh.later.minimum.suit_points_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2H: Four hearts, minimum"
+    },
+    "transfer_walsh.later.weak.length_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2H: Weak: six or more hearts"
+    },
+    "transfer_walsh.raise.support_points_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "2M: Raise: four {M}, 16-18"
+    },
+    "transfer_walsh.raise.support_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2M: Raise: four {M}, 16-18"
+    },
+    "transfer_walsh.reverse_longer.suit_points_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "2H: Reverse: 4+ hearts, longer clubs, 17+, not three spades"
+    },
+    "transfer_walsh.second_call.transfer_walsh_major.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "1D: Transfer: 4+ hearts, 6+ HCP"
+    },
+    "weak_jump_shift.later.maximum_feature.hcp_min": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "3z: Maximum: 4-5, a feature in {z}"
+    },
+    "weak_jump_shift.rebid.new_suit.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "cheapest(z): New suit: 4+ {z}, 17+, forcing"
+    },
+    "weak_jump_shift.rebid.raise_invitational.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3y: Raise: 3+ {y}, 16-17, invitational"
+    },
+    "weak_jump_shift.rebid.rebids.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3y: Raise: 3+ {y}, 16-17, invitational"
+    },
+    "second_call.invitational_jump_shift.hcp_only": {
+     "value": false,
+     "kind": "switch",
+     "desc": "3m/3H invitational jump shift on 10-12 HCP with a six- or seven-card suit, not total points (BBA)"
+    }
+   },
+   "competitive": {
+    "after_double.truscott_minor": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1m (X) 2NT: Truscott (a limit raise or better, five of the minor) even without Jordan over a minor"
+    },
+    "after_double.splinters": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1M (X): double jumps in a new suit are splinters (four trumps, 10-15); 1H (X) 3S is no preempt"
+    },
+    "nt_overcall.semibalanced": {
+     "value": false,
+     "kind": "switch",
+     "desc": "The 1NT overcall: balanced or semi-balanced (a five-card major will do) instead of balanced without one"
+    },
+    "cappelletti.hcp_10": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Cappelletti: every bid has 10+ HCP, 2D is 5-5 in the majors, 2NT 5-5 minors with 10+, the one-suiter up to 18"
+    },
+    "jordan.three_trumps": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Jordan 2NT over their takeout double of 1M: three trumps will do"
+    },
+    "after_interference.rebid.band.hcp_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "jump(x): Six cards in {x}, 16-18"
+    },
+    "after_interference.rebid.band.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "cheapest(x): Six or more {x}, 13+"
+    },
+    "after_interference.rebid.band.support_points_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "jump(S): Four spades, 16-18"
+    },
+    "after_interference.rebid.band.support_points_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "cheapest(S): Four spades, 14+ total points"
+    },
+    "after_interference.rebid.band_16.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "cheapest(x): Rebids {x}: six or more, minimum"
+    },
+    "after_interference.rebid.band_16.support_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "cheapest(S): Four spades, minimum"
+    },
+    "after_interference.rebid.cue_bid.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "cheapest(y): Cue bid: 17+, forcing to game"
+    },
+    "after_interference.rebid.raise.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3z: Raise: three or more {z}, 15+"
+    },
+    "after_interference.rebid.stopper.hcp_max": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "cheapest(N): 12-14 balanced with a stopper in {y}"
+    },
+    "after_interference.rebid.stopper.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "cheapest(N): 14+ balanced with a stopper in {y}"
+    },
+    "after_interference.rebid.stopper_18.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "jump(N): 18-19 balanced with a stopper in {y}"
+    },
+    "after_interference.rebid.stopper_19.hcp_max": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "jump(N): 18-19 balanced with a stopper in {y}"
+    },
+    "after_interference.second_call.band.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "cheapest(C): 8-12 total points, five or more clubs, not forcing"
+    },
+    "after_interference.second_call.band.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2x: Raise: 6-9 total points, support for partner's suit"
+    },
+    "after_interference.second_call.band_15.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "jump(S): 15+ total points, six or more spades: forcing to game"
+    },
+    "after_interference.second_call.band_6.points_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "X: Negative double: 6+ total points, the unbid suits"
+    },
+    "after_interference.second_call.band_8.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "1N: 8-10 total points, balanced, a stopper in {y}"
+    },
+    "after_interference.second_call.cue_bid_limit.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1N: 8-10 total points, balanced, a stopper in {y}"
+    },
+    "after_interference.second_call.free_bid_good.points_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2C: Free bid: a good five or more clubs, 9-11, not forcing"
+    },
+    "after_interference.second_call.free_bid_good.points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "2C: Free bid: a good five or more clubs, 9-11, not forcing"
+    },
+    "after_interference.second_call.preempt.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3S: Preemptive jump: seven or more spades, 3-8 HCP"
+    },
+    "after_interference.second_call.preemptive_raise.points_min": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "3D: Preemptive raise: five or more diamonds, 4-9 total points"
+    },
+    "after_interference.second_call.redouble.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "cheapest(S): 6-9 total points, four or more spades, or 10-11 with five"
+    },
+    "after_interference.second_call.redouble_8.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "X: Negative double: 6+ total points, the unbid suits"
+    },
+    "after_interference.second_call.splinter_singleton_void.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3S: Splinter: four or more {M}, a singleton or void in spades, 10-15"
+    },
+    "after_interference.second_call.splinter_singleton_void.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2N: Truscott 2NT: limit raise or better, five or more {x}"
+    },
+    "after_interference.second_call.stopper.points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2N: 11-12 total points, balanced, a stopper in {y}"
+    },
+    "after_interference.second_call.weak_jump_shift.hcp_max": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "jump(S): Weak jump shift: seven or more spades, 3-8 HCP"
+    },
+    "after_interference.second_call.weak_jump_shift.hcp_min": {
+     "value": 2,
+     "kind": "agreement",
+     "desc": "jump(S): Weak jump shift: six or more spades, 2-7 HCP"
+    },
+    "after_interference.second_call.weak_jump_shift_3.hcp_min": {
+     "value": 3,
+     "kind": "agreement",
+     "desc": "jump(S): Weak jump shift: seven or more spades, 3-8 HCP"
+    },
+    "after_interference.second_call.weak_jump_shift_5.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "X: Negative double: 6+ total points, the unbid suits"
+    },
+    "overcalls.two_suited.direct.jump_cue_bid.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3m: Jump cue bid: five or more in each major, preemptive"
+    },
+    "overcalls.two_suited.direct.michaels_each_major.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2m: Michaels: five or more in each major"
+    },
+    "overcalls.two_suited.direct.michaels_minor.hcp_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "2m: Michaels: five or more in each major"
+    },
+    "overcalls.two_suited.direct.michaels_minor.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2m: Michaels: five or more in each major, weak or 16+"
+    },
+    "overcalls.two_suited.direct.michaels_minor.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2m: Michaels: five or more in each major, 10-17"
+    },
+    "overcalls.two_suited.direct.michaels_minor_13.points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3x: Michaels: five or more in each major"
+    },
+    "overcalls.two_suited.direct.michaels_minor_values.points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "4x: Michaels: both majors, game values"
+    },
+    "overcalls.two_suited.direct.michaels_minor_weak.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2m: Michaels: five or more in each major, weak or 16+"
+    },
+    "overcalls.two_suited.direct.unusual.points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "2m: Michaels: five or more in each major"
+    },
+    "overcalls.two_suited.direct.unusual_suits_they.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2N: Unusual 2NT: five-five in the two suits they have not bid"
+    },
+    "overcalls.two_suited.direct.unusual_unbid_suits.hcp_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "1N: Unusual 1NT: diamonds and hearts, five-four or better"
+    },
+    "overcalls.two_suited.direct.over_game.hcp_min": {
+     "value": 17,
+     "min": 14,
+     "max": 22,
+     "kind": "judgment",
+     "desc": "Over their 1H-4H: a six-five with five or more spades bids 4S from this HCP"
+    },
+    "overcalls.two_suited.direct.over_game.losers_max": {
+     "value": 3,
+     "min": 2,
+     "max": 6,
+     "kind": "judgment",
+     "desc": "Over their 1H-4H: a six-five with five or more spades bids 4S with this many losers or fewer, whatever the HCP"
+    },
+    "overcalls.two_suited.direct.over_game_mid.hcp_min": {
+     "value": 15,
+     "min": 12,
+     "max": 20,
+     "kind": "judgment",
+     "desc": "Over their 1H-4H: a six-five with five or more spades bids 4S from this HCP with over_game_mid.losers_max losers"
+    },
+    "overcalls.two_suited.direct.over_game_mid.losers_max": {
+     "value": 4,
+     "min": 2,
+     "max": 6,
+     "kind": "judgment",
+     "desc": "Over their 1H-4H: the losers the over_game_mid.hcp_min arm allows"
+    },
+    "overcalls.two_suited.later.invites_partner_s.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "4m: Invites game in partner's minor: 10-12, three-card support"
+    },
+    "overcalls.two_suited.later.maximum_my_minor.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "4m: Invites game in partner's minor: 10-12, three-card support"
+    },
+    "overcalls.two_suited.later.strong_suiter_invites.hcp_max": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3y: Strong two-suiter: invites game"
+    },
+    "overcalls.two_suited.later.strong_suiter_invites.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3y: Strong two-suiter: invites game"
+    },
+    "overcalls.two_suited.later.strong_game.hcp_min": {
+     "value": 17,
+     "min": 14,
+     "max": 20,
+     "kind": "judgment",
+     "desc": "Michaels / Unusual 2NT bidder over a simple preference: bids the game (4M, or 3NT with their suit held) from this HCP"
+    },
+    "overcalls.two_suited.later.strong_game.losers_max": {
+     "value": 4,
+     "min": 2,
+     "max": 6,
+     "kind": "judgment",
+     "desc": "Michaels / Unusual 2NT bidder over a simple preference: with six-five, bids game in the major with this many losers or fewer, whatever the HCP"
+    },
+    "overcalls.two_suited.later.strong_minor_game.losers_max": {
+     "value": 3,
+     "min": 1,
+     "max": 5,
+     "kind": "judgment",
+     "desc": "Unusual 2NT bidder over a minor preference: with six-five, bids five of the minor with this many losers or fewer"
+    },
+    "overcalls.two_suited.rebid.cue_bid_heart.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3S: Cue bid: a heart raise, 12+, game interest"
+    },
+    "overcalls.two_suited.rebid.cue_bid_slam.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3m: Cue bid: 16+, game or slam interest"
+    },
+    "overcalls.two_suited.rebid.jump_preference_invitational.hcp_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3H: Jump preference: invitational, 10-12 with three hearts"
+    },
+    "overcalls.two_suited.rebid.jump_preference_invitational.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3H: Jump preference: invitational, 10-12 with three hearts"
+    },
+    "overcalls.two_suited.second_call.cue_bid.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2S: Cue bid: five or more diamonds, 12+, forcing"
+    },
+    "overcalls.two_suited.second_call.cue_bid_force.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2N: 11-12, spades held, no fit"
+    },
+    "overcalls.two_suited.second_call.cue_bid_limit.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2S: Cue bid: limit raise or better in hearts"
+    },
+    "overcalls.two_suited.second_call.cue_bid_limit_11.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2H: Cue bid: limit raise or better in {m}"
+    },
+    "overcalls.two_suited.second_call.cue_bid_slam.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3M: Cue bid: 16+, game or slam interest"
+    },
+    "overcalls.two_suited.second_call.invitational.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2N: 11-12, spades held, no fit"
+    },
+    "overcalls.two_suited.second_call.natural.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "4H: Game in hearts: weak with four, or 12-15"
+    },
+    "overcalls.two_suited.second_call.natural.points_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3S: Natural: five or more spades, 7-10"
+    },
+    "overcalls.two_suited.second_call.natural_8.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2D: Natural: five or more diamonds, 8+"
+    },
+    "overcalls.two_suited.second_call.preemptive.hcp_max": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "4C: Preemptive: four or more clubs, up to 8"
+    },
+    "vs_preempts.direct.balancing.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "cheapest(S): Balancing: five or more spades"
+    },
+    "vs_preempts.direct.balancing_9.points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "cheapest(S): Balancing: five or more spades"
+    },
+    "vs_preempts.direct.band.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "cheapest(D): Five or more diamonds, 15+"
+    },
+    "vs_preempts.direct.band_16.points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "cheapest(D): Five or more diamonds, 16+"
+    },
+    "vs_preempts.direct.band_18.points_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "cheapest(D): Six or more diamonds, 18+"
+    },
+    "vs_preempts.direct.lead_directing_good.hcp_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "X: Lead-directing: good clubs"
+    },
+    "vs_preempts.direct.natural_good_suit.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "2D: Natural: five or more diamonds, a good suit"
+    },
+    "vs_preempts.direct.overcall.hcp_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "cheapest(N): 15-17 balanced, {x} stopped, no five-card major"
+    },
+    "vs_preempts.direct.overcall.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "X: Takeout: the unbid suits and 12+, or any 17+"
+    },
+    "vs_preempts.direct.overcall_13.points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "4S: Seven or more spades: game"
+    },
+    "vs_preempts.direct.overcall_14.points_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "X: Takeout: 14+, short in hearts"
+    },
+    "vs_preempts.direct.preempt_good.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3C: Preempt: seven or more clubs, or a good six"
+    },
+    "vs_preempts.direct.preempt_good.hcp_min": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "3C: Preempt: seven or more clubs, or a good six"
+    },
+    "vs_preempts.direct.preempt_good.length_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "3C: Preempt: seven or more clubs, or a good six"
+    },
+    "vs_preempts.direct.preempt_good_7.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3C: Preempt: seven or more clubs, or a good six"
+    },
+    "vs_preempts.direct.reopening_double_short.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "X: Takeout: the unbid suits and 12+, or any 17+"
+    },
+    "vs_preempts.direct.stopped.hcp_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "cheapest(N): 16-18 balanced, {x} stopped"
+    },
+    "vs_preempts.direct.stopped.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "cheapest(N): 16-18 balanced, {x} stopped"
+    },
+    "vs_preempts.direct.stopped_20.hcp_max": {
+     "value": 20,
+     "kind": "agreement",
+     "desc": "3N: 17-20 with {x} stopped"
+    },
+    "vs_preempts.direct.stopped_21.hcp_max": {
+     "value": 21,
+     "kind": "agreement",
+     "desc": "3N: 17-21 with {x} stopped"
+    },
+    "vs_preempts.direct.strong_jump_overcall.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2D: Natural: five or more diamonds, a good suit"
+    },
+    "vs_preempts.later.slow_cue_values.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "cheapest(x): Slow cue: game values, four of an unbid major, {x} stopped"
+    },
+    "vs_preempts.rebid.band.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "cheapest(y): Raise: four-card support, 17+"
+    },
+    "vs_preempts.second_call.band.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "4S: Game: four or more spades, 11+"
+    },
+    "vs_preempts.second_call.band_18.points_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "cheapest(S): Six or more spades, 18+ total points"
+    },
+    "vs_preempts.second_call.constructive.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "2N: Lebensohl: relay to 3C, weak or game values"
+    },
+    "vs_preempts.second_call.cue_bid.points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "cheapest(x): Cue bid: 13+, forcing to game"
+    },
+    "vs_preempts.second_call.invitational.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "jump(S): Invitational: five or more spades, 8-10"
+    },
+    "vs_preempts.second_call.lebensohl_relay_weak.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2N: Lebensohl: relay to 3C, weak or game values"
+    },
+    "vs_preempts.second_call.raise_support.points_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "cheapest(y): Raise: three-card support, 8-11"
+    },
+    "overcalls.direct.level_1.hcp_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "1S: Overcall: five spades, {one_min}-18 total points"
+    },
+    "overcalls.direct.level_2.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2D: Weak jump overcall: six diamonds, 4-10"
+    },
+    "overcalls.direct.level_2.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2S: Overcall: six spades (11+), or five with 16-18"
+    },
+    "overcalls.direct.level_2.length_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2D: Weak jump overcall: six diamonds, 4-10"
+    },
+    "overcalls.direct.level_2.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2S: Overcall over their raise: five or more spades"
+    },
+    "overcalls.direct.level_2_12.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2S: Natural: five spades, 12+ total points"
+    },
+    "overcalls.direct.level_2_17.hcp_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "2S: Natural: five spades, 12+ total points"
+    },
+    "overcalls.direct.level_2_18.hcp_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "2C: Overcall: five clubs, {two_min}-18 total points"
+    },
+    "overcalls.direct.level_2_4.hcp_min": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "2D: Weak jump overcall: six diamonds, 4-10"
+    },
+    "overcalls.direct.level_3.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3S: Preemptive: seven spades, 4-10"
+    },
+    "overcalls.direct.level_3.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "3H: Overcall over their raise: five or more hearts"
+    },
+    "overcalls.direct.level_3.length_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "3S: Weak jump over their raise: six spades, 4-10"
+    },
+    "overcalls.direct.level_3_4.hcp_min": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "3S: Preemptive: seven spades, 4-10"
+    },
+    "overcalls.direct.level_3_7.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3S: Preemptive: seven spades, 4-10"
+    },
+    "overcalls.direct.takeout.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "X: Takeout: hearts and spades, 12+"
+    },
+    "overcalls.direct.takeout_15.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "X: Takeout: hearts and spades, 12+"
+    },
+    "balancing.direct.balancing.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3H: Double jump: a good seven-card heart suit, 10-15"
+    },
+    "balancing.direct.balancing.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "cheapest(S): Balancing: five or more spades, 11+ total points"
+    },
+    "balancing.direct.balancing_8.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "X: Reopening double: 8+ total points and the unbid suits"
+    },
+    "balancing.direct.balancing_double_singleton.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "X: Balancing double: a singleton or void in {x}, the unbid suits, 8+ HCP"
+    },
+    "balancing.direct.intermediate_jump.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "jump(S): Intermediate jump: six or more spades, 11-15"
+    },
+    "balancing.direct.intermediate_jump.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "jump(S): Intermediate jump: six or more spades, 11-15"
+    },
+    "balancing.direct.natural_good.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3C: Natural: six or more good clubs, 12-15"
+    },
+    "balancing.direct.reopening_double_unbid.points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "X: Reopening double: 8+ total points and the unbid suits"
+    },
+    "balancing.direct.stopper.hcp_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "2N: 19-21 balanced with a stopper in {x}"
+    },
+    "balancing.direct.stopper_22.hcp_min": {
+     "value": 22,
+     "kind": "agreement",
+     "desc": "2N: 19-21 balanced with a stopper in {x}"
+    },
+    "balancing.rebid.spade_suit.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "cheapest(S): 16+ total points and a five-card spade suit"
+    },
+    "balancing.rebid.spade_suit.points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "cheapest(S): 16+ total points and a five-card spade suit"
+    },
+    "balancing.rebid.strong_raise_support.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "3y: Strong raise: four-card support, 15+"
+    },
+    "balancing.rebid.strong_raise_support.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3y: Strong raise: four-card support, 15+"
+    },
+    "balancing.rebid.strong_raise_support_17.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "3y: Strong raise: three-card support, 17+"
+    },
+    "balancing.rebid.support.points_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3y: 17-18 total points, four-card support"
+    },
+    "balancing.rebid.support.points_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2y: 14-16 total points, four-card support"
+    },
+    "balancing.rebid.support_17.points_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "2y: 14-16 total points, four-card support"
+    },
+    "balancing.second_call.band.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "1H: 0-11 total points, four or more hearts"
+    },
+    "balancing.second_call.band.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "1H: 0-11 total points, four or more hearts"
+    },
+    "balancing.second_call.cue_bid_asks.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2H: 12-14 total points, four or more hearts"
+    },
+    "balancing.second_call.stopper.hcp_max": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "1N: 10-13 HCP, balanced, a stopper in {x}"
+    },
+    "balancing.second_call.stopper.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "1N: 10-13 HCP, balanced, a stopper in {x}"
+    },
+    "balancing.second_call.stopper.points_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2N: 14-15 total points, balanced, a stopper in {x}"
+    },
+    "balancing.second_call.stopper.points_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2N: 14-15 total points, balanced, a stopper in {x}"
+    },
+    "balancing.second_call.suit_show.hcp_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1D: 0-11, no four-card suit to show: three diamonds"
+    },
+    "advances.rebid.held.hcp_max": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "1N: 11-14 balanced, {x} held"
+    },
+    "advances.rebid.held.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1N: 11-14 balanced, {x} held"
+    },
+    "advances.rebid.short_partner_s.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "cheapest(y): Seven or more {y}, short in partner's suit"
+    },
+    "advances.second_call.band.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "jump(S): 13+, five or more spades: forcing"
+    },
+    "advances.second_call.band.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "cheapest(S): 10+ total points, five or more spades"
+    },
+    "advances.second_call.band_12.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2y: Raise: 8-11 with three {y}, up to 11 with four"
+    },
+    "advances.second_call.band_18.points_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3y: Six or more {y}, 18+ total points"
+    },
+    "advances.second_call.band_9.points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "cheapest(C): 9+ total points, five or more clubs"
+    },
+    "advances.second_call.both_suits_stopped.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "1N: 6-10, both their suits stopped"
+    },
+    "advances.second_call.both_suits_stopped.hcp_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "1N: 6-10, both their suits stopped"
+    },
+    "advances.second_call.cue_bid_limit.points_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2y: Raise: 11-13 total points, three-card support"
+    },
+    "advances.second_call.free_bid.points_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3y: Raise: 7-10 total points, four-card support"
+    },
+    "advances.second_call.jump_answer.hcp_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "jump(S): Jump answer: four or more spades, 9-11"
+    },
+    "advances.second_call.jump_answer.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "cheapest(S): Answers the double: four or more spades"
+    },
+    "advances.second_call.raise_support.points_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "cheapest(z): Raise: three-card support and 9+, or four"
+    },
+    "advances.second_call.second_suit.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "cheapest(S): A second suit: spades, 15+"
+    },
+    "advances.second_call.stopper.points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2N: 11-12 total points, balanced, a stopper in {x}"
+    },
+    "advances.second_call.stopper.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2y: Raise: 11-13 total points, three-card support"
+    },
+    "advances.second_call.stopper_15.points_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2N: 12-15 total points, balanced, a stopper in {x}"
+    },
+    "advances.second_call.stopper_16.points_max": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2N: 14-16 total points, balanced, a stopper in {x}"
+    },
+    "advances.second_call.stopper_8.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2y: Raise: 8-11 with three {y}, up to 11 with four"
+    },
+    "fit_showing_jumps.later.band.points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "4x: Game: 13+"
+    },
+    "fit_showing_jumps.rebid.band.support_points_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "4z: Game in {z}: three or more, 14+ total points"
+    },
+    "fit_showing_jumps.rebid.fit.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "4t: Game: 14+ total points, or 12+ with a fit in {z}"
+    },
+    "fit_showing_jumps.rebid.fit.points_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "4t: Game: 14+ total points, or 12+ with a fit in {z}"
+    },
+    "fit_showing_jumps.rebid.notrump_covered.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3N: Game in notrump: 16+ with {z} covered, or 18+"
+    },
+    "fit_showing_jumps.rebid.notrump_covered_18.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3N: Game in notrump: 16+ with {z} covered, or 18+"
+    },
+    "fit_showing_jumps.second_call.fit_showing_jump.hcp_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "jump(S): Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, 10-12"
+    },
+    "fit_showing_jumps.second_call.fit_showing_jump.points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "jump(S): Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, 10-12"
+    },
+    "fit_showing_jumps.second_call.fit_showing_jump.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "jump(S): Fit-showing jump: 4+ {x}, 5+ ♠ with an honour, 10-12"
+    },
+    "ghestem.direct.ghestem.hcp_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "2C: Ghestem: five or more diamonds and spades"
+    },
+    "ghestem.direct.ghestem.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2C: Ghestem: five or more diamonds and spades"
+    },
+    "ghestem.direct.ghestem_9.points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "2C: Ghestem: five or more diamonds and spades"
+    },
+    "ghestem.second_call.band.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "4S: Game: three or more spades, 12+"
+    },
+    "ghestem.second_call.invitational.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "jump(S): Invitational: four or more spades, 10-11"
+    },
+    "dont.direct.dont.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "X: DONT: one long suit, not spades"
+    },
+    "meckwell.direct.meckwell_both_minors.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2N: Meckwell: both minors, 5-5 or longer"
+    },
+    "meckwell.direct.meckwell_long_minor.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "X: Meckwell: a long minor, or both majors"
+    },
+    "meckwell.direct.meckwell_major.hcp_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "X: Meckwell: a long minor, or both majors"
+    },
+    "meckwell.direct.meckwell_major.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "X: Meckwell: a long minor, or both majors"
+    },
+    "meckwell.direct.natural_good.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2H: Natural: six or more hearts, or a good five"
+    },
+    "raptor.direct.raptor_major.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "1N: Raptor: five or more diamonds and four of a major"
+    },
+    "raptor.direct.raptor_major_8.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "1N: Raptor: five or more diamonds and four of a major"
+    },
+    "raptor.second_call.cue_bid_asks.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "cheapest(m): Cue bid: 11+, asks for partner's major"
+    },
+    "raptor.second_call.invitational.points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "3D: Invitational in diamonds: four or more, 9-10"
+    },
+    "sandwich_nt.direct.sandwich_unbid_suits.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "1N: Sandwich 1NT: the two unbid suits, hearts and spades"
+    },
+    "sandwich_nt.direct.sandwich_unbid_suits.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "1N: Sandwich 1NT: the two unbid suits, hearts and spades"
+    },
+    "suction.direct.suction.hcp_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "X: Suction: clubs and hearts"
+    },
+    "suction.direct.suction.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "X: Suction: clubs and hearts"
+    },
+    "cappelletti.direct.cappelletti_both_majors.hcp_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "2D: Cappelletti: both majors, 5-4 or longer"
+    },
+    "cappelletti.direct.cappelletti_both_minors.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2N: Cappelletti: both minors, 5-5 or longer"
+    },
+    "cappelletti.direct.cappelletti_long_suit.hcp_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "2C: Cappelletti: one long suit, six or more"
+    },
+    "cappelletti.direct.cappelletti_minor.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2D: Cappelletti: both majors, 5-5 or longer, 10+ HCP"
+    },
+    "cappelletti.direct.cappelletti_minor.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2D: Cappelletti: both majors, 5-4 or longer"
+    },
+    "cappelletti.direct.modified_cappelletti.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2C: Cappelletti: one long suit, six or more"
+    },
+    "multi_landy.direct.multi_landy_both.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2N: Multi-Landy: both minors, 5-5 or longer"
+    },
+    "multi_landy.direct.multi_landy_major.hcp_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "2C: Landy: both majors, 5-4 or longer"
+    },
+    "multi_landy.direct.multi_landy_major.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2D: Multi-Landy: six or more in one major"
+    },
+    "multi_landy.direct.multi_landy_major_12.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "X: Multi-Landy: a four-card major and a longer minor"
+    },
+    "multi_landy.direct.multi_landy_minor.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2C: Landy: both majors, 5-4 or longer"
+    },
+    "rubensohl.second_call.rubensohl_stayman_values.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3C: Rubensohl: Stayman, game values, a four-card major"
+    },
+    "rubensohl.second_call.rubensohl_stayman_values_13.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3C: Rubensohl: Stayman, game values, a four-card major"
+    },
+    "rubensohl.second_call.rubensohl_transfer.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "3D: Rubensohl: transfer to hearts, five or more, 9-12"
+    },
+    "rubensohl.second_call.rubensohl_transfer_invitational.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "3D: Rubensohl: transfer to hearts, invitational or better"
+    },
+    "after_interference.their_1nt.rebid.pulls_minimum_singleton.hcp_max": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2x: Pulls: six or more {x}, a minimum with a singleton or void"
+    },
+    "after_interference.their_1nt.second_call.band.points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "2H: 9+ total points, five or more hearts"
+    },
+    "after_interference.their_1nt.second_call.preemptive.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3C: Preemptive: seven or more clubs, 5-9 total points"
+    },
+    "after_interference.their_1nt.second_call.preemptive.points_max": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "3C: Preemptive: seven or more clubs, 5-9 total points"
+    },
+    "after_interference.their_1nt.second_call.preemptive.points_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "3C: Preemptive: seven or more clubs, 5-9 total points"
+    },
+    "after_interference.their_1nt.second_call.raise_support_partner.support_points_max": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "2x: Raise: 6-9 total points, support for partner's suit"
+    },
+    "after_interference.their_1nt.second_call.raise_support_partner.support_points_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2x: Raise: 6-9 total points, support for partner's suit"
+    },
+    "vs_to_double.transfers.later.invites.hcp_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3C: Invites: 10-12, six or more clubs"
+    },
+    "vs_to_double.transfers.later.invites.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3C: Invites: 10-12, six or more clubs"
+    },
+    "vs_to_double.transfers.rebid.invites.points_max": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3H: Invites game: 15-16"
+    },
+    "vs_to_double.transfers.rebid.invites.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3H: Invites game: 15-16"
+    },
+    "vs_to_double.transfers.second_call.fit.support_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2N: A fit and 11+: three or more {M}"
+    },
+    "vs_to_double.transfers.second_call.raise.support_points_min": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "2M: Raise: three {M}, 4-7"
+    },
+    "vs_to_double.transfers.second_call.redouble_fewer.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "XX: Redouble: 10+, fewer than three {M}"
+    },
+    "vs_to_double.transfers.second_call.transfer_constructive_raise.support_points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2D: Transfer to hearts: a constructive raise, three hearts, 8-10"
+    },
+    "vs_to_double.transfers.second_call.transfer_weak_better.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "1N: Transfer to clubs: five or more, a weak two or better"
+    },
+    "vs_to_double.transfers.second_call.transfer_weak_better_8.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "1N: Transfer to clubs: five or more, a weak two or better"
+    },
+    "vs_1nt.direct.preemptive.hcp_min": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "3S: Preemptive: seven spades"
+    },
+    "vs_1nt.direct.preemptive.length_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3S: Preemptive: seven spades"
+    },
+    "vs_1nt.direct.preemptive.points_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3S: Preemptive: seven spades"
+    },
+    "vs_1nt.invitational.support_points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3H: Invitational: four hearts"
+    },
+    "vs_1nt.invitational.support_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3H: Invitational: four hearts"
+    },
+    "vs_1nt.invitational_raise.hcp_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3x: Invitational raise"
+    },
+    "vs_1nt.invitational_raise.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3x: Invitational raise"
+    },
+    "vs_1nt.weak.hcp_max": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "2C: Weak: five or more clubs"
+    },
+    "vs_to_double.rebid.invites.points_max": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3M: Invites game: 15-16"
+    },
+    "vs_to_double.rebid.invites.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3M: Invites game: 15-16"
+    },
+    "vs_to_double.second_call.bromad_constructive_raise.support_points_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "2C: BROMAD: constructive raise, three {M}, 7-9"
+    },
+    "vs_to_double.second_call.bromad_limit_raise.support_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2C: BROMAD: constructive raise, three {M}, 7-9"
+    },
+    "vs_to_double.second_call.bromad_weak_better.hcp_max": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2N: BROMAD: weak, five-five or better in the minors"
+    },
+    "vs_to_double.second_call.preemptive_raise.support_points_max": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3M: Preemptive raise: four or more {M}, up to 7"
+    },
+    "vs_multi.direct.band.hcp_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "2N: 16-18 balanced"
+    },
+    "vs_multi.direct.band.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2N: 15-18 balanced"
+    },
+    "vs_multi.direct.natural.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2H: Natural: five or more hearts, not forcing"
+    },
+    "vs_multi.direct.natural_11.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3H: Natural: five or more hearts"
+    },
+    "vs_multi.direct.natural_good_overcall.hcp_max": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3H: Natural: six or more hearts, a good overcall"
+    },
+    "vs_multi.direct.natural_good_overcall.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "X: 13-15 balanced, or 16+ any shape"
+    },
+    "vs_multi.direct.shape.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "X: 13-15 balanced, or 16+ any shape"
+    },
+    "after_interference.second_call.preemptive_raise.hcp_max": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "jump(x): Preemptive raise: four or more {x}, 2-8 HCP"
+    },
+    "after_interference.second_call.preemptive_raise.hcp_min": {
+     "value": 2,
+     "kind": "agreement",
+     "desc": "jump(x): Preemptive raise: four or more {x}, 2-8 HCP"
+    },
+    "after_interference.second_call.strong_jump_shift.points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "jump(S): Strong jump shift: six or more spades, 13+ total points, forcing to game"
+    },
+    "advances.second_call.mixed_raise_support.support_points_max": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "3x: Mixed raise: 4+ {y}, 7-9 support points"
+    },
+    "advances.second_call.mixed_raise_support.support_points_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3x: Mixed raise: 4+ {y}, 7-9 support points"
+    },
+    "cappelletti.direct.cappelletti_long_suit.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2C: Cappelletti: one long suit, six or more"
+    },
+    "vs_1nt.cue_transfer_two_suiter": {
+     "value": false,
+     "kind": "switch",
+     "desc": "(1N) P (2D/2H): a cue of the transfer's suit shows the other major and a minor, 5-5 (BBA: Michaels cuebid)"
+    },
+    "vs_preempts.doubler_cue": {
+     "value": false,
+     "kind": "switch",
+     "desc": "(2M) X P 2N P: the doubler with 18+ and four of the other major cues their suit, game forcing, instead of completing the relay (BBA)"
+    },
+    "after_interference.leb1m.direct_hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1m (2M): with Lebensohl, a direct three-level suit from this many HCP; a weaker hand with a six-card suit relays through 2NT"
+    },
+    "after_interference.leb1m.relay_hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "1m (2M) 2NT: Lebensohl relay, a weak hand with a six-card suit, from this many HCP"
+    },
+    "after_interference.leb1m.relay_hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "1m (2M) 2NT: Lebensohl relay, a weak hand with a six-card suit, up to this many HCP"
+    }
+   },
+   "doubles": {
+    "penalty.strict": {
+     "value": false,
+     "kind": "switch",
+     "desc": "The stricter penalty doubles even on an expert-style card (expert_dbl off)"
+    },
+    "responsive_doubles.second_call.responsive_both_majors.points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "X: Responsive: both majors, 10+ total points"
+    },
+    "responsive_doubles.second_call.responsive_both_majors_6.points_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "X: Responsive: both majors, 6+ total points"
+    },
+    "responsive_doubles.second_call.responsive_both_majors_8.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "X: Responsive: both majors, 8+ total points"
+    },
+    "responsive_doubles.second_call.responsive_unbid_suits.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "X: Responsive: the two unbid suits, 8+ total points"
+    },
+    "scrambling_2nt.second_call.scrambling_both_minors.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2N: Scrambling: both minors, pick one"
+    },
+    "snapdragon.rebid.fit.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "jump(C): Fit for clubs and 15+"
+    },
+    "snapdragon.second_call.snapdragon_tolerance.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "X: Snapdragon: five or more clubs, tolerance for {y}, 8+"
+    },
+    "support_doubles.band.total_points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "jump(M): Five or more {M}, 10-11, invitational"
+    },
+    "support_doubles.invitational.total_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "cheapest(M): Five or more {M}, minimum"
+    },
+    "support_doubles.stopper.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "jump(N): 18-19 balanced with a stopper in {z}"
+    },
+    "support_doubles.stopper.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2N: Four {M}, 11-12, a stopper in {z}, invitational"
+    },
+    "support_doubles.stopper_20.hcp_min": {
+     "value": 20,
+     "kind": "agreement",
+     "desc": "jump(N): 18-19 balanced with a stopper in {z}"
+    },
+    "support_doubles.stopper_6.total_points_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "1N: Four {M}, 6-10 balanced with a stopper in {z}"
+    },
+    "support_doubles.stopper_invitational.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1N: Four {M}, 6-10 balanced with a stopper in {z}"
+    },
+    "takeout.direct.takeout_limit_raise.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "X: Takeout of their limit raise: the other major, the minors, 13+ HCP"
+    },
+    "takeout.direct.takeout_raise_short.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "X: Takeout of their raise: short in {x}, the unbid suits, 13+ HCP"
+    },
+    "takeout.direct.takeout_unbid_suits.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "X: Takeout: the unbid suits and 12+, or any 18+"
+    },
+    "takeout.direct.takeout_unbid_suits_13.points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "X: Takeout: the unbid suits and 12+, or any 18+"
+    },
+    "takeout.free_bid_raise.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "cheapest(z): the doubler raises advancer's free major, four trumps, 15-17 total points, invitational"
+    },
+    "takeout.free_bid_raise.points_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "cheapest(z): the doubler's invitational raise of the free bid up to; 4z from one more"
+    },
+    "takeout.free_bid_raise.accept_points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "4z: advancer accepts the raise of his one-level-response free bid (6-11) from"
+    },
+    "takeout.rebid.band.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "cheapest(C): 16+ and five clubs"
+    },
+    "takeout.rebid.spade_suit.points_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "cheapest(S): 18+ total points and a five-card spade suit"
+    },
+    "takeout.rebid.strong_raise_support.hcp_min": {
+     "value": 20,
+     "kind": "agreement",
+     "desc": "3y: Strong raise: three-card support, 20+"
+    },
+    "takeout.rebid.support.points_max": {
+     "value": 21,
+     "kind": "agreement",
+     "desc": "3y: 19-21 total points, four-card support; 4y (major) above it"
+    },
+    "takeout.rebid.support.points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3y: 16+, four-card support"
+    },
+    "takeout.rebid.forced_raise.points_min": {
+     "value": 16,
+     "min": 15,
+     "max": 18,
+     "kind": "agreement",
+     "desc": "2y over the forced advance: four-card support, 16-18 total points (Rick 2026-12-08; Cohen)"
+    },
+    "takeout.rebid.forced_jump_raise.points_min": {
+     "value": 19,
+     "min": 18,
+     "max": 21,
+     "kind": "agreement",
+     "desc": "3y over the forced advance: four-card support, 19-21 total points (Rick 2026-12-08; Cohen)"
+    },
+    "takeout.second_call.raised_re_entry.points_min": {
+     "value": 18,
+     "min": 16,
+     "max": 20,
+     "kind": "agreement",
+     "desc": "(1x)/(2x) X (3x) P (P): the doubler doubles again or bids his suit with 18+ (Rick 2026-12-08)"
+    },
+    "takeout.rebid.takeout.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "jump(S): Takeout: four or more spades, 8+ total points"
+    },
+    "takeout.second_call.band.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "1H: 0-8 total points, four or more hearts"
+    },
+    "takeout.second_call.band.points_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "cheapest(S): 18+ total points and five spades"
+    },
+    "takeout.second_call.band_16.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "cheapest(S): 16+ and five spades"
+    },
+    "takeout.second_call.band_17.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "cheapest(D): 16+ and six diamonds, or 17+ and five"
+    },
+    "takeout.second_call.band_20.points_min": {
+     "value": 20,
+     "kind": "agreement",
+     "desc": "cheapest(S): 20+ total points and five, or 18+ and six spades"
+    },
+    "takeout.second_call.band_9.points_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "1H: 0-8 total points, four or more hearts"
+    },
+    "takeout.second_call.cue_bid_asks.points_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2H: 9-11 total points, four or more hearts"
+    },
+    "takeout.second_call.free_bid.points_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "1S: Free bid: 6+ total points, four or more spades"
+    },
+    "takeout.second_call.free_bid_8.points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "1N: 8-11 total points, balanced, a stopper in both their suits"
+    },
+    "takeout.second_call.stopper.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "1N: 7-10 HCP, balanced, a stopper in {x}"
+    },
+    "takeout.second_call.stopper.hcp_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "1N: 7-10 HCP, balanced, a stopper in {x}"
+    },
+    "takeout.second_call.stopper.points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2N: 11-12 total points, balanced, a stopper in {x}"
+    },
+    "takeout.second_call.stopper.points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2N: 11-12 total points, balanced, a stopper in {x}"
+    },
+    "takeout.second_call.suit_show.hcp_max": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "1D: 0-8, no four-card suit to show: three diamonds"
+    },
+    "takeout.second_call.takeout_again_both.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "X: Takeout again: four or more in both unbid suits, 17+ total points"
+    },
+    "takeout.second_call.takeout_again_both_17.points_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "X: Takeout again: four or more in both unbid suits, 17+ total points"
+    },
+    "takeout.second_call.takeout_again_both_19.points_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "X: Takeout again: four or more in both unbid suits, 19+ total points"
+    },
+    "takeout.second_call.takeout_again_short.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "X: Takeout again: short in {x}"
+    }
+   },
+   "notrump": {
+    "super_accept.jump_minimum": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Over a Jacoby transfer the jump to three of the major is a minimum with four; maximums name a doubleton (cheapest level) or bid 2NT with 4-3-3-3"
+    },
+    "after_2nt.minor_slam_tries": {
+     "value": true,
+     "kind": "switch",
+     "desc": "2NT-4C/4D: a slam try with a six-card minor (or five, unbalanced)"
+    },
+    "systems_on.after_own_opening": {
+     "value": true,
+     "kind": "switch",
+     "desc": "The notrump system is on after our own notrump rebid once we opened (1x-1y-1NT), when partner named no suit"
+    },
+    "after_invite.pass_declined_major": {
+     "value": true,
+     "kind": "switch",
+     "desc": "After opener declines a 3M invitation over 1NT, responder passes three of the major"
+    },
+    "transfers.spades_first_55": {
+     "value": false,
+     "kind": "switch",
+     "desc": "With 5-5 in the majors over 1NT, transfer to spades first"
+    },
+    "transfers.completion_denies_four": {
+     "value": false,
+     "kind": "switch",
+     "desc": "The plain completion of a Jacoby transfer denies four trumps (but a minimum 4-3-3-3); the other four-trump hands super-accept"
+    },
+    "transfers.splinters": {
+     "value": false,
+     "kind": "switch",
+     "desc": "After the plain completion, responder's double jump is a splinter (six trumps, slam interest)"
+    },
+    "texas.over_3nt_opening": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Texas transfers over the 3NT opening"
+    },
+    "stayman.declined_invite_shows_spades": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1NT-2C-2H-2NT-3S: opener declines and shows four spades; responder bids game from the top of the invitation"
+    },
+    "stayman.minor_try_continuations": {
+     "value": false,
+     "kind": "switch",
+     "desc": "The continuations of responder's 3m and 4m slam tries after Stayman (opener's raise, minimum, 5m to play)"
+    },
+    "one_nt.responder_values": {
+     "value": "total_points",
+     "options": [
+      "total_points",
+      "fitted_counts"
+     ],
+     "kind": "switch",
+     "desc": "Responder's notrump calls over 1NT (pass, 2NT, 3NT, 4NT, 6NT): total_points (the strength bands against opener's range), fitted_counts (opposite 15-17 the fitted counts nt_points/nt_game_points, game a point earlier at IMPs; 4NT from 16 HCP; opposite another range HCP by shape and tens)"
+    },
+    "one_nt.invite_answer.mp": {
+     "value": "maximum",
+     "options": [
+      "maximum",
+      "top",
+      "band"
+     ],
+     "kind": "switch",
+     "desc": "Opener of 1NT over an invitation (2NT, Stayman's raise in the fit, the 5-4 invitation; Rick 2026-12-10, ruling d), matchpoints: maximum (17, or a good 16 by hand quality), top (17 only), band (game when it is sure opposite the invitation's floor: before ruling d, and BBA)"
+    },
+    "one_nt.invite_answer.imps_nonvul": {
+     "value": "maximum",
+     "options": [
+      "maximum",
+      "top",
+      "band"
+     ],
+     "kind": "switch",
+     "desc": "Opener of 1NT over an invitation (2NT, Stayman's raise in the fit, the 5-4 invitation; Rick 2026-12-10, ruling d), IMPs, our side not vulnerable: maximum (17, or a good 16 by hand quality), top (17 only), band (game when it is sure opposite the invitation's floor: before ruling d, and BBA)"
+    },
+    "one_nt.invite_answer.imps_vul": {
+     "value": "top",
+     "options": [
+      "maximum",
+      "top",
+      "band"
+     ],
+     "kind": "switch",
+     "desc": "Opener of 1NT over an invitation (2NT, Stayman's raise in the fit, the 5-4 invitation; Rick 2026-12-10, ruling d), IMPs, our side vulnerable: maximum (17, or a good 16 by hand quality), top (17 only), band (game when it is sure opposite the invitation's floor: before ruling d, and BBA)"
+    },
+    "one_nt.invite_floor.mp": {
+     "value": "band",
+     "options": [
+      "band",
+      "eight",
+      "good_eight",
+      "nine",
+      "judged"
+     ],
+     "kind": "switch",
+     "desc": "Responder's invitation floor opposite 1NT (2NT, Stayman's invitational ask, the range ask; Rick 2026-12-10, ruling d), matchpoints: band (9, or a five-card minor or tens that count), eight (every hand in the invitational band), good_eight (9, or a good 8), nine (9), judged (a good 8 or 9: a poor 9 passes)"
+    },
+    "one_nt.invite_floor.imps_nonvul": {
+     "value": "good_eight",
+     "options": [
+      "band",
+      "eight",
+      "good_eight",
+      "nine",
+      "judged"
+     ],
+     "kind": "switch",
+     "desc": "Responder's invitation floor opposite 1NT (2NT, Stayman's invitational ask, the range ask; Rick 2026-12-10, ruling d), IMPs, our side not vulnerable: band (9, or a five-card minor or tens that count), eight (every hand in the invitational band), good_eight (9, or a good 8), nine (9), judged (a good 8 or 9: a poor 9 passes)"
+    },
+    "one_nt.invite_floor.imps_vul": {
+     "value": "good_eight",
+     "options": [
+      "band",
+      "eight",
+      "good_eight",
+      "nine",
+      "judged"
+     ],
+     "kind": "switch",
+     "desc": "Responder's invitation floor opposite 1NT (2NT, Stayman's invitational ask, the range ask; Rick 2026-12-10, ruling d), IMPs, our side vulnerable: band (9, or a five-card minor or tens that count), eight (every hand in the invitational band), good_eight (9, or a good 8), nine (9), judged (a good 8 or 9: a poor 9 passes)"
+    },
+    "one_nt.quant_answer": {
+     "value": "total_points",
+     "options": [
+      "total_points",
+      "hcp"
+     ],
+     "kind": "switch",
+     "desc": "Opener of 1NT over the quantitative 4NT: total_points (slam with 32 combined), hcp (17 HCP accepts, 16 declines whatever the tens; a higher notrump answers by total points)"
+    },
+    "after_2nt.responder_values": {
+     "value": "total_points",
+     "options": [
+      "total_points",
+      "hcp"
+     ],
+     "kind": "switch",
+     "desc": "Responder over 2NT (Stayman, Puppet, 3NT, 4NT, 6NT, pass): total_points (the strength bands; no Stayman with 4-3-3-3), hcp (in HCP, tens aside: pass with 4 or less, from 5 Stayman with any shape or 3NT, 4NT from 11; 5-5 majors transfer to spades first)"
+    },
+    "smolen.game_values": {
+     "value": "total_points",
+     "options": [
+      "total_points",
+      "hcp"
+     ],
+     "kind": "switch",
+     "desc": "Smolen's game values: total_points (strength=game), hcp (10 HCP opposite 15-17; 8-9 bids two of the five-card major)"
+    },
+    "stayman.ask": {
+     "value": "shape",
+     "options": [
+      "shape",
+      "any_shape_hcp"
+     ],
+     "kind": "switch",
+     "desc": "Who bids Stayman over 1NT: shape (invitational total points with a four-card major, not 4-3-3-3), any_shape_hcp (a four-card major and 7 HCP opposite 15-17, 4-3-3-3 too)"
+    },
+    "stayman.invite_five_major_without_transfers": {
+     "graduated": "bidding_conventions/stayman:invite_five_major",
+     "kind": "switch",
+     "desc": "Became the Stayman card field invite_five_major (Rick, 2026-12-08): standard (Stayman, then two of the major), two_nt, none (false here)"
+    },
+    "stayman.responder_values": {
+     "value": "total_points",
+     "options": [
+      "total_points",
+      "fitted_counts"
+     ],
+     "kind": "switch",
+     "desc": "Responder's second call after Stayman (raises, notrump, the 5-4 invitation): total_points (strength bands, support points), fitted_counts (opposite 15-17 the fitted stay_* counts and HCP with tens; weak six-card minors pass the answer; opposite another range HCP by shape)"
+    },
+    "stayman.fit_invite_answer": {
+     "value": "maximum",
+     "options": [
+      "maximum",
+      "points"
+     ],
+     "kind": "switch",
+     "desc": "Opener over the raise in the fit (1NT-2C-2M-3M): maximum (17, or a good 16 by hand quality: ruling d), points (BBA: 17 counting tens, or 16 with a fifth trump)"
+    },
+    "stayman.three_minor": {
+     "value": "game_forcing",
+     "options": [
+      "game_forcing",
+      "game_values"
+     ],
+     "kind": "switch",
+     "desc": "Responder's three of a minor after Stayman: game_forcing (natural, five or more, 13+ total points), game_values (opposite 15-17 five or more with game values in HCP: after 2D from 9 without a diamond stopper, from 12 with one; after a major from 10)"
+    },
+    "interference.later.invitational_fit.total_points_max": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "3M: Invitational in the fit: 8-9"
+    },
+    "interference.later.invitational_fit.total_points_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "3M: Invitational in the fit: 8-9"
+    },
+    "interference.rebid.club_stopper.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2N: 8-9 HCP, a club stopper"
+    },
+    "interference.second_call.natural.total_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "X: Negative double: four hearts, 5+ HCP"
+    },
+    "interference.second_call.negative_double.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "2H: Weak: five or more hearts, running from the double"
+    },
+    "interference.second_call.stayman_cue_bid.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2N: Invitational: 8-9 HCP, a stopper in {y}"
+    },
+    "interference.second_call.takeout_stopper.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "X: Takeout: 9+, no stopper in {y}"
+    },
+    "interference.second_call.values.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2N: Invitational: 8-9 HCP, a stopper in {y}"
+    },
+    "interference.second_call.values_suit_show.hcp_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "XX: Values: 6+ HCP, no suit to show"
+    },
+    "interference.second_call.weak_running_double.length_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2C: Weak: six or more clubs, running from the double"
+    },
+    "jacoby_transfers.rebid.completes_transfer_minimum.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2H: Completes transfer: 2-3 ♥, or a minimum 3=4=3=3"
+    },
+    "jacoby_transfers.second_call.transfer.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "2H: Transfer to spades"
+    },
+    "jacoby_transfers.splinter_slam_interest.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 6+ hearts, 0-1 spades, slam interest"
+    },
+    "jacoby_transfers.splinter_slam_interest.suit_points_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 6+ hearts, 0-1 spades, slam interest"
+    },
+    "minor_transfers.later.fit_slam_interest.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "4D: Fit, slam interest, nothing wasted in hearts"
+    },
+    "minor_transfers.second_call.transfer.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2S: Transfer to clubs"
+    },
+    "minor_transfers.second_call.transfer_14.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2S: Transfer to clubs"
+    },
+    "minor_transfers.second_call.transfer_5.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "2S: Relay to 3♣: a weak hand with a long minor"
+    },
+    "minor_transfers.slam_try.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "4m: Slam try: 6+ {m}, 14+"
+    },
+    "minor_transfers.splinter_values.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3D: Splinter: 6+ clubs, 0-1 diamonds, game values"
+    },
+    "responses.later.fit.total_points_max": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "5trump: Game in the fit"
+    },
+    "responses.rebid.club_fit_maximum.hcp_max": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "4C: A club fit, not a maximum: responder decides"
+    },
+    "stayman.heart_fit.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3N: Game, no heart fit"
+    },
+    "stayman.heart_fit_9.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "3N: Game, no heart fit"
+    },
+    "stayman.invitational_heart_fit.hcp_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "2N: Invitational, no heart fit"
+    },
+    "stayman.invitational_heart_fit_8.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2N: Invitational, no heart fit"
+    },
+    "stayman.later.band.hcp_max": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "5C: Game"
+    },
+    "stayman.later.fit_suit_open.total_points_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "4C: Fit, a suit open"
+    },
+    "stayman.later.fit_suit_open_17.total_points_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "5C: Fit, a suit open, a maximum"
+    },
+    "stayman.later.minor.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "5C: Game in the minor"
+    },
+    "stayman.later.quantitative.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "4N: Quantitative"
+    },
+    "stayman.later.slam_values_wasted.working_hcp_max": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "4H: No slam: values wasted in {y}, or a minimum"
+    },
+    "stayman.natural.hcp_max": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "3C: Natural: five or more clubs, game forcing"
+    },
+    "stayman.natural.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3C: Natural: five or more clubs, game forcing"
+    },
+    "stayman.second_call.stayman_invitational_major.hcp_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "2C: Stayman: invitational with a five-card major"
+    },
+    "stayman.values.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3C: Game values, five or more clubs"
+    },
+    "super_accept.rebid.minimum.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3H: Four or more hearts, a minimum"
+    },
+    "texas.second_call.texas_only_slam.hcp_min": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "4D: Texas: 6+ ♥, game only or slam values"
+    },
+    "stayman.slam_try.hcp_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "4C: Slam try, six or more clubs"
+    },
+    "minor_transfers.vs_double": {
+     "value": false,
+     "kind": "switch",
+     "desc": "1N (X): the minor transfers (2S/3C or the card's style) stay on over their double (BBA)"
+    }
+   },
+   "slam": {
+    "after_2c_3nt.gerber": {
+     "value": false,
+     "kind": "switch",
+     "desc": "2C (interference) ... 3NT: 4C is Gerber, not the club slam try"
+    },
+    "over_3nt_opening.gerber": {
+     "value": false,
+     "kind": "switch",
+     "desc": "3NT opening - 4C is Gerber (31 between the hands), not the club slam try"
+    },
+    "gerber.after_stayman_2d": {
+     "value": true,
+     "kind": "switch",
+     "desc": "1NT-2C-2D-4C is Gerber; off, the minor slam try (stayman.bid)"
+    },
+    "gerber.ask_values": {
+     "value": "total_points",
+     "options": [
+      "total_points",
+      "hcp"
+     ],
+     "kind": "switch",
+     "desc": "Who asks with Gerber over 1NT and 2NT: total_points (the hands that would bid 6NT, 32 between the hands; over 2NT a long club suit with slam-invite values), hcp (31 HCP between the hands; over 2NT six clubs from 29)"
+    },
+    "exclusion.answers": {
+     "value": "steps_1430",
+     "options": [
+      "steps_1430",
+      "counted"
+     ],
+     "kind": "switch",
+     "desc": "Exclusion keycard: steps_1430 (1430 steps, the ask a jump), counted (0, 1, 2, 3 keycards; any five-level bid in the void asks)"
+    },
+    "gerber.king.controls_keycards_n_keycards_n_min": {
+     "value": 1,
+     "kind": "agreement",
+     "desc": "5H: 1 king"
+    },
+    "gerber.kings.controls_keycards_n_keycards_n_min": {
+     "value": 0,
+     "kind": "agreement",
+     "desc": "5D: 0 or 4 kings"
+    },
+    "gerber.kings_2.controls_keycards_n_keycards_n_min": {
+     "value": 2,
+     "kind": "agreement",
+     "desc": "5S: 2 kings"
+    },
+    "gerber.kings_3.controls_keycards_n_keycards_n_min": {
+     "value": 3,
+     "kind": "agreement",
+     "desc": "5N: 3 kings"
+    },
+    "gerber.kings_4.controls_keycards_n_keycards_n_min": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "5D: 0 or 4 kings"
+    }
+   },
+   "openings": {
+    "one_level.ten_count_clause": {
+     "value": true,
+     "kind": "switch",
+     "desc": "A 10-HCP one-level opening with a long suit needs controls (or the other major short); 10 HCP and a six-card suit pass. Off: the textbook rule alone"
+    },
+    "third_seat.light_major": {
+     "value": true,
+     "kind": "switch",
+     "desc": "Third seat may open 1M on a good four-card suit with 10-11 HCP"
+    },
+    "three_nt.no_five_major": {
+     "value": false,
+     "kind": "switch",
+     "desc": "The balanced 3NT opening holds no five-card major (such hands open 2C)"
+    },
+    "strong_2c.natural_after_2nt": {
+     "value": false,
+     "kind": "switch",
+     "desc": "2C-2M-2NT: responder's natural rebids (six of the major, a four-card suit, quantitative 4NT), systems off"
+    },
+    "benjamin_2d.later.raise_some_values.hcp_min": {
+     "value": 4,
+     "kind": "agreement",
+     "desc": "3M: Three or more {M}: a raise with some values"
+    },
+    "benjamin_2d.later.weak.hcp_max": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "4M: Weak: 0-5, game"
+    },
+    "benjamin_2d.open_2c.hcp_max": {
+     "value": 23,
+     "kind": "agreement",
+     "desc": "2C: Benjamin 2♣: 22-23, or a strong two"
+    },
+    "benjamin_2d.open_2c.hcp_min": {
+     "value": 20,
+     "kind": "agreement",
+     "desc": "2C: Benjamin 2♣: 22-23, or a strong two"
+    },
+    "benjamin_2d.open_2c_22.hcp_min": {
+     "value": 22,
+     "kind": "agreement",
+     "desc": "2C: Benjamin 2♣: 22-23, or a strong two"
+    },
+    "benjamin_2d.open_2d.hcp_min": {
+     "value": 22,
+     "kind": "agreement",
+     "desc": "2D: Benjamin 2♦: game in hand, 22+ and at most one loser"
+    },
+    "benjamin_2d.open_2d_23.hcp_min": {
+     "value": 23,
+     "kind": "agreement",
+     "desc": "2D: Benjamin 2♦: game forcing, 24+"
+    },
+    "benjamin_2d.open_2d_24.hcp_min": {
+     "value": 24,
+     "kind": "agreement",
+     "desc": "2D: Benjamin 2♦: game forcing, 24+"
+    },
+    "benjamin_2d.positive_major_minor.hcp_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3N: Positive: 7+ HCP, no five-card major or six-card minor"
+    },
+    "benjamin_2d.rebid.invites.hcp_min": {
+     "value": 28,
+     "kind": "agreement",
+     "desc": "4N: Balanced 28+: invites 6NT"
+    },
+    "benjamin_2d.rebid.slam_maximum.hcp_min": {
+     "value": 23,
+     "kind": "agreement",
+     "desc": "5N: Slam: 6NT, or 7NT with a maximum"
+    },
+    "flannery.maximum.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "3H: 4-5-2-2, minimum, 11-13"
+    },
+    "flannery.open_2d.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2D: Flannery: 11-15 HCP, four spades and five hearts"
+    },
+    "flannery.open_2d.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2D: Flannery: 11-15 HCP, four spades and five hearts"
+    },
+    "flannery.second_call.asks_opener_s.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2N: Asks opener's shape: game interest"
+    },
+    "flannery.second_call.invitational.hcp_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3D: Six or more diamonds, invitational"
+    },
+    "flannery.second_call.invitational.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3D: Six or more diamonds, invitational"
+    },
+    "flannery.second_call.invitational.support_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3H: Invitational: three or more hearts, 10-12"
+    },
+    "flannery.second_call.transfer_slam_interest.support_points_max": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "4C: Transfer to 4♥: game, no slam interest"
+    },
+    "flannery.second_call.transfer_slam_interest.support_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3H: Invitational: three or more hearts, 10-12"
+    },
+    "french_2d.ace.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "3H: No ace, 0-7: five or more hearts"
+    },
+    "french_2d.open_2d.hcp_min": {
+     "value": 24,
+     "kind": "agreement",
+     "desc": "2D: French 2♦: game forcing, 24+ HCP"
+    },
+    "kokish.band.hcp_max": {
+     "value": 25,
+     "kind": "agreement",
+     "desc": "2N: 24-25 balanced"
+    },
+    "kokish.band.hcp_min": {
+     "value": 24,
+     "kind": "agreement",
+     "desc": "2N: 24-25 balanced"
+    },
+    "kokish.rebid.kokish.hcp_max": {
+     "value": 25,
+     "kind": "agreement",
+     "desc": "2H: Kokish: hearts, or 24-25 balanced"
+    },
+    "kokish.rebid.kokish.hcp_min": {
+     "value": 24,
+     "kind": "agreement",
+     "desc": "2H: Kokish: hearts, or 24-25 balanced"
+    },
+    "mini_roman_2d.open_2d.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2D: Mini-Roman: 11-15, 4-4-4-1 or 5-4-4-0"
+    },
+    "mini_roman_2d.open_2d.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2D: Mini-Roman: 11-15, 4-4-4-1 or 5-4-4-0"
+    },
+    "mini_roman_2d.second_call.band.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2N: Asks for the short suit: 11+, game forcing"
+    },
+    "mini_roman_2d.second_call.invitational.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "3H: Invitational: five or more hearts"
+    },
+    "multi_2d.later.opposite_maximum.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "4H: Game opposite a maximum"
+    },
+    "multi_2d.later.opposite_minimum.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "4H: Game opposite a minimum"
+    },
+    "multi_2d.maximum.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "3C: Maximum with hearts: 8-10"
+    },
+    "multi_2d.open_2d.hcp_max": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "2D: Multi: a weak two in hearts or spades"
+    },
+    "multi_2d.open_2d.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "2D: Multi: a weak two in hearts or spades"
+    },
+    "multi_2d.open_2d_10.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2D: Multi: a weak two in hearts or spades"
+    },
+    "multi_2d.second_call.bid_your_major.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2H: Pass or correct: no game interest"
+    },
+    "multi_2d.second_call.pass_correct_both.hcp_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "4H: Pass or correct to game: 4+ in both majors"
+    },
+    "multi_2d.second_call.pass_correct_preemptive.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3H: Pass or correct, preemptive: three or more in both majors"
+    },
+    "multi_2d.second_call.pass_correct_short.hcp_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "2S: Pass or correct: three or more hearts, short spades"
+    },
+    "namyats.open_4c.hcp_max": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "4C: Namyats: a strong preempt in hearts, 8-9 tricks"
+    },
+    "namyats.open_4c.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "4C: Namyats: a strong preempt in hearts, 8-9 tricks"
+    },
+    "namyats.open_4d.hcp_max": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "4D: Namyats: a strong preempt in spades, 8-9 tricks"
+    },
+    "namyats.open_4d.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "4D: Namyats: a strong preempt in spades, 8-9 tricks"
+    },
+    "namyats.second_call.relay_slam_interest.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "4D: Relay: slam interest in hearts"
+    },
+    "one_level.open_1c.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1C: {c_len}+ clubs"
+    },
+    "one_level.open_1d.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1D: {d_len}+ diamonds"
+    },
+    "one_level.open_1h.hcp_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1H: Major opening: {mj34}+ good hearts, 10-11 HCP"
+    },
+    "one_level.open_1h.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "1H: Major opening: {mj34}+ good hearts, 10-11 HCP"
+    },
+    "one_level.open_1h_11.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1H: Major opening: {mj12}+ hearts"
+    },
+    "one_level.open_1s.hcp_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1S: Major opening: {mj34}+ good spades, 10-11 HCP"
+    },
+    "one_level.open_1s.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "1S: Major opening: {mj34}+ good spades, 10-11 HCP"
+    },
+    "one_level.open_1s_11.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "1S: Major opening: {mj12}+ spades"
+    },
+    "polish_two_suiters.notrump.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3N: Game in notrump"
+    },
+    "polish_two_suiters.open_2h.hcp_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2H: Polish: five hearts and another five-card suit, 5-11"
+    },
+    "polish_two_suiters.open_2h.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "2H: Polish: five hearts and another five-card suit, 5-11"
+    },
+    "polish_two_suiters.open_2s.hcp_max": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2S: Polish: five spades and a five-card minor, 5-11"
+    },
+    "polish_two_suiters.open_2s.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "2S: Polish: five spades and a five-card minor, 5-11"
+    },
+    "polish_two_suiters.second_call.band.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2S: Pass or correct: no heart fit"
+    },
+    "polish_two_suiters.second_call.preemptive_raise.hcp_max": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "3H: Preemptive raise: four or more hearts"
+    },
+    "precision_2d.band.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "3H: 4-4-1-4, 11-13"
+    },
+    "precision_2d.open_2d.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "2D: Precision 2♦: 11-15, short diamonds"
+    },
+    "precision_2d.open_2d.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2D: Precision 2♦: 11-15, short diamonds"
+    },
+    "precision_2d.second_call.asks_shape_strength.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2N: Asks for shape and strength: 11+, game forcing"
+    },
+    "precision_2d.second_call.invites.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "3D: Six or more diamonds: invites 3NT"
+    },
+    "precision_2d.second_call.preemptive.length_min": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "3H: Preemptive: six or more hearts"
+    },
+    "reverse_flannery.majors.hcp_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3C: 5-4 in the majors, 5-6 HCP"
+    },
+    "reverse_flannery.rebid.asks_which_shape.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "2N: Asks: which shape and which half of the range?"
+    },
+    "reverse_flannery.rebid.minimum_invites.support_points_max": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "3S: Three or more spades, a minimum: invites game"
+    },
+    "reverse_flannery.rebid.short_minimum_fit.hcp_max": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2N: Short spades, a minimum: no fit"
+    },
+    "reverse_flannery.second_call.reverse_flannery.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2S: Reverse Flannery: five spades, four hearts, 9-10 HCP"
+    },
+    "reverse_flannery.second_call.reverse_flannery.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "2H: Reverse Flannery: five spades, four or five hearts, 5-8 HCP"
+    },
+    "reverse_flannery.second_call.reverse_flannery_9.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "2H: Reverse Flannery: five spades, four or five hearts, 5-8 HCP"
+    },
+    "strong.unbalanced_cut.hcp_min": {
+     "value": 19,
+     "min": 15,
+     "max": 22,
+     "kind": "agreement",
+     "desc": "The unbalanced strong cut: from this HCP with the declarer points below, 2♣ (strong-openings.bid); a one-level opening stops one below either (base.bid)"
+    },
+    "strong.unbalanced_cut.declarer_points_min": {
+     "value": 23,
+     "min": 19,
+     "max": 26,
+     "kind": "agreement",
+     "desc": "The unbalanced strong cut: from these declarer points (HCP + length points), 2♣ with the HCP above or on playing strength (strong-openings.bid); a one-level opening stops one below (base.bid)"
+    },
+    "strong.later.band.hcp_min": {
+     "value": 3,
+     "kind": "agreement",
+     "desc": "3C: Second negative: fewer than 3 HCP"
+    },
+    "strong.open_2c.hcp_max": {
+     "value": 23,
+     "kind": "agreement",
+     "desc": "2C: Strong 2♣: {c_min}+ HCP"
+    },
+    "strong.open_2c.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "2C: Strong 2♣: nine tricks with a major"
+    },
+    "strong.rebid.quantitative_invites.hcp_max": {
+     "value": 24,
+     "kind": "agreement",
+     "desc": "4N: Quantitative: 23-24 balanced, invites 6NT"
+    },
+    "strong.rebid.quantitative_invites.hcp_min": {
+     "value": 23,
+     "kind": "agreement",
+     "desc": "4N: Quantitative: 23-24 balanced, invites 6NT"
+    },
+    "strong.rebid.band.hcp_max": {
+     "value": 23,
+     "kind": "agreement",
+     "desc": "2C-2D-2NT: HCP up to (strong-openings.bid)"
+    },
+    "strong.second_call.stopper.hcp_min": {
+     "value": 24,
+     "kind": "agreement",
+     "desc": "2C (their overcall) P: 3NT from, 2NT up to this minus one (strong-openings.bid)"
+    },
+    "strong.second_call.bust_fewer.hcp_max": {
+     "value": 2,
+     "kind": "agreement",
+     "desc": "2H: Bust: fewer than 3 HCP"
+    },
+    "strong.second_call.positive.hcp_min": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "2H: Positive: five or more hearts, 8+"
+    },
+    "wilkosz.open_2d.hcp_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2D: Wilkosz: 5-5 in two suits, one a major, 5-10"
+    },
+    "wilkosz.open_2d.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "2D: Wilkosz: 5-5 in two suits, one a major, 5-10"
+    },
+    "wilkosz.rebid.maximum.hcp_min": {
+     "value": 9,
+     "kind": "agreement",
+     "desc": "4S: Maximum, spades"
+    },
+    "wilkosz.second_call.asks_suits.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2N: Asks for the suits: 14+"
+    },
+    "wilkosz.second_call.bid_your_major.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "4D: Game: bid your major"
+    },
+    "wilkosz.second_call.invitational_both_majors.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3D: Invitational: three or more in both majors"
+    }
+   },
+   "majors": {
+    "bergen.rebid.try_opposite_constructive.points_max": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3D: Game try opposite a constructive raise: 15-16"
+    },
+    "bergen.rebid.try_opposite_constructive.points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3D: Game try opposite a constructive raise: 15-16"
+    },
+    "bergen.second_call.bergen_constructive_raise.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "3C: Bergen: constructive raise, 4 {M}, 7-10 support points"
+    },
+    "bergen.second_call.bergen_limit_raise.hcp_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3D: Bergen: limit raise, 4 {M}, 11-12 support points"
+    },
+    "bergen.second_call.bergen_preemptive_raise.hcp_min": {
+     "value": 2,
+     "kind": "agreement",
+     "desc": "3M: Bergen: preemptive raise, four {M}, about 3-6"
+    },
+    "bergen.second_call.bergen_preemptive_raise.support_points_max": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3M: Bergen: preemptive raise, four {M}, about 3-6"
+    },
+    "bergen.second_call.bergen_preemptive_raise_6.hcp_max": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "3M: Bergen: preemptive raise, four {M}, about 3-6"
+    },
+    "drury.reverse_drury_full.points_max": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2D: Reverse Drury: a full opening, 13-14 points"
+    },
+    "drury.reverse_drury_full.points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2M: Sub-minimum: no game opposite a limit raise"
+    },
+    "drury.second_call.drury_limit_raise.hcp_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2C: Drury: 3+ {M}, limit-raise values"
+    },
+    "drury.second_call.drury_limit_raise.support_points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "2C: Drury: 3+ {M}, limit-raise values"
+    },
+    "drury.second_call.drury_limit_raise.support_points_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "2C: Drury: 3+ {M}, limit-raise values"
+    },
+    "drury.slam_try.points_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "3M: Slam try: 19+ points"
+    },
+    "game_tries.help_help_if.support_points_max": {
+     "value": 8,
+     "kind": "agreement",
+     "desc": "3y: No help in {x}, help in {y}: game if that is the suit"
+    },
+    "game_tries.help_help_if.support_points_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3y: No help in {x}, help in {y}: game if that is the suit"
+    },
+    "game_tries.partner_s_help.points_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "4trump: Partner's help in {y} is what I need: game"
+    },
+    "impossible_2s.later.stopped.support_points_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3C: Minimum: no game opposite the good raise"
+    },
+    "jacoby_2nt.rebid.shortness.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3N: 15-17, no shortness"
+    },
+    "jacoby_2nt.rebid.shortness_18.hcp_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3M: 18+, no shortness"
+    },
+    "jacoby_2nt.second_call.jacoby.support_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2N: Jacoby 2NT: 4+ {M}, game forcing"
+    },
+    "jump_raises.second_call.mixed_raise_support.hcp_min": {
+     "value": 5,
+     "kind": "agreement",
+     "desc": "3M: Mixed raise: four {M}, 7-10 support points"
+    },
+    "jump_raises.second_call.weak_jump_raise.hcp_min": {
+     "value": 2,
+     "kind": "agreement",
+     "desc": "3M: Weak jump raise: four {M}, about 3-6"
+    },
+    "jump_raises.second_call.weak_jump_raise.support_points_max": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3M: Weak jump raise: four {M}, about 3-6"
+    },
+    "jump_raises.second_call.weak_jump_raise_6.hcp_max": {
+     "value": 6,
+     "kind": "agreement",
+     "desc": "3M: Weak jump raise: four {M}, about 3-6"
+    },
+    "modified_jacoby_2nt.later.asks_opener_describe.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3D: Asks opener to describe the minimum"
+    },
+    "modified_jacoby_2nt.rebid.minimum_nothing_extra.hcp_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "4M: Minimum, 5-3-3-2, nothing extra"
+    },
+    "modified_jacoby_2nt.rebid.step.hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "3C: Minimum, 14 HCP or less: 3♦ asks"
+    },
+    "roudi.later.band.total_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "2N: Invitational, no fit"
+    },
+    "roudi.later.invitational_fit.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2C: Roudi: invitational or better, asks for support and strength"
+    },
+    "roudi.later.maximum.hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "2D: Minimum, at most two {M}"
+    },
+    "splinters.later.slam_try_control.hcp_length_points_wasted_hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "cheapest(C): Slam try: control bid in ♣"
+    },
+    "splinters.later.slam_try_control.tp_wasted_hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "cheapest(C): Slam try: control bid in ♣"
+    },
+    "splinters.later.slam_try_control_14.tp_wasted_hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "cheapest(C): Slam try: control bid in ♣"
+    },
+    "splinters.later.slam_try_control_15.tp_wasted_hcp_min": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "cheapest(C): Slam try: control bid in ♣"
+    },
+    "splinters.later.splinter_slam_interest.support_points_min": {
+     "value": 18,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 4+ hearts, slam interest, at most one spade"
+    },
+    "splinters.rebid.slam_try_control.hcp_length_points_wasted_hcp_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "cheapest(C): Slam try: control bid in ♣"
+    },
+    "splinters.rebid.splinter_most_spade.hcp_max": {
+     "value": 21,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 4 hearts, 17-21, at most one spade"
+    },
+    "splinters.rebid.splinter_most_spade.hcp_min": {
+     "value": 16,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 4 hearts, 17-21, at most one spade"
+    },
+    "splinters.rebid.splinter_most_spade.support_points_min": {
+     "value": 19,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 4 hearts, 17-21, at most one spade"
+    },
+    "splinters.rebid.splinter_most_spade_17.hcp_min": {
+     "value": 17,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 4 hearts, 17-21, at most one spade"
+    },
+    "splinters.second_call.splinter_values_most.hcp_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 4+ hearts, game values, at most one spade"
+    },
+    "splinters.second_call.splinter_values_most.hcp_min": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 4+ hearts, game values, at most one spade"
+    },
+    "splinters.second_call.splinter_values_most.support_points_min": {
+     "value": 13,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 4+ hearts, game values, at most one spade"
+    },
+    "splinters.second_call.splinter_values_most_11.hcp_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "4x: Splinter: 4+ {M}, game values, at most one {x} (their suit)"
+    },
+    "splinters.second_call.splinter_values_most_12.hcp_min": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3S: Splinter: 4+ hearts, 10-11, at most one spade"
+    },
+    "splinters.second_call.splinter_values_most_14.support_points_min": {
+     "value": 14,
+     "kind": "agreement",
+     "desc": "3x: Splinter: 5+ {m}, game values, at most one {x}"
+    },
+    "splinters.second_call.splinter_values_most_15.hcp_max": {
+     "value": 15,
+     "kind": "agreement",
+     "desc": "4x: Splinter: 4+ {M}, game values, at most one {x} (their suit)"
+    },
+    "bergen.second_call.bergen_constructive_raise.support_points_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3C: Bergen: constructive raise, 4 {M}, 7-10 support points"
+    },
+    "bergen.second_call.bergen_limit_raise.support_points_max": {
+     "value": 12,
+     "kind": "agreement",
+     "desc": "3D: Bergen: limit raise, 4 {M}, 11-12 support points"
+    },
+    "bergen.second_call.bergen_limit_raise.support_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "3C: Bergen: constructive raise, 4 {M}, 7-10 support points"
+    },
+    "impossible_2s.later.impossible_good_raise.total_points_min": {
+     "value": 11,
+     "kind": "agreement",
+     "desc": "2S: Impossible 2♠: good raise of {m}, 4+ {m}, 11+ points"
+    },
+    "jump_raises.second_call.mixed_raise_support.support_points_max": {
+     "value": 10,
+     "kind": "agreement",
+     "desc": "3M: Mixed raise: four {M}, 7-10 support points"
+    },
+    "jump_raises.second_call.mixed_raise_support.support_points_min": {
+     "value": 7,
+     "kind": "agreement",
+     "desc": "3M: Mixed raise: four {M}, 7-10 support points"
+    }
+   },
+   "compete": {
+    "enforce": {
+     "value": false,
+     "kind": "switch",
+     "desc": "Engine: act on we.compete in every `compete when` scope (off: shadow mode, the answer is only reported)"
+    },
+    "hcp_per_trick": {
+     "value": 300,
+     "min": 100,
+     "max": 600,
+     "kind": "judgment",
+     "desc": "Engine: we.compete's trick model, HCP of power a trick, hundredths (version 0: 3)"
+    },
+    "spread": {
+     "value": 125,
+     "min": 25,
+     "max": 300,
+     "kind": "judgment",
+     "desc": "Engine: we.compete's trick model, the spread of the trick split, hundredths of a trick (version 0: 1.25)"
+    },
+    "margin": {
+     "value": 0,
+     "min": -500,
+     "max": 500,
+     "kind": "judgment",
+     "desc": "Engine: we.compete, act must beat stop by this much (points at IMPs, percent at matchpoints)"
+    },
+    "leave_to_partner": {
+     "value": 0,
+     "min": 0,
+     "max": 500,
+     "kind": "judgment",
+     "desc": "Engine: we.compete, added to stop in the direct seat when partner still has a call (0 until fitted with the band, decision 5)"
+    },
+    "p_partscore": {
+     "value": 30,
+     "min": 0,
+     "max": 100,
+     "kind": "judgment",
+     "desc": "Engine: we.compete, their chance of doubling a failing contract of ours below the five level, percent"
+    },
+    "p_high": {
+     "value": 50,
+     "min": 0,
+     "max": 100,
+     "kind": "judgment",
+     "desc": "Engine: we.compete, their chance of doubling a failing contract of ours at the five level or higher, percent"
+    }
+   }
+  },
+  "profiles": {
+   "bba": {
+    "profile": {
+     "description": "BBA (EPBot) as probed; for A/B tests against BBA"
+    },
+    "tuning": {
+     "valuation.nt_length_points": 0,
+     "preempts.three_level.six_four_minors": true,
+     "preempts.weak_two.feature_answers": "any_honour",
+     "rebids.raise_on_hcp": true,
+     "rebids.jump_rebid_on_hcp": true,
+     "rebids.after_1c_1d": "walsh_12_17",
+     "rebids.after_1d_1m.nt_12_13": true,
+     "rebids.major_game.seven_13": true,
+     "rebids.after_major_raise.on_hcp": true,
+     "rebids.after_1s_1nt.jump_shift_hearts_min": 17,
+     "rebids.after_1m_1nt.jump_shift_minor_min": 18,
+     "rebids.after_1m_1nt.jump_shift_priority": 1,
+     "rebids.after_1s_1nt.majors_55_game": true,
+     "rebids.responder.raise_minor_on_7": true,
+     "rebids.responder.nt_game_after_own_bid": true,
+     "responses.two_over_one.hcp_only": true,
+     "responses.raises_on_hcp": true,
+     "responses.limit_raise": "hcp_shape",
+     "responses.one_nt.weak_three_card_raise": false,
+     "responses.over_1s.two_hearts_on_10": true,
+     "notrump.after_2nt.minor_slam_tries": false,
+     "notrump.systems_on.after_own_opening": false,
+     "notrump.after_invite.pass_declined_major": false,
+     "openings.strong_2c.natural_after_2nt": true,
+     "responses.second_call.invitational_jump_shift.hcp_only": true,
+     "notrump.minor_transfers.vs_double": true,
+     "competitive.vs_1nt.cue_transfer_two_suiter": true,
+     "competitive.vs_preempts.doubler_cue": true,
+     "notrump.transfers.spades_first_55": true,
+     "slam.gerber.after_stayman_2d": false,
+     "slam.exclusion.answers": "counted",
+     "notrump.stayman.declined_invite_shows_spades": true,
+     "notrump.stayman.minor_try_continuations": true,
+     "notrump.one_nt.responder_values": "fitted_counts",
+     "notrump.one_nt.invite_answer.mp": "band",
+     "notrump.one_nt.invite_answer.imps_nonvul": "band",
+     "notrump.one_nt.invite_answer.imps_vul": "band",
+     "notrump.one_nt.invite_floor.imps_nonvul": "band",
+     "notrump.one_nt.invite_floor.imps_vul": "band",
+     "notrump.one_nt.quant_answer": "hcp",
+     "notrump.after_2nt.responder_values": "hcp",
+     "notrump.smolen.game_values": "hcp",
+     "notrump.stayman.ask": "any_shape_hcp",
+     "notrump.stayman.responder_values": "fitted_counts",
+     "notrump.stayman.fit_invite_answer": "points",
+     "notrump.stayman.three_minor": "game_values",
+     "slam.gerber.ask_values": "hcp",
+     "valuation.hand_quality.fitted.nt_invite_mp": {
+      "2-2-4-5": [
+       738,
+       425,
+       300,
+       205,
+       95,
+       3,
+       -18,
+       -74
+      ],
+      "2-2-5-4": [
+       767,
+       421,
+       300,
+       207,
+       94,
+       -1,
+       -13,
+       -53
+      ],
+      "2-3-3-5": [
+       694,
+       387,
+       300,
+       177,
+       70,
+       27,
+       -1,
+       0
+      ],
+      "2-3-4-4": [
+       703,
+       393,
+       300,
+       189,
+       88,
+       8,
+       -95,
+       0
+      ],
+      "2-3-5-3": [
+       767,
+       433,
+       300,
+       194,
+       95,
+       0,
+       -52,
+       0
+      ],
+      "3-2-3-5": [
+       739,
+       441,
+       300,
+       186,
+       89,
+       17,
+       0,
+       -54
+      ],
+      "3-2-4-4": [
+       747,
+       415,
+       300,
+       184,
+       88,
+       33,
+       0,
+       -8
+      ],
+      "3-2-5-3": [
+       740,
+       401,
+       300,
+       190,
+       87,
+       7,
+       0,
+       -11
+      ],
+      "3-3-2-5": [
+       726,
+       398,
+       300,
+       190,
+       83,
+       38,
+       0,
+       0
+      ],
+      "3-3-3-4": [
+       825,
+       402,
+       300,
+       203,
+       91,
+       76,
+       0,
+       0
+      ],
+      "3-3-4-3": [
+       822,
+       400,
+       300,
+       200,
+       88,
+       74,
+       0,
+       0
+      ],
+      "3-3-5-2": [
+       746,
+       399,
+       300,
+       200,
+       92,
+       1,
+       0,
+       0
+      ],
+      "any": [
+       800,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "valuation.hand_quality.fitted.nt_game_mp": {
+      "2-2-4-5": [
+       912,
+       370,
+       300,
+       197,
+       102,
+       20,
+       -16,
+       -74
+      ],
+      "2-2-5-4": [
+       921,
+       378,
+       300,
+       194,
+       104,
+       26,
+       -20,
+       -43
+      ],
+      "2-3-3-5": [
+       934,
+       410,
+       300,
+       182,
+       84,
+       34,
+       -1,
+       0
+      ],
+      "2-3-4-4": [
+       926,
+       375,
+       300,
+       199,
+       108,
+       23,
+       -75,
+       0
+      ],
+      "2-3-5-3": [
+       928,
+       389,
+       300,
+       201,
+       102,
+       25,
+       -50,
+       0
+      ],
+      "3-2-3-5": [
+       928,
+       373,
+       300,
+       203,
+       108,
+       27,
+       0,
+       -82
+      ],
+      "3-2-4-4": [
+       931,
+       389,
+       300,
+       183,
+       91,
+       38,
+       0,
+       -40
+      ],
+      "3-2-5-3": [
+       942,
+       410,
+       300,
+       195,
+       86,
+       35,
+       0,
+       -2
+      ],
+      "3-3-2-5": [
+       980,
+       407,
+       300,
+       204,
+       100,
+       51,
+       0,
+       0
+      ],
+      "3-3-3-4": [
+       985,
+       396,
+       300,
+       206,
+       103,
+       47,
+       0,
+       0
+      ],
+      "3-3-4-3": [
+       989,
+       397,
+       300,
+       209,
+       104,
+       46,
+       0,
+       0
+      ],
+      "3-3-5-2": [
+       976,
+       409,
+       300,
+       207,
+       102,
+       44,
+       0,
+       0
+      ],
+      "any": [
+       1000,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "valuation.hand_quality.fitted.nt_invite_imps": {
+      "2-2-4-5": [
+       735,
+       431,
+       300,
+       204,
+       94,
+       3,
+       -7,
+       -80
+      ],
+      "2-2-5-4": [
+       770,
+       423,
+       300,
+       206,
+       95,
+       1,
+       -19,
+       -52
+      ],
+      "2-3-3-5": [
+       711,
+       404,
+       300,
+       185,
+       75,
+       28,
+       -7,
+       0
+      ],
+      "2-3-4-4": [
+       699,
+       394,
+       300,
+       189,
+       88,
+       6,
+       -99,
+       0
+      ],
+      "2-3-5-3": [
+       762,
+       434,
+       300,
+       195,
+       96,
+       -3,
+       -54,
+       0
+      ],
+      "3-2-3-5": [
+       739,
+       444,
+       300,
+       185,
+       90,
+       18,
+       0,
+       -60
+      ],
+      "3-2-4-4": [
+       755,
+       418,
+       300,
+       184,
+       91,
+       31,
+       0,
+       -5
+      ],
+      "3-2-5-3": [
+       733,
+       399,
+       300,
+       191,
+       89,
+       -2,
+       0,
+       -7
+      ],
+      "3-3-2-5": [
+       747,
+       408,
+       300,
+       194,
+       89,
+       37,
+       0,
+       0
+      ],
+      "3-3-3-4": [
+       822,
+       405,
+       300,
+       201,
+       92,
+       78,
+       0,
+       0
+      ],
+      "3-3-4-3": [
+       816,
+       401,
+       300,
+       195,
+       92,
+       80,
+       0,
+       0
+      ],
+      "3-3-5-2": [
+       739,
+       395,
+       300,
+       196,
+       98,
+       -7,
+       0,
+       0
+      ],
+      "any": [
+       800,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "valuation.hand_quality.fitted.nt_game_imps": {
+      "2-2-4-5": [
+       745,
+       354,
+       300,
+       187,
+       76,
+       2,
+       -22,
+       -151
+      ],
+      "2-2-5-4": [
+       747,
+       354,
+       300,
+       180,
+       83,
+       2,
+       -33,
+       -117
+      ],
+      "2-3-3-5": [
+       814,
+       423,
+       300,
+       176,
+       88,
+       27,
+       -63,
+       0
+      ],
+      "2-3-4-4": [
+       778,
+       349,
+       300,
+       192,
+       98,
+       10,
+       -149,
+       0
+      ],
+      "2-3-5-3": [
+       819,
+       391,
+       300,
+       200,
+       100,
+       10,
+       -125,
+       0
+      ],
+      "3-2-3-5": [
+       767,
+       365,
+       300,
+       194,
+       89,
+       11,
+       0,
+       -165
+      ],
+      "3-2-4-4": [
+       789,
+       378,
+       300,
+       174,
+       86,
+       27,
+       0,
+       -91
+      ],
+      "3-2-5-3": [
+       810,
+       414,
+       300,
+       179,
+       90,
+       28,
+       0,
+       -64
+      ],
+      "3-3-2-5": [
+       862,
+       408,
+       300,
+       200,
+       93,
+       28,
+       0,
+       0
+      ],
+      "3-3-3-4": [
+       980,
+       399,
+       300,
+       206,
+       108,
+       66,
+       0,
+       0
+      ],
+      "3-3-4-3": [
+       983,
+       397,
+       300,
+       208,
+       110,
+       63,
+       0,
+       0
+      ],
+      "3-3-5-2": [
+       869,
+       411,
+       300,
+       202,
+       96,
+       29,
+       0,
+       0
+      ],
+      "any": [
+       1000,
+       400,
+       300,
+       200,
+       100,
+       50
+      ]
+     },
+     "valuation.hand_quality.fitted.stay_nt_mp": {
+      "any": [
+       942,
+       394,
+       300,
+       195,
+       87,
+       31,
+       -170,
+       -18,
+       -1,
+       4,
+       0,
+       -3,
+       87,
+       -3,
+       -13,
+       11
+      ]
+     },
+     "valuation.hand_quality.fitted.stay_nt_imps": {
+      "any": [
+       699,
+       393,
+       300,
+       195,
+       87,
+       35,
+       -220,
+       -31,
+       -213,
+       -82,
+       0,
+       0,
+       71,
+       -82,
+       -169,
+       -213
+      ]
+     },
+     "valuation.hand_quality.fitted.stay_raise_h_mp": {
+      "any": [
+       723,
+       395,
+       300,
+       194,
+       81,
+       -1,
+       -2,
+       0,
+       -149,
+       -19,
+       0,
+       14,
+       -1,
+       9,
+       76,
+       75
+      ]
+     },
+     "valuation.hand_quality.fitted.stay_raise_h_imps": {
+      "any": [
+       734,
+       413,
+       300,
+       201,
+       93,
+       1,
+       -6,
+       0,
+       -126,
+       -15,
+       0,
+       12,
+       2,
+       9,
+       68,
+       55
+      ]
+     },
+     "valuation.hand_quality.fitted.stay_game_h_mp": {
+      "any": [
+       862,
+       396,
+       300,
+       192,
+       67,
+       3,
+       13,
+       0,
+       -167,
+       -57,
+       0,
+       20,
+       -4,
+       -17,
+       25,
+       179
+      ]
+     },
+     "valuation.hand_quality.fitted.stay_game_h_imps": {
+      "any": [
+       639,
+       420,
+       300,
+       193,
+       71,
+       9,
+       28,
+       0,
+       -339,
+       -137,
+       0,
+       14,
+       4,
+       -110,
+       -144,
+       -5
+      ]
+     },
+     "valuation.hand_quality.fitted.stay_raise_s_mp": {
+      "any": [
+       738,
+       404,
+       300,
+       196,
+       87,
+       1,
+       0,
+       -34,
+       -134,
+       3,
+       0,
+       1,
+       19,
+       4,
+       45,
+       83
+      ]
+     },
+     "valuation.hand_quality.fitted.stay_raise_s_imps": {
+      "any": [
+       715,
+       407,
+       300,
+       199,
+       101,
+       4,
+       0,
+       -44,
+       -86,
+       -11,
+       0,
+       5,
+       17,
+       -1,
+       9,
+       83
+      ]
+     },
+     "valuation.hand_quality.fitted.stay_game_s_mp": {
+      "any": [
+       874,
+       412,
+       300,
+       194,
+       67,
+       2,
+       0,
+       -21,
+       -116,
+       -36,
+       0,
+       9,
+       14,
+       -17,
+       -3,
+       129
+      ]
+     },
+     "valuation.hand_quality.fitted.stay_game_s_imps": {
+      "any": [
+       660,
+       432,
+       300,
+       200,
+       75,
+       4,
+       0,
+       -14,
+       -273,
+       -112,
+       0,
+       4,
+       27,
+       -104,
+       -177,
+       -42
+      ]
+     }
+    },
+    "card": {
+     "bidding_conventions/stayman:slam_tries": "bba",
+     "bidding_conventions/stayman:invite_five_major": "none"
+    }
+   },
+   "ben": {
+    "profile": {
+     "description": "BEN (Lorand Dali's neural bidder) as Rusty's partner and opponent"
+    },
+    "tuning": {}
+   },
+   "brill": {
+    "profile": {
+     "description": "Brill robots (the dailies)"
+    },
+    "tuning": {
+     "preempts.weak_two.treatment": "side_major_four",
+     "preempts.three_level.side_major_four": true,
+     "preempts.four_level.natural_minor": true,
+     "rebids.after_overcall.spades_before_nt": true,
+     "rebids.after_1m_1nt_2nt.club_stop": true,
+     "responses.limit_raise": "four_trumps",
+     "responses.one_nt.weak_three_card_raise": false,
+     "responses.single_raise.constructive_2_1": false,
+     "responses.soloway.hcp_16": true,
+     "competitive.after_double.truscott_minor": true,
+     "competitive.after_double.splinters": true,
+     "competitive.nt_overcall.semibalanced": true,
+     "competitive.cappelletti.hcp_10": true,
+     "competitive.jordan.three_trumps": true,
+     "doubles.penalty.strict": true,
+     "notrump.super_accept.jump_minimum": true,
+     "slam.after_2c_3nt.gerber": true,
+     "openings.three_nt.no_five_major": true,
+     "rebids.impossible_2s.five_card_minor": true,
+     "rebids.nmf.off_after_minor_rebid": true,
+     "notrump.transfers.completion_denies_four": true,
+     "notrump.transfers.splinters": true,
+     "notrump.texas.over_3nt_opening": true,
+     "slam.over_3nt_opening.gerber": true,
+     "rebids.after_1c_1d.no_walsh_1nt": true,
+     "rebids.after_1m_1nt.two_nt_17_18": true,
+     "rebids.two_over_one.new_suit_extras_min": 14
+    }
+   },
+   "gib": {
+    "profile": {
+     "description": "GIB (BBO's robot), as its bidding tree shows; for A/B tests"
+    },
+    "tuning": {
+     "preempts.weak_two.treatment": "no_side_four",
+     "rebids.after_overcall.spades_before_nt": true,
+     "openings.third_seat.light_major": false
+    }
+   },
+   "standard": {
+    "profile": {
+     "description": "Textbook (standard) treatments where the default is modern"
+    },
+    "tuning": {
+     "preempts.weak_two.treatment": "textbook",
+     "preempts.weak_two.textbook_responses": true,
+     "rebids.after_1c_1d": "up_the_line",
+     "openings.one_level.ten_count_clause": false
     }
    }
   }
