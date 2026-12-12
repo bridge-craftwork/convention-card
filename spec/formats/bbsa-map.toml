@@ -336,3 +336,8 @@ when = { "general.system_category" = "precision" }
 "minor_openings.one_club.art_forcing" = true
 "major_openings.five_card_majors"     = true
 "major_openings.min_length_1st_2nd"   = 5
+# The strong club is played: strength-first responses (Neill's Standard
+# Modern Precision, and what BBA's Precision cards play). The other
+# precision_1c treatments keep the pack's defaults; BBA has no key for them.
+"minor_openings.precision_1c.play"      = true
+"minor_openings.precision_1c.responses" = "strength"
