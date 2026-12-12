@@ -341,3 +341,6 @@ when = { "general.system_category" = "precision" }
 # precision_1c treatments keep the pack's defaults; BBA has no key for them.
 "minor_openings.precision_1c.play"      = true
 "minor_openings.precision_1c.responses" = "strength"
+# BBA's Precision cards open balanced 20-21 with 1C and rebid 2NT (black-box
+# probes, rusty-bidding-bot probes/bba-2nt-*.toml); the stock SMP card sets smp.
+"minor_openings.precision_1c.two_nt_opening" = "bba"
