@@ -716,7 +716,10 @@
     "general.forcing_opening_2c": false,
     "minor_openings.one_club.art_forcing": true,
     "major_openings.five_card_majors": true,
-    "major_openings.min_length_1st_2nd": 5
+    "major_openings.min_length_1st_2nd": 5,
+    "minor_openings.precision_1c.play": true,
+    "minor_openings.precision_1c.responses": "strength",
+    "minor_openings.precision_1c.two_nt_opening": "bba"
    }
   }
  ]
