@@ -128,6 +128,7 @@
 "stayman.puppet_1nt"       = { kind = "bool", label = "Puppet Stayman over 1NT (3♣)", aliases = ["notrump.stayman.puppet"], desc = "Bridge Classroom's editor, its PDFs and the BBO and Bridgodex importers write notrump.stayman.puppet for this (BBO's 1NPuppet, the Classic card's 1NT box)", skill = "bidding_conventions/puppet_stayman", level = 7 }
 "stayman.puppet_2nt"       = { kind = "bool", label = "2NT: Puppet Stayman (3♣)", desc = "Over 2NT (and 2♣–2♦–2NT), 3♣ asks for a four- or five-card major", skill = "bidding_conventions/puppet_stayman", level = 7 }
 "stayman.over_2nt_both_majors" = { kind = "bool", label = "2NT–3♣–3NT shows both majors", desc = "Stayman-style 3♣ over 2NT; opener's 3NT shows 4-4 in the majors", level = 4, skill = "bidding_conventions/stayman" }
+"stayman.slam_tries"       = { kind = "enum", options = ["standard", "bba", "reverse_baze"], default = "standard", label = "Stayman: slam tries after a major answer", desc = "Responder's 3-of-the-other-major and 4♣/4♦ after 1NT–2♣–2♥/2♠ (and 4♣/4♦ after 2♦). standard: three of the other major is a forcing raise of opener's major with slam interest, 4♣/4♦ splinters. bba: 4♣/4♦ are natural slam tries with six of the minor (after 2♦ too), as BBA plays them. reverse_baze (over 1NT): three of the other major a forcing raise with a short side suit (the next step asks), 4♣ a slam try with the fit and no shortness, 4♦ keycard in opener's major.", skill = "bidding_conventions/stayman", level = 4 }
 "smolen.play"              = { kind = "bool", label = "Smolen", skill = "bidding_conventions/smolen", level = 4 }
 "minor_suit_stayman.play"  = { kind = "bool", label = "Minor Suit Stayman (1NT–2♠)", level = 6, skill = "bidding_conventions/minor_suit_stayman" }
 "minor_suit_stayman.over_2nt" = { kind = "bool", label = "Minor Suit Stayman over 2NT", level = 6, skill = "bidding_conventions/minor_suit_stayman" }
@@ -274,6 +275,23 @@
 "one_diamond.nf0"          = { kind = "bool", label = "1♦ NF0" }
 "one_club.one_diamond_response" = { kind = "text", label = "1♣–1♦ response", desc = "What a 1♦ response to 1♣ shows (the New card's 1♦ line under 1♣)" }
 "one_club.art_forcing"     = { kind = "bool", label = "1♣ artificial forcing" }
+"precision_1c.play" = { kind = "bool", label = "Precision 1♣", skill = "bidding_conventions/precision_1c", level = 7 }
+"precision_1c.responses"     = { kind = "enum", options = ["strength", "natural"], default = "strength", label = "Responses to 1♣", desc = "strength: 1♦ 0-7, 1♥ 8-11 any shape but 4441, 12+ hands bid their suit; natural: positives bid their suit", skill = "bidding_conventions/precision_1c", level = 7 }
+"precision_1c.min_hcp"       = { kind = "int", min = 15, max = 18, default = 16, label = "1♣: minimum HCP", desc = "Points for the strong club, before upgrades and downgrades", skill = "bidding_conventions/precision_1c", level = 7 }
+"precision_1c.min_hcp_balanced" = { kind = "int", min = 16, max = 19, default = 17, label = "1♣: minimum HCP, balanced", desc = "A balanced hand opens 1NT below this", skill = "bidding_conventions/precision_1c", level = 7 }
+"precision_1c.impossible_negative" = { kind = "bool", label = "Impossible negative", desc = "A 1♦ response may hold a 4441 hand of 8-10 points, which has no positive response", skill = "bidding_conventions/precision_1c", level = 8 }
+"precision_1c.three_suited"  = { kind = "enum", options = ["two_s", "by_shortness"], default = "two_s", label = "Three-suited positives", desc = "two_s: 2♠ shows the 4441 hand; by_shortness: jumps show the singleton or void (12+)", skill = "bidding_conventions/precision_1c", level = 8 }
+"precision_1c.passed_hand"   = { kind = "bool", default = true, label = "Positive responses by a passed hand", desc = "A passed hand answers the 1♣ opening with the same positive responses", skill = "bidding_conventions/precision_1c", level = 7 }
+"precision_1c.rebid_ladder"  = { kind = "enum", options = ["smp", "heart_relay", "gf_relay"], default = "smp", label = "Opener's rebids after 1♣-1♦", desc = "smp: 1NT 17-19, 2NT 22-24, 3NT 25-27; heart_relay: 1♥ is hearts or a balanced 20+, then 1NT 17-19 (Dubois); gf_relay: 2♥ is a game-forcing relay to 2♠ (Lambie-Hanson)", skill = "bidding_conventions/precision_1c", level = 8 }
+"precision_1c.kokish"        = { kind = "bool", label = "Kokish after 1♣-1♦", desc = "1♣-1♦-2♥ is a game-forcing relay to 2♠, then 2NT shows 25-26 balanced", skill = "bidding_conventions/precision_1c", level = 8 }
+"precision_1c.vs_interference" = { kind = "enum", options = ["smp", "pass_double", "transfer"], default = "smp", label = "Over their interference to 1♣", desc = "smp: semipositive double, systems on over low overcalls; pass_double: pass 0-5, double or redouble by strength (Dubois); transfer: submarine transfers (Lambie-Hanson)", skill = "bidding_conventions/precision_1c", level = 8 }
+"precision_1c.tab"           = { kind = "bool", label = "TAB (trump asking bid)", desc = "After a positive response shows or implies a suit, a bid that asks about the trump suit", skill = "bidding_conventions/precision_1c", level = 9 }
+"precision_1c.tab4"          = { kind = "bool", label = "TAB4 (trump ask at the four level)", desc = "The trump asking bid when the agreed suit is a major and the ask would pass 3NT", skill = "bidding_conventions/precision_1c", level = 9 }
+"precision_1c.sab"           = { kind = "bool", label = "SAB (side-suit asking bid)", desc = "A bid that asks about the quality of a side suit", skill = "bidding_conventions/precision_1c", level = 9 }
+"precision_1c.scab"          = { kind = "bool", label = "SCAB (side-suit control asking bid)", desc = "A bid that asks which controls a side suit holds", skill = "bidding_conventions/precision_1c", level = 9 }
+"precision_1c.cab"           = { kind = "bool", label = "CAB (control asking bid)", desc = "A bid that asks for the controls held, answered by steps", skill = "bidding_conventions/precision_1c", level = 9 }
+"precision_1c.beta"          = { kind = "bool", label = "Beta (control steps)", desc = "After a positive response, the steps above the opener's rebid show controls in order, before any trump ask", skill = "bidding_conventions/precision_1c", level = 9 }
+"precision_1c.two_nt_opening" = { kind = "enum", options = ["smp", "smp_19_20", "bba"], default = "smp", label = "2NT opening", desc = "smp: balanced 20-21; smp_19_20: balanced 19-20 (1NT 14-16); bba: no 2NT opening, balanced 20-22 bids 1C then 2NT", skill = "bidding_conventions/precision_1c", level = 8 }
 "one_club.transfer_resp"   = { kind = "bool", label = "Transfer responses to 1♣", skill = "bidding_conventions/transfer_walsh", level = 9 }
 "one_club.one_nt_range_min" = { kind = "int", label = "1♣–1NT range: minimum", min = 0, max = 20 }
 "one_club.one_nt_range_min_plus" = { kind = "bool", label = "1♣–1NT range: minimum has a plus", choice = "minor_openings.one_club.one_nt_range_min_qualifier", desc = "A good hand at that end: the range written with a plus (\"14+-17\" is a good 14 to 17)" }
@@ -388,6 +406,7 @@
 "benjamin.play"            = { kind = "bool", label = "Benjamin 2♦", skill = "bidding_conventions/benjamin_2d", level = 8 }
 "french_2d.play"           = { kind = "bool", label = "French 2♦", skill = "bidding_conventions/french_2d", level = 8 }
 "precision_2d.play"        = { kind = "bool", label = "Precision 2♦", skill = "bidding_conventions/precision_2d", level = 7 }
+"precision_2d.shapes"        = { kind = "enum", options = ["4414_4405", "with_4315"], default = "4414_4405", label = "Precision 2♦ shapes", desc = "4414_4405: the 4-4-1-4 and 4-4-0-5 hands; with_4315: also 4-3-1-5 and 3-4-1-5 (Neill)", skill = "bidding_conventions/precision_2d", level = 7 }
 "polish_two_suiters.play"  = { kind = "bool", label = "Polish two-suiters", skill = "bidding_conventions/polish_two_suiters", level = 9 }
 "wilkosz.play"             = { kind = "bool", label = "Wilkosz 2♦", skill = "bidding_conventions/wilkosz", level = 9 }
 # --- begin: Bridge-Classroom card fields (bc-export) ---
@@ -514,6 +533,7 @@
 "min_offshape_to"          = { kind = "bool", label = "Minimum off-shape takeout doubles" }
 # --- begin: Bridge-Classroom card fields (bc-export) ---
 "notes"                    = { kind = "text", label = "Double notes (card write-in)", note = true }
+"two_suit_takeout.play" = { kind = "bool", label = "Two-suit takeout double", desc = "Double of their second suit shows the other two suits", skill = "competitive_bidding/takeout_doubles", level = 4 }
 # --- end: Bridge-Classroom card fields (bc-export) ---
 
 [competitive]
@@ -549,6 +569,7 @@
 "cue_bid_raise.play"       = { kind = "bool", label = "Cue-bid raise", skill = "competitive_bidding/support_cuebids", level = 4 }
 "lead_directing_double.play" = { kind = "bool", label = "Lead-directing doubles", skill = "competitive_bidding/lead_directing_doubles", level = 5 }
 "lebensohl_weak_twos.play" = { kind = "bool", label = "Lebensohl after doubling a weak two", aliases = ["vs_preempts.lebensohl_response"], skill = "competitive_bidding/lebensohl", level = 7 }
+"lebensohl_after_1m.play"    = { kind = "bool", default = true, label = "Lebensohl after our 1m is overcalled", desc = "2NT relay after their two-level overcall of our 1m", skill = "competitive_bidding/lebensohl", level = 5 }
 "rubensohl_after_double.play" = { kind = "bool", label = "Rubensohl after doubling a weak two", skill = "competitive_bidding/rubensohl", level = 9 }
 "sandwich_nt.play"         = { kind = "bool", label = "Sandwich NT", skill = "competitive_bidding/sandwich_nt", level = 7 }
 "snapdragon.play"          = { kind = "bool", label = "Snapdragon doubles", skill = "competitive_bidding/snapdragon", level = 8 }
