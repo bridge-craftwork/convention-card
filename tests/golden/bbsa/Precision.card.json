@@ -287,7 +287,8 @@
       "play": false
     },
     "precision_2d": {
-      "play": true
+      "play": true,
+      "shapes": "with_4315"
     },
     "reverse_flannery": {
       "two_h": false,
