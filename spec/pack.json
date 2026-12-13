@@ -1,6 +1,6 @@
 {
  "generated_from": "bridge-common-conventions pack.json (do not edit: node scripts/sync_pack.mjs)",
- "source_commit": "054167e697379e3c8ed8a2f81dd7c7e0aa533db3",
+ "source_commit": "dcf112a09c8251124926386907ed0ecadb5ada34",
  "schema": "pack/v1",
  "pack": {
   "name": "bridge-common-conventions",
