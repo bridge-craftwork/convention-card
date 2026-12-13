@@ -114,6 +114,7 @@
     "schema_version": "3.2",
     "conventions": {
      "competitive_bidding/lebensohl": {
+      "after_1m": false,
       "after_weak_two_double": true,
       "over_1nt_interference": false
      }

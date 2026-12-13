@@ -179,6 +179,7 @@
 "Landy"                     = { set = { "competitive.vs_1nt_strong.system" = "landy" } }
 "Multi-Landy"               = { set = { "competitive.vs_1nt_strong.system" = "multi_landy" } }
 "Lebensohl after double"    = "competitive.lebensohl_weak_twos.play"
+"Lebensohl after 1m"        = "competitive.lebensohl_after_1m.play"
 "Rubensohl after double"    = "competitive.rubensohl_after_double.play"
 "Snapdragon Double"         = "competitive.snapdragon.play"
 "BROMAD"                    = "competitive.bromad.play"
@@ -188,6 +189,7 @@
 "Fit showing jumps"         = "competitive.fit_showing_jumps.play"
 "Jordan Truscott 2NT"       = "competitive.jordan_2nt.play"
 "1X-(Y)-2Z forcing"         = "competitive.new_suit_after_overcall_forcing"
+"Two suit takeout double"   = "doubles.two_suit_takeout.play"
 "(1X)-1Y-(1Z)-2Z natural"   = "overcalls.responses.natural_in_responders_suit"
 "1X-(1Y)-2Z weak"           = { set = { "competitive.jump_shift_after_overcall" = "weak" } }
 "1X-(1Y)-2Z strong"         = { set = { "competitive.jump_shift_after_overcall" = "strong" } }
@@ -336,3 +338,11 @@ when = { "general.system_category" = "precision" }
 "minor_openings.one_club.art_forcing" = true
 "major_openings.five_card_majors"     = true
 "major_openings.min_length_1st_2nd"   = 5
+# The strong club is played: strength-first responses (Neill's Standard
+# Modern Precision, and what BBA's Precision cards play). The other
+# precision_1c treatments keep the pack's defaults; BBA has no key for them.
+"minor_openings.precision_1c.play"      = true
+"minor_openings.precision_1c.responses" = "strength"
+# BBA's Precision cards open balanced 20-21 with 1C and rebid 2NT (black-box
+# probes, rusty-bidding-bot probes/bba-2nt-*.toml); the stock SMP card sets smp.
+"minor_openings.precision_1c.two_nt_opening" = "bba"

@@ -508,6 +508,7 @@
   }
  },
  "Lebensohl after double": "competitive.lebensohl_weak_twos.play",
+ "Lebensohl after 1m": "competitive.lebensohl_after_1m.play",
  "Rubensohl after double": "competitive.rubensohl_after_double.play",
  "Snapdragon Double": "competitive.snapdragon.play",
  "BROMAD": "competitive.bromad.play",
@@ -517,6 +518,7 @@
  "Fit showing jumps": "competitive.fit_showing_jumps.play",
  "Jordan Truscott 2NT": "competitive.jordan_2nt.play",
  "1X-(Y)-2Z forcing": "competitive.new_suit_after_overcall_forcing",
+ "Two suit takeout double": "doubles.two_suit_takeout.play",
  "(1X)-1Y-(1Z)-2Z natural": "overcalls.responses.natural_in_responders_suit",
  "1X-(1Y)-2Z weak": {
   "set": {
@@ -714,7 +716,10 @@
     "general.forcing_opening_2c": false,
     "minor_openings.one_club.art_forcing": true,
     "major_openings.five_card_majors": true,
-    "major_openings.min_length_1st_2nd": 5
+    "major_openings.min_length_1st_2nd": 5,
+    "minor_openings.precision_1c.play": true,
+    "minor_openings.precision_1c.responses": "strength",
+    "minor_openings.precision_1c.two_nt_opening": "bba"
    }
   }
  ]
