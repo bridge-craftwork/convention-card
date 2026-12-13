@@ -23,6 +23,9 @@
     "leaping_michaels": {
       "play": true
     },
+    "lebensohl_after_1m": {
+      "play": false
+    },
     "lebensohl_weak_twos": {
       "play": false
     },
@@ -67,6 +70,9 @@
     "support": {
       "play": true,
       "rdbl": true
+    },
+    "two_suit_takeout": {
+      "play": true
     }
   },
   "general": {
@@ -126,6 +132,11 @@
     "may_hold_5_card_major": true,
     "one_club": {
       "art_forcing": true
+    },
+    "precision_1c": {
+      "play": true,
+      "responses": "strength",
+      "two_nt_opening": "bba"
     },
     "walsh": {
       "play": true
@@ -304,7 +315,6 @@
     "Jordan Truscott 2NT defence": 1,
     "Kickback 0123": 0,
     "King ask by 5NT inviting": 0,
-    "Lebensohl after 1m": 0,
     "Natural 3N entering style": 1,
     "Opponent type": 0,
     "Rubensohl after 1m": 1,
@@ -312,7 +322,6 @@
     "Strength Lawrence structure": 1,
     "Support 1NT": 1,
     "Surplus pass": 0,
-    "Transfers if RHO passes": 0,
-    "Two suit takeout double": 1
+    "Transfers if RHO passes": 0
   }
 }
