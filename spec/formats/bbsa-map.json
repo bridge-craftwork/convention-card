@@ -719,7 +719,8 @@
     "major_openings.min_length_1st_2nd": 5,
     "minor_openings.precision_1c.play": true,
     "minor_openings.precision_1c.responses": "strength",
-    "minor_openings.precision_1c.two_nt_opening": "bba"
+    "minor_openings.precision_1c.two_nt_opening": "bba",
+    "two_level.precision_2d.shapes": "with_4315"
    }
   }
  ]
