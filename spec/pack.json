@@ -1,6 +1,6 @@
 {
  "generated_from": "bridge-common-conventions pack.json (do not edit: node scripts/sync_pack.mjs)",
- "source_commit": "e37967b947a2f263fb3fb7de23c014466525b65b",
+ "source_commit": "054167e697379e3c8ed8a2f81dd7c7e0aa533db3",
  "schema": "pack/v1",
  "pack": {
   "name": "bridge-common-conventions",
@@ -692,6 +692,32 @@
     }
    }
   },
+  "bidding_conventions/grammy": {
+   "id": "bidding_conventions/grammy",
+   "name": "Grammy",
+   "source": "proposed",
+   "level": 10,
+   "contexts": [
+    "responses_rebids"
+   ],
+   "names": [
+    "Grammy",
+    "1M-2C relay"
+   ],
+   "confirm_names": [
+    "Grammy"
+   ],
+   "summary": "After a major-suit opening, a game-forcing 2♣ response is a relay: opener\ndescribes the hand type first, then the second suit by its rank (high,\nmiddle, equal or low), then the shortness.\n",
+   "see": [
+    {
+     "title": "KK Relay",
+     "by": "Karen McCallum and Kit Woolsey",
+     "site": "Bridge Winners Press",
+     "kind": "book",
+     "chapter": 20
+    }
+   ]
+  },
   "bidding_conventions/grand_slam_force": {
    "id": "bidding_conventions/grand_slam_force",
    "name": "Grand slam force",
@@ -1034,6 +1060,45 @@
      "label": "Kickback 0314",
      "level": 9,
      "choice": "slam.kickback_responses"
+    }
+   }
+  },
+  "bidding_conventions/kk_relay": {
+   "id": "bidding_conventions/kk_relay",
+   "name": "KK Relay",
+   "source": "proposed",
+   "level": 10,
+   "contexts": [
+    "minor_openings"
+   ],
+   "names": [
+    "KK Relay",
+    "Kit Woolsey relay",
+    "McCallum Woolsey relay"
+   ],
+   "summary": "A symmetric-style relay system over a Precision 1♣ positive. The\nrelayer asks, the other hand describes its hand type (balanced, one-suited,\ntwo-suited, three-suited) and then its exact shape by steps, and the\nauction ends with a control ask and denial cue bids before slam.\n",
+   "see": [
+    {
+     "title": "KK Relay",
+     "by": "Karen McCallum and Kit Woolsey",
+     "site": "Bridge Winners Press",
+     "kind": "book"
+    }
+   ],
+   "treatments": {
+    "control_ask": {
+     "kind": "bool",
+     "label": "Control Ask",
+     "desc": "After the shape is known, a bid asks the controls held",
+     "default": true,
+     "level": 10
+    },
+    "denial_cuebids": {
+     "kind": "bool",
+     "label": "Denial cue bids",
+     "desc": "Once the shape is known, a cue bid shows no control there",
+     "default": true,
+     "level": 10
     }
    }
   },
@@ -1741,7 +1806,236 @@
    "confirm_names": [
     "Strong club"
    ],
-   "summary": "In Precision, an opening 1♣ is artificial and forcing: it shows a strong\nhand, 16 points or more, and says nothing about clubs. Responder's 1♦ is\nthe negative, and other responses are positive and forcing to game.\n"
+   "summary": "In Precision, an opening 1♣ is artificial and forcing: it shows a strong\nhand, 16 points or more, and says nothing about clubs. Responder's 1♦ is\nthe negative, and other responses are positive and forcing to game.\n",
+   "see": [
+    {
+     "title": "Standard Modern Precision, 2nd edition",
+     "by": "Daniel Neill",
+     "site": "Master Point Press",
+     "kind": "book"
+    },
+    {
+     "title": "Precision Notes",
+     "by": "Chris Lambie-Hanson and Marla Slusky",
+     "url": "https://math.cmu.edu/~clambieh/precision.pdf"
+    },
+    {
+     "title": "Imprecise Precision",
+     "by": "Paul F. Dubois",
+     "kind": "book"
+    }
+   ],
+   "treatments": {
+    "responses": {
+     "kind": "enum",
+     "label": "Responses to 1♣",
+     "desc": "strength: 1♦ 0-7, 1♥ 8-11 any shape but 4441, 12+ hands bid their suit; natural: positives bid their suit",
+     "options": [
+      "strength",
+      "natural"
+     ],
+     "default": "strength",
+     "level": 7
+    },
+    "min_hcp": {
+     "kind": "int",
+     "label": "1♣: minimum HCP",
+     "desc": "Points for the strong club, before upgrades and downgrades",
+     "min": 15,
+     "max": 18,
+     "default": 16,
+     "level": 7
+    },
+    "min_hcp_balanced": {
+     "kind": "int",
+     "label": "1♣: minimum HCP, balanced",
+     "desc": "A balanced hand opens 1NT below this",
+     "min": 16,
+     "max": 19,
+     "default": 17,
+     "level": 7
+    },
+    "impossible_negative": {
+     "kind": "bool",
+     "label": "Impossible negative",
+     "desc": "A 1♦ response may hold a 4441 hand of 8-10 points, which has no positive response",
+     "level": 8
+    },
+    "three_suited": {
+     "kind": "enum",
+     "label": "Three-suited positives",
+     "desc": "two_s: 2♠ shows the 4441 hand; by_shortness: jumps show the singleton or void (12+)",
+     "options": [
+      "two_s",
+      "by_shortness"
+     ],
+     "default": "two_s",
+     "level": 8
+    },
+    "passed_hand": {
+     "kind": "bool",
+     "label": "Positive responses by a passed hand",
+     "desc": "A passed hand answers the 1♣ opening with the same positive responses",
+     "default": true,
+     "level": 7
+    },
+    "rebid_ladder": {
+     "kind": "enum",
+     "label": "Opener's rebids after 1♣-1♦",
+     "desc": "smp: 1NT 17-19, 2NT 22-24, 3NT 25-27; heart_relay: 1♥ is hearts or a balanced 20+, then 1NT 17-19 (Dubois); gf_relay: 2♥ is a game-forcing relay to 2♠ (Lambie-Hanson)",
+     "options": [
+      "smp",
+      "heart_relay",
+      "gf_relay"
+     ],
+     "default": "smp",
+     "level": 8
+    },
+    "kokish": {
+     "kind": "bool",
+     "label": "Kokish after 1♣-1♦",
+     "desc": "1♣-1♦-2♥ is a game-forcing relay to 2♠, then 2NT shows 25-26 balanced",
+     "level": 8
+    },
+    "vs_interference": {
+     "kind": "enum",
+     "label": "Over their interference to 1♣",
+     "desc": "smp: semipositive double, systems on over low overcalls; pass_double: pass 0-5, double or redouble by strength (Dubois); transfer: submarine transfers (Lambie-Hanson)",
+     "options": [
+      "smp",
+      "pass_double",
+      "transfer"
+     ],
+     "default": "smp",
+     "level": 8
+    },
+    "tab": {
+     "kind": "bool",
+     "label": "TAB (trump asking bid)",
+     "desc": "After a positive response shows or implies a suit, a bid that asks about the trump suit",
+     "level": 9
+    },
+    "tab4": {
+     "kind": "bool",
+     "label": "TAB4 (trump ask at the four level)",
+     "desc": "The trump asking bid when the agreed suit is a major and the ask would pass 3NT",
+     "level": 9
+    },
+    "sab": {
+     "kind": "bool",
+     "label": "SAB (side-suit asking bid)",
+     "desc": "A bid that asks about the quality of a side suit",
+     "level": 9
+    },
+    "scab": {
+     "kind": "bool",
+     "label": "SCAB (side-suit control asking bid)",
+     "desc": "A bid that asks which controls a side suit holds",
+     "level": 9
+    },
+    "cab": {
+     "kind": "bool",
+     "label": "CAB (control asking bid)",
+     "desc": "A bid that asks for the controls held, answered by steps",
+     "level": 9
+    },
+    "beta": {
+     "kind": "bool",
+     "label": "Beta (control steps)",
+     "desc": "After a positive response, the steps above the opener's rebid show controls in order, before any trump ask",
+     "level": 9
+    },
+    "two_nt_opening": {
+     "kind": "enum",
+     "label": "2NT opening",
+     "desc": "smp: balanced 20-21; smp_19_20: balanced 19-20 (1NT 14-16); bba: no 2NT opening, balanced 20-22 bids 1C then 2NT",
+     "options": [
+      "smp",
+      "smp_19_20",
+      "bba"
+     ],
+     "default": "smp",
+     "level": 8
+    }
+   },
+   "deals": [
+    {
+     "name": "Strong 1C, unbalanced",
+     "file": "deals-opening-1c-unbalanced.dlr"
+    },
+    {
+     "name": "Strong 1C, balanced 17-19 or 22+",
+     "file": "deals-opening-1c-balanced.dlr"
+    },
+    {
+     "name": "1NT 14-16 balanced (not 1C)",
+     "file": "deals-opening-1nt-14-16.dlr"
+    },
+    {
+     "name": "2NT 20-21 balanced",
+     "file": "deals-opening-2nt-20-21.dlr"
+    },
+    {
+     "name": "1D: 2+ diamonds, good 10-15 or balanced 11-13, no five-card major",
+     "file": "deals-opening-1d.dlr"
+    },
+    {
+     "name": "1H: five or more hearts, good 10-15",
+     "file": "deals-opening-1h.dlr"
+    },
+    {
+     "name": "1S: five or more spades, good 10-15",
+     "file": "deals-opening-1s.dlr"
+    },
+    {
+     "name": "2C: six or more clubs, good 10-15",
+     "file": "deals-opening-2c-natural.dlr"
+    },
+    {
+     "name": "2D: short diamonds 4414 4405 4315 3415, good 10-15",
+     "file": "deals-opening-2d-short.dlr"
+    },
+    {
+     "name": "1C-1D: 0-7 HCP, any shape",
+     "file": "deals-1c-negative-1d.dlr"
+    },
+    {
+     "name": "1C-1H: 8-11 HCP, any shape",
+     "file": "deals-1c-minimum-1h.dlr"
+    },
+    {
+     "name": "1C-1H: 8-11 HCP with a 4441, which has no response of its own",
+     "file": "deals-1c-1h-with-4441.dlr"
+    },
+    {
+     "name": "1C-1S: 12+ HCP, five or more spades",
+     "file": "deals-1c-12plus-1s.dlr"
+    },
+    {
+     "name": "1C-2C: 12+ HCP, five or more clubs",
+     "file": "deals-1c-12plus-2c.dlr"
+    },
+    {
+     "name": "1C-2D: 12+ HCP, five or more diamonds",
+     "file": "deals-1c-12plus-2d.dlr"
+    },
+    {
+     "name": "1C-2H: 12+ HCP, five or more hearts",
+     "file": "deals-1c-12plus-2h.dlr"
+    },
+    {
+     "name": "1C-1NT: 12+ HCP, balanced, no five-card suit",
+     "file": "deals-1c-12plus-1nt.dlr"
+    },
+    {
+     "name": "1C-2S: 12+ HCP, any 4441 (2NT asks for the singleton)",
+     "file": "deals-1c-12plus-2s-4441.dlr"
+    },
+    {
+     "name": "1C by partner, responder a passed hand with 8-9 HCP",
+     "file": "deals-1c-passed-hand-positive.dlr"
+    }
+   ]
   },
   "bidding_conventions/precision_2d": {
    "id": "bidding_conventions/precision_2d",
@@ -1764,7 +2058,20 @@
      "site": "Bridge Bum",
      "url": "https://www.bridgebum.com/precision_2d.php"
     }
-   ]
+   ],
+   "treatments": {
+    "shapes": {
+     "kind": "enum",
+     "label": "Precision 2♦ shapes",
+     "desc": "4414_4405: the 4-4-1-4 and 4-4-0-5 hands; with_4315: also 4-3-1-5 and 3-4-1-5 (Neill)",
+     "options": [
+      "4414_4405",
+      "with_4315"
+     ],
+     "default": "4414_4405",
+     "level": 7
+    }
+   }
   },
   "bidding_conventions/preempt_keycard": {
    "id": "bidding_conventions/preempt_keycard",
@@ -2840,6 +3147,30 @@
      "level": 5
     }
    }
+  },
+  "bidding_conventions/two_to_go": {
+   "id": "bidding_conventions/two_to_go",
+   "name": "Two-to-Go",
+   "source": "proposed",
+   "level": 10,
+   "contexts": [
+    "minor_openings"
+   ],
+   "names": [
+    "Two-to-Go",
+    "2C opener relay",
+    "Two to Go"
+   ],
+   "summary": "A relay structure for a strong 2♣ opening: the 2♦ response is a game-\nforcing relay, and opener describes the hand type and then its shape by\nsteps, with the codings of KK Relay.\n",
+   "see": [
+    {
+     "title": "KK Relay",
+     "by": "Karen McCallum and Kit Woolsey",
+     "site": "Bridge Winners Press",
+     "kind": "book",
+     "chapter": 20
+    }
+   ]
   },
   "bidding_conventions/two_way_drury": {
    "id": "bidding_conventions/two_way_drury",
@@ -12937,10 +13268,29 @@
     "two_level.parrish_bust.play": "bidding_conventions/two_heart_bust",
     "two_level.polish_two_suiters.play": "bidding_conventions/polish_two_suiters",
     "two_level.precision_2d.play": "bidding_conventions/precision_2d",
+    "minor_openings.precision_1c.play": "bidding_conventions/precision_1c",
     "two_level.reverse_flannery.play": "bidding_conventions/reverse_flannery",
     "two_level.wilkosz.play": "bidding_conventions/wilkosz"
    },
    "treatment": {
+    "notrump.stayman.slam_tries": "bidding_conventions/stayman:slam_tries",
+    "minor_openings.precision_1c.responses": "bidding_conventions/precision_1c:responses",
+    "minor_openings.precision_1c.min_hcp": "bidding_conventions/precision_1c:min_hcp",
+    "minor_openings.precision_1c.min_hcp_balanced": "bidding_conventions/precision_1c:min_hcp_balanced",
+    "minor_openings.precision_1c.impossible_negative": "bidding_conventions/precision_1c:impossible_negative",
+    "minor_openings.precision_1c.three_suited": "bidding_conventions/precision_1c:three_suited",
+    "minor_openings.precision_1c.passed_hand": "bidding_conventions/precision_1c:passed_hand",
+    "minor_openings.precision_1c.rebid_ladder": "bidding_conventions/precision_1c:rebid_ladder",
+    "minor_openings.precision_1c.kokish": "bidding_conventions/precision_1c:kokish",
+    "minor_openings.precision_1c.vs_interference": "bidding_conventions/precision_1c:vs_interference",
+    "minor_openings.precision_1c.tab": "bidding_conventions/precision_1c:tab",
+    "minor_openings.precision_1c.tab4": "bidding_conventions/precision_1c:tab4",
+    "minor_openings.precision_1c.sab": "bidding_conventions/precision_1c:sab",
+    "minor_openings.precision_1c.scab": "bidding_conventions/precision_1c:scab",
+    "minor_openings.precision_1c.cab": "bidding_conventions/precision_1c:cab",
+    "minor_openings.precision_1c.beta": "bidding_conventions/precision_1c:beta",
+    "minor_openings.precision_1c.two_nt_opening": "bidding_conventions/precision_1c:two_nt_opening",
+    "two_level.precision_2d.shapes": "bidding_conventions/precision_2d:shapes",
     "other_conventions.two_way_nmf_by_passed_hand": "bidding_conventions/two_way_nmf:by_passed_hand",
     "carding.smith_echo_nt": "defense/smith_echo:vs_nt",
     "carding.smith_echo_suits": "defense/smith_echo:vs_suits",
