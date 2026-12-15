@@ -720,7 +720,17 @@
     "minor_openings.precision_1c.play": true,
     "minor_openings.precision_1c.responses": "strength",
     "minor_openings.precision_1c.two_nt_opening": "bba",
-    "two_level.precision_2d.shapes": "with_4315"
+    "two_level.precision_2d.shapes": "with_4315",
+    "minor_openings.precision_1c.min_hcp": 16
+   }
+  },
+  {
+   "when": {
+    "general.system_category": "precision",
+    "notrump.one_nt.range_max": 15
+   },
+   "default": {
+    "minor_openings.precision_1c.min_hcp_balanced": 16
    }
   }
  ]
