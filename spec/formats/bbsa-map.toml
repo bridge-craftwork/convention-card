@@ -350,3 +350,33 @@ when = { "general.system_category" = "precision" }
 # and SCS_1C_54_Resp boards, 11 of 1150, P2 2026-12-13); Rick 2026-12-13: the BBA
 # profiles stay faithful even where the effect on IMPs is neutral.
 "two_level.precision_2d.shapes" = "with_4315"
+# The 1C floor (BBA: "16+ HCP", its note on every strong 1C in the SCS corpus)
+# is the pack's default; written out so an imported card says it.
+"minor_openings.precision_1c.min_hcp" = 16
+
+# A balanced hand above the 1NT range opens 1C: 16+ when the 1NT is 13-15
+# (`Precision.bbsa`), 17+ (the pack's default) when it is 14-16. The rules
+# read the 1NT range itself; this keeps the card's own field honest.
+[[derived]]
+when = { "general.system_category" = "precision", "notrump.one_nt.range_max" = 15 }
+[derived.default]
+"minor_openings.precision_1c.min_hcp_balanced" = 16
+
+# Precision-related keys left in passthrough (2026-12-14, black-box probes
+# with bba-cli, rusty-bidding-bot `rbb grid`, `set` flipping one key):
+#   - "Strength Lawrence structure" / "Shape Bergen structure" (both BBA
+#     Precision cards: Lawrence 1, Bergen 0; 21GF-DEFAULT the reverse). Not
+#     `two_over_one:rebid_style`: flipping them changes none of BBA's 16
+#     opener rebids after 1H-2D, on 21GF-DEFAULT or Precision-14-16, and one
+#     of 16 after 1S-2C (5-4 diamonds minimum: 3D with Bergen, 2D with
+#     Lawrence). BBA plays its Bergen/Lawrence hybrid either way, so the keys
+#     mean something narrower that the probes have not found.
+#   - "Kokish Relay" on a Precision card stays `two_level.kokish.play` (the
+#     strong-2C Kokish, idle when 2C is natural). It is not
+#     `precision_1c:kokish`: on `Precision.bbsa` (Kokish Relay = 1) BBA's
+#     1C-1D-2H is natural in the SCS corpus (49 auctions: no alert, raised
+#     to 4H 14 times, no 2S relay answered 2NT), and a grid of 11 strong
+#     hands after 1C P 1D P bids the same with the key 0 or 1 on both cards.
+#   - Nothing in the .bbsa says impossible negative, three-suited style,
+#     passed-hand positives, rebid ladder or interference method: the pack's
+#     defaults stand (BBA's cards answer a 4-4-4-1 with 2S or 2NT, not 1D).
