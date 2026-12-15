@@ -10,10 +10,15 @@
 use bridge_card::{bbsa, standard, Card, Value};
 
 fn import(name: &str) -> Card {
-    let path = format!("{}/tests/fixtures/bbsa/{name}.bbsa", env!("CARGO_MANIFEST_DIR"));
+    let path = format!(
+        "{}/tests/fixtures/bbsa/{name}.bbsa",
+        env!("CARGO_MANIFEST_DIR")
+    );
     let text = std::fs::read_to_string(&path).expect("the fixture is there");
     let v = standard::vocabulary().expect("the standard vocabulary loads");
-    bbsa::import(&v, &text, Some(name)).expect("the card imports").0
+    bbsa::import(&v, &text, Some(name))
+        .expect("the card imports")
+        .0
 }
 
 fn text(card: &Card, path: &str) -> Option<String> {
@@ -27,9 +32,18 @@ fn text(card: &Card, path: &str) -> Option<String> {
 fn bbas_precision_cards_play_the_strong_club() {
     for name in ["Precision", "Precision-14-16"] {
         let card = import(name);
-        assert!(card.is_on("minor_openings.precision_1c.play"), "{name}: precision_1c");
-        assert!(card.is_on("general.forcing_opening_1c"), "{name}: forcing 1C");
-        assert!(!card.is_on("general.forcing_opening_2c"), "{name}: no strong 2C");
+        assert!(
+            card.is_on("minor_openings.precision_1c.play"),
+            "{name}: precision_1c"
+        );
+        assert!(
+            card.is_on("general.forcing_opening_1c"),
+            "{name}: forcing 1C"
+        );
+        assert!(
+            !card.is_on("general.forcing_opening_2c"),
+            "{name}: no strong 2C"
+        );
         assert_eq!(
             text(&card, "minor_openings.precision_1c.responses").as_deref(),
             Some("strength"),
@@ -40,7 +54,10 @@ fn bbas_precision_cards_play_the_strong_club() {
             Some("bba"),
             "{name}: 2NT opening"
         );
-        assert!(card.is_on("two_level.precision_2d.play"), "{name}: Precision 2D");
+        assert!(
+            card.is_on("two_level.precision_2d.play"),
+            "{name}: Precision 2D"
+        );
         assert_eq!(
             text(&card, "two_level.precision_2d.shapes").as_deref(),
             Some("with_4315"),
