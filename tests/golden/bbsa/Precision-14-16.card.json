@@ -149,6 +149,7 @@
       "art_forcing": true
     },
     "precision_1c": {
+      "min_hcp": 16,
       "play": true,
       "responses": "strength",
       "two_nt_opening": "bba"
