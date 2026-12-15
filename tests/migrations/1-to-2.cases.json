@@ -143,6 +143,11 @@
       "name": "a card with no version already in 2.0 paths is not disturbed",
       "before": { "notrump": { "minor_transfers": { "play": true, "style": "relay" }, "texas": { "play": true } }, "_bbo_raw": { "x": 1 } },
       "after": { "schema_version": "2.0", "notrump": { "minor_transfers": { "play": true, "style": "relay" }, "texas": { "play": true } }, "_bbo_raw": { "x": 1 } }
+    },
+    {
+      "name": "the keycard teller's self-correct setting (Rick 2026-12-12) keeps its place in the old Blackwood group",
+      "before": { "schema_version": "1.0", "slam": { "blackwood": { "rkcb_0314": true, "self_correct": "never" } } },
+      "after": { "schema_version": "2.0", "slam": { "rkcb": { "play": true, "style": "0314", "self_correct": "never" } } }
     }
   ]
 }

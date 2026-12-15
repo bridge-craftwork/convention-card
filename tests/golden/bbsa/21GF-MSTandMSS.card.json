@@ -31,6 +31,9 @@
     "leaping_michaels": {
       "play": false
     },
+    "lebensohl_after_1m": {
+      "play": true
+    },
     "lebensohl_weak_twos": {
       "play": true
     },
@@ -81,6 +84,9 @@
     "support": {
       "play": true,
       "rdbl": true
+    },
+    "two_suit_takeout": {
+      "play": true
     }
   },
   "general": {
@@ -337,7 +343,6 @@
     "Jordan Truscott 2NT defence": 0,
     "Kickback 0123": 0,
     "King ask by 5NT inviting": 0,
-    "Lebensohl after 1m": 1,
     "Mark on king": 1,
     "Mark on queen": 1,
     "Natural 3N entering style": 0,
@@ -348,7 +353,6 @@
     "Shape Bergen structure": 1,
     "Strength Lawrence structure": 0,
     "Support 1NT": 0,
-    "Surplus pass": 0,
-    "Two suit takeout double": 1
+    "Surplus pass": 0
   }
 }
