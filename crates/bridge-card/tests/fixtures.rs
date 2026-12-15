@@ -218,10 +218,11 @@ fn minor_transfer_treatment_is_derived_from_bba_switches() {
         )
     };
     let text = |s: &str| Some(Value::Text(s.into()));
-    // 2S clubs and 3C diamonds: BBA's own treatment.
+    // 2S clubs and 3C diamonds: BBA's own treatment, `two_s_three_c`
+    // (the pack's `bba` until 2026-12-08).
     assert_eq!(
         style("21GF-DEFAULT"),
-        (Some(Value::Bool(true)), text("bba"))
+        (Some(Value::Bool(true)), text("two_s_three_c"))
     );
     // 2NT clubs and 3C diamonds, 2S Minor Suit Stayman.
     assert_eq!(
