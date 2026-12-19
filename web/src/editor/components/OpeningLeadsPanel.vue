@@ -31,13 +31,6 @@
             </label>
             <label v-if="col.key === 'vs_nt'" class="inline-box">
               <input type="checkbox"
-                :checked="r(`leads.${col.key}.length.attitude`)"
-                :disabled="!editable"
-                @change="t(`leads.${col.key}.length.attitude`, $event.target.checked)" />
-              Attitude
-            </label>
-            <label v-if="col.key === 'vs_nt'" class="inline-box">
-              <input type="checkbox"
                 :checked="r(`leads.${col.key}.length.second_from_4plus`)"
                 :disabled="!editable"
                 @change="t(`leads.${col.key}.length.second_from_4plus`, $event.target.checked)" />
@@ -50,6 +43,23 @@
                 @change="t(`leads.${col.key}.length.small_from_xx`, $event.target.checked)" />
               Small from xx
             </label>
+            <!-- The ACBL Classic's "____ Attitude vs NT □": the box, and its line. -->
+            <span v-if="col.key === 'vs_nt'" class="attitude" data-field="leads.vs_nt.length.attitude_text">
+              <label class="inline-box">
+                <input type="checkbox"
+                  :checked="r(`leads.${col.key}.length.attitude`)"
+                  :disabled="!editable"
+                  @change="t(`leads.${col.key}.length.attitude`, $event.target.checked)" />
+                Attitude
+              </label>
+              <RichSuitField
+                :model-value="r(`leads.${col.key}.length.attitude_text`) || ''"
+                :editable="editable"
+                block
+                placeholder="Note, e.g. A for attitude, K for count"
+                @update:modelValue="writeField(`leads.${col.key}.length.attitude_text`, $event)"
+              />
+            </span>
           </span>
         </div>
 
@@ -297,6 +307,13 @@ function honorPatterns(col) {
   font-size: 13px;
   cursor: pointer;
   color: var(--text-primary, #1a1a1a);
+}
+
+.attitude {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .inline-box input { accent-color: var(--green-mid, #40916c); cursor: pointer; }
