@@ -367,6 +367,12 @@ export function bboFileCards(file) {
   return out
 }
 
+// The note by the Classic card's "Attitude vs NT" box, which BBO's card has
+// no line for: written on its Other Leads line under this label
+const NT_LEAD_NOTE = 'leads.vs_nt.length.attitude_text'
+const NT_LEAD_LABEL = 'Leads vs NT: '
+const OTHER_LEADS = 'notes.leads_notes'
+
 /** Convert one BBO card (or a file of one) into `{ name, description, card_data }`. */
 export function importBboJson(input) {
   if (!input || typeof input !== 'object') {
@@ -405,13 +411,22 @@ export function importBboJson(input) {
   const otherLeads = readPath(card_data, 'notes.leads_notes')
   if (typeof otherLeads === 'string') {
     const rest = []
+    // "Leads vs NT: ..." is the vs NT note, up to the first such lead: the
+    // note may have semicolons of its own
+    let note = null
     for (const part of otherLeads.split(/\s*;\s*/)) {
       const m = part.match(/^vs (suits|NT) ((?:[AKQJHx2-9]|10)+): ((?:(?:[AKQJHx2-9]|10|[1-5](?:st|nd|rd|th))(?:, |$))+)$/i)
       const side = m && (m[1].toLowerCase() === 'nt' ? 'ln' : 'ls')
       const leads = m ? m[3].split(', ').map(c => leadPath(`${side}-${m[2].toLowerCase()}-${c.toLowerCase().replace(/(st|nd|rd|th)$/, '')}`)) : []
-      if (!leads.length || !leads.every(l => l && field(l[0]) && l[0] === leads[0][0])) { rest.push(part); continue }
+      if (!leads.length || !leads.every(l => l && field(l[0]) && l[0] === leads[0][0])) {
+        if (note) note.push(part)
+        else if (part.startsWith(NT_LEAD_LABEL)) note = [part.slice(NT_LEAD_LABEL.length)]
+        else rest.push(part)
+        continue
+      }
       writePath(card_data, leads[0][0], ledValue(leads.map(l => l[1])))
     }
+    if (note) writePath(card_data, NT_LEAD_NOTE, note.join('; '))
     if (rest.length) writePath(card_data, 'notes.leads_notes', rest.join('; '))
     else delete card_data.notes.leads_notes
   }
@@ -435,6 +450,39 @@ function settings(cardData) {
   const { metadata, _bbo_raw, _bridgeodex_raw, bba_passthrough, schema_version, format, ...rest } = upgradeCardData(cardData || {})
   walk(rest, '')
   return path => values.get(canonical(path))
+}
+
+/**
+ * BBO's circles for a lead: where the Classic prints it, for a holding BBO's
+ * card lacks, unless the card (`leads`) says that holding too.
+ */
+function leadKeys(held, choice, leads) {
+  const stand = CLASSIC_PLACE[held]
+  const path = stand && !leads.has(stand) ? stand : held
+  return ledCards(choice).map(pos => leadKey(path, pos)).filter(Boolean)
+}
+
+/**
+ * What goes on BBO's Other Leads line after the card's own words: the vs NT
+ * lead note, then each lead BBO has no row for ("vs NT K109x: 9").
+ */
+function otherLeads(get, leads) {
+  const out = []
+  const note = String(get(NT_LEAD_NOTE) ?? '').trim()
+  if (note) out.push(`${NT_LEAD_LABEL}${note}`)
+  for (const [held, choice] of leads) {
+    const keys = leadKeys(held, choice, leads)
+    if (!keys.length || keys.every(k => k in BBO_SLOTS.leads)) continue
+    const m = keys[0].match(/^(ls|ln)-([a-z0-9]+)-/)
+    // A small card by its place where there are several ("Hxxx: 4th")
+    const cards = bboCards(m[2])
+    const holding = cards.map(c => (c === 'x' ? c : c.toUpperCase())).join('')
+    const ord = n => `${n}${['th', 'st', 'nd', 'rd'][n] || 'th'}`
+    const led = ledCards(choice).map(pos => cards[pos - 1] !== 'x' ? cards[pos - 1].toUpperCase()
+      : cards.filter(c => c === 'x').length > 1 ? ord(pos) : 'x')
+    out.push(`${m[1] === 'ls' ? 'vs suits' : 'vs NT'} ${holding}: ${led.join(', ')}`)
+  }
+  return out
 }
 
 /**
@@ -485,33 +533,19 @@ export function exportBboCard(cardData, { name } = {}) {
     const path = lead && lead[0].toLowerCase()
     if (path && !sameLead(now.get(path), then.get(path))) delete out.leads[key]
   }
-  const unplaced = []
   for (const [held, choice] of now) {
     if (sameLead(choice, then.get(held))) continue
-    // A holding BBO's card lacks goes where the Classic prints it, unless
-    // the card says that holding too
-    const stand = CLASSIC_PLACE[held]
-    const path = stand && !now.has(stand) ? stand : held
-    const keys = ledCards(choice).map(pos => leadKey(path, pos)).filter(Boolean)
-    // ...or, with no place there either (KT9x against notrump), is written
-    // on the Other Leads line: "vs NT K109x: 9"
-    if (keys.length && !keys.every(k => k in BBO_SLOTS.leads)) {
-      const m = keys[0].match(/^(ls|ln)-([a-z0-9]+)-/)
-      // A small card by its place where there are several ("Hxxx: 4th")
-      const cards = bboCards(m[2])
-      const holding = cards.map(c => (c === 'x' ? c : c.toUpperCase())).join('')
-      const ord = n => `${n}${['th', 'st', 'nd', 'rd'][n] || 'th'}`
-      const led = ledCards(choice).map(pos => cards[pos - 1] !== 'x' ? cards[pos - 1].toUpperCase()
-        : cards.filter(c => c === 'x').length > 1 ? ord(pos) : 'x')
-      unplaced.push(`${m[1] === 'ls' ? 'vs suits' : 'vs NT'} ${holding}: ${led.join(', ')}`)
-      continue
-    }
-    for (const key of keys) out.leads[key] = 'y'
+    const keys = leadKeys(held, choice, now)
+    if (keys.every(k => k in BBO_SLOTS.leads)) for (const key of keys) out.leads[key] = 'y'
   }
-  if (unplaced.length) {
-    const own = String(out.fields.leadsOther ?? '').trim()
-    const extra = unplaced.filter(t => !own.includes(t))
-    if (extra.length) out.fields.leadsOther = [own, ...extra].filter(Boolean).join('; ')
+  // The Other Leads line: the card's own words, then what BBO has no place
+  // for. It is written afresh when any of that has changed, so a note or a
+  // lead changed or removed here doesn't stay on the line.
+  const extra = otherLeads(get, now)
+  const line = ENTRIES.find(e => e.group === 'fields' && e.paths.includes(OTHER_LEADS) && !e.importOnly)
+  if (extra.join('; ') !== otherLeads(was, then).join('; ') || !unchanged([OTHER_LEADS])) {
+    const own = String(line.write(get).leadsOther ?? '').trim()
+    put('fields', { leadsOther: [own, ...extra.filter(t => !own.includes(t))].filter(Boolean).join('; ') || undefined })
   }
 
   const partnerNames = cardData?.metadata?.partner_names
