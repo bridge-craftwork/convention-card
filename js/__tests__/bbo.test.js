@@ -263,6 +263,38 @@ describe('importBboJson', () => {
     expect(back.notes.leads_notes).toBe('Jack denies')
   })
 
+  it('writes the vs NT lead note on the Other Leads line, and reads it back', () => {
+    const { card_data: c } = importBboJson(bboFixture({}))
+    const trip = (leads, leads_notes) => {
+      const out = exportBboCard({ ...c, leads, notes: { leads_notes } })
+      return { line: out.fields.leadsOther, back: importBboJson({ cards: [out] }).card_data }
+    }
+    const note = trip({ vs_nt: { length: { attitude_text: 'K for count, A for attitude' } } })
+    expect(note.line).toBe('Leads vs NT: K for count, A for attitude')
+    expect(note.back.leads.vs_nt.length.attitude_text).toBe('K for count, A for attitude')
+    expect(note.back.notes?.leads_notes).toBeUndefined()
+
+    // With the card's own words, a lead with no row, and a semicolon in the note
+    const all = trip({ vs_nt: { length: { attitude_text: 'K count; A attitude' }, honors: { lead_choice_kt9x: 3 } } }, 'Jack denies')
+    expect(all.line).toBe('Jack denies; Leads vs NT: K count; A attitude; vs NT K109x: 9')
+    expect(all.back.leads.vs_nt.length.attitude_text).toBe('K count; A attitude')
+    expect(all.back.leads.vs_nt.honors.lead_choice_kt9x).toBe(3)
+    expect(all.back.notes.leads_notes).toBe('Jack denies')
+  })
+
+  it('rewrites the Other Leads line when a note or lead on it changes, and leaves it alone otherwise', () => {
+    const line = 'Jack denies ;Leads vs NT: A attitude; vs NT K109x: 9'
+    const { card_data: c } = importBboJson(bboFixture({ leadsOther: line }))
+    expect(exportBboCard(c).fields.leadsOther).toBe(line)
+    c.leads.vs_nt.length.attitude_text = 'K count'
+    expect(exportBboCard(c).fields.leadsOther).toBe('Jack denies; Leads vs NT: K count; vs NT K109x: 9')
+    delete c.leads.vs_nt.length.attitude_text
+    delete c.leads.vs_nt.honors.lead_choice_kt9x
+    expect(exportBboCard(c).fields.leadsOther).toBe('Jack denies')
+    delete c.notes.leads_notes
+    expect(exportBboCard(c).fields.leadsOther).toBeUndefined()
+  })
+
   it('maps the Drury boxes by the words printed on them, not their swapped ids', () => {
     const fx = bboFixture({})
     fx.cards[0].conventions = { druryFit: 'y' }
